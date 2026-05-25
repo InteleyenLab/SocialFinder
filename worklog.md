@@ -1,4 +1,53 @@
 ---
+Task ID: 6
+Agent: main
+Task: Rebuild /planes, /academia, and /premios pages
+
+Work Log:
+- Completely rewrote /src/app/planes/page.tsx with 3 plans (Gratis/Pro/Empresarial), no-charge MVP notice, 3 CTAs
+  - Hero with "Registrar negocio" + "Hablar con el equipo" CTAs
+  - Amber MVP notice: "Los precios son referenciales. Durante el piloto MVP, todos los planes son gratuitos."
+  - 3 pricing cards with features (included/string/false), popular badge on Pro, premium badge on Empresarial
+  - CTA: "Solicitar acceso" on all cards (registers via addRegistrationLead + toast)
+  - Comparison table with 12 features across 3 plans
+  - "What you gain" section (visibility, trust, information)
+  - "Hablar con el equipo" contact form with name/email/message, success state
+  - Final CTA: "Registrar negocio" + "Conocer COFRE"
+- Completely rewrote /src/app/academia/page.tsx with 6 specific courses
+  - Course 1: Vender mejor por Instagram (5 sections, key takeaway, CTA to /registro)
+  - Course 2: Responder clientes por WhatsApp (5 sections, CTA to /buscar)
+  - Course 3: Fotos de producto que venden (5 sections, CTA to /planes)
+  - Course 4: Construir confianza digital (5 sections, CTA to /cofre)
+  - Course 5: Usar SOCIAL FINDER para vender más (5 sections, CTA to /dashboard)
+  - Course 6: Prepararse para COFRE (5 sections, CTA to /cofre)
+  - Learning path visualization showing recommended order
+  - Each course expandable with sections, key takeaway, and product CTA
+  - "Why academy supports the product" section (profile→sales, trust→clients, action)
+  - Suggest topic CTA + Register business CTA
+- Completely rewrote /src/app/premios/page.tsx with 6 specific badges
+  - Badge 1: Negocio verificado (+15% trust, CTA to /dashboard)
+  - Badge 2: Alta confianza (+20% trust, CTA to /dashboard)
+  - Badge 3: Respuesta rápida (+10% trust, CTA to /academia)
+  - Badge 4: COFRE piloto (+15% trust, CTA to /cofre)
+  - Badge 5: Emprendedor destacado (+20% trust, CTA to /planes)
+  - Badge 6: Top categoría (+20% trust, CTA to /buscar)
+  - "My badges" section (when logged in) with progress bar and trust impact
+  - "How badges work" info card (criteria→trust score→visibility)
+  - Each badge expandable with criteria, steps to obtain, and product CTA
+  - Trust score leaderboard with top 5 businesses
+  - "Badges work for you" section (visibility, trust, sales)
+  - CTA: "Registrar mi negocio" + "Conocer COFRE"
+- All pages follow the rule: "Academia y Premios deben apoyar el producto, no parecer secciones decorativas"
+- Every course has a product CTA, every badge has a next-step action
+- Zero lint errors, all 3 pages HTTP 200 confirmed
+
+Stage Summary:
+- /planes: 3 plans with no-charge MVP, 3 CTAs (solicitar acceso, registrar negocio, hablar con equipo), comparison table
+- /academia: 6 courses with product CTAs, learning path, expandable sections, key takeaways
+- /premios: 6 badges with trust impact %, steps to obtain, product CTAs, leaderboard
+- All pages are product-supportive, not decorative
+
+---
 Task ID: 5
 Agent: main
 Task: Rebuild /cofre as comprehensive COFRE module page
