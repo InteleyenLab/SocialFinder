@@ -109,3 +109,50 @@ Stage Summary:
 - All required fields present (zero missing)
 - Badge consistency verified (0 mismatches)
 - Search tests: moda Cartagena=2, tecnologia Bogotá=2, comida Barranquilla=1, belleza Cali=2, servicios Medellín=2
+
+---
+Task ID: 2
+Agent: full-stack-developer
+Task: Rebuild polished /login page
+
+Work Log:
+- Completely rewrote /src/app/login/page.tsx with premium visual design
+- Centered card layout with brand logo (hero-gradient rounded square + "SF" text) and "SOCIAL FINDER" title with "FINDER" in blue
+- Subtitle: "Ingresa a tu cuenta para continuar"
+- Email/password form with Mail/Lock icons, email validation (regex), show/hide password toggle
+- Primary submit button with bg-sf-blue hover:bg-sf-blue/90, Loader2 spinner on loading
+- Register link: "No tienes cuenta? Regístrate aquí" linking to /registro
+- Divider with "o" separator between form and demo section
+- Demo quick access card with dashed border, teal accent (border-sf-teal/40, bg-teal-50/50), titled "Acceso rápido de demo"
+- Three card-like demo buttons, each with: icon circle (role-specific color), role name, email, and redirect badge
+  - Negocio Demo (Store icon, blue) → /dashboard
+  - Comprador Demo (ShoppingBag icon, green) → /buscar
+  - Admin Demo (ShieldCheck icon, violet) → /admin-demo
+- Per-button loading state with Loader2 spinner (demoLoading tracks which button is active)
+- Demo MVP notice at bottom with amber styling (bg-amber-50, border-amber-200/60, text-amber-700)
+- Smooth animations: animate-fade-in on outer container, animate-slide-up on cards
+- shadow-premium on both cards, group-hover:scale-105 on logo and icon circles
+- Responsive: max-w-md centered, mobile-first, demo buttons stack vertically
+- All using useAppStore login(), setTimeout 500ms for UX, next/navigation router, sonner toast
+- Zero lint errors, HTTP 200 confirmed
+
+---
+Task ID: 3
+Agent: full-stack-developer
+Task: Rebuild /registro page as multistep flow
+
+Work Log:
+- Completely rewrote /src/app/registro/page.tsx as a 6-step multistep registration flow
+- Step 1 (Tipo): Two large visual cards side by side — Comprador (ShoppingBag icon, green accent) and Negocio/Vendedor (Store icon, blue accent), with check indicators, selection enables "Continuar"
+- Step 2 (Datos básicos): Name, email, phone, city (CITIES dropdown), password with show/hide toggle, validation for all fields including min 6 chars password
+- Step 3 (Datos del negocio): Only shown for negocio accounts — business name, category (CATEGORIES dropdown), WhatsApp, Instagram, description textarea (200 char limit with counter)
+- Step 4 (Elegir plan demo): Three plan cards — Gratis ($0, outline), Pro ($49,900/mes, blue border, "Recomendado" badge), Empresarial ($89,900/mes, gold border, "Premium" badge), each with key features list
+- Step 5 (Éxito): Green checkmark with scale-in animation, "¡Registro exitoso!" title, registration summary, demo MVP notice
+- Step 6 (CTA): Role-specific primary button (negocio → "Ir a mi Dashboard" → /dashboard, comprador → "Explorar negocios" → /buscar), "Ver mi perfil" → /buscar, "Ir al inicio" → /
+- Step progress indicator: Dynamic dots with step labels, completed steps in blue, current in primary with ring, future in muted; adjusts for comprador flow (skips step 3)
+- Comprador flow skips step 3 automatically (1→2→4→5→6)
+- Data persistence: On step 4→5 transition, calls addRegistrationLead, addDemoChange, then login for auto-login, all persisted to localStorage via store
+- Back button on steps 2-4, smooth animate-slide-up transitions between steps
+- Brand logo at top (hero-gradient SF logo), login link at bottom
+- Uses formatCurrency for plan prices, all brand color classes (sf-blue, sf-green, sf-gold, sf-teal, gradient-text, shadow-premium, etc.)
+- Zero lint errors, HTTP 200 confirmed, compiled successfully
