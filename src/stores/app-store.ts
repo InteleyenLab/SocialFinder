@@ -31,6 +31,8 @@ interface AppState {
   addRegistrationLead: (lead: Omit<Lead, 'id' | 'createdAt'>) => void;
   addDemoChange: (change: Record<string, unknown>) => void;
   addReview: (review: Omit<Review, 'id'>) => void;
+  updateBusiness: (businessId: string, updates: Partial<Business>) => void;
+  removeReview: (reviewId: string) => void;
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -60,6 +62,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           registrationLeads: parsed.registrationLeads || [],
           demoChanges: parsed.demoChanges || [],
           reviews: parsed.reviews || REVIEWS,
+          businesses: parsed.businesses || BUSINESSES,
           user: parsed.user || null,
           isLoggedIn: parsed.isLoggedIn || false,
           hydrated: true,
@@ -162,6 +165,20 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ reviews });
     persistState(get());
   },
+
+  updateBusiness: (businessId, updates) => {
+    const businesses = get().businesses.map(b =>
+      b.id === businessId ? { ...b, ...updates } : b
+    );
+    set({ businesses });
+    persistState(get());
+  },
+
+  removeReview: (reviewId) => {
+    const reviews = get().reviews.filter(r => r.id !== reviewId);
+    set({ reviews });
+    persistState(get());
+  },
 }));
 
 function persistState(state: AppState) {
@@ -175,6 +192,7 @@ function persistState(state: AppState) {
       registrationLeads: state.registrationLeads,
       demoChanges: state.demoChanges,
       reviews: state.reviews,
+      businesses: state.businesses,
       user: state.user,
       isLoggedIn: state.isLoggedIn,
     }));

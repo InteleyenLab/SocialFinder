@@ -273,3 +273,33 @@ Work Log:
 Stage Summary:
 - /invertir: 6-block investment page converting interest to conversation
 - /roadmap: 8-phase visual roadmap with COFRE independence evolution
+
+---
+Task ID: 10
+Agent: main
+Task: Rebuild /admin-demo as comprehensive operational control panel
+
+Work Log:
+- Added updateBusiness and removeReview actions to Zustand store (app-store.ts)
+- Added businesses to localStorage persistence (hydrate and persistState)
+- Completely rewrote /admin-demo/page.tsx with 7 tabs and full operational control
+- Floating "ADMIN DEMO" badge (rose-500, fixed top-right)
+- 8 metric cards: Negocios, Verificados, Sin verificar, COFRE activo, COFRE pendiente, Trust promedio, Pagantes, Conversión %
+- Pending alerts: Unverified businesses + COFRE requests (red/amber alerts)
+- Tab 1 (Negocios): Full filter bar (search, city, category, plan, COFRE status), business table with 9 columns, action buttons (Verify/Unverify, Feature/Unfeature, View profile)
+- Tab 2 (Pendientes): Pending verification list + Pending COFRE requests with Approve/Reject buttons
+- Tab 3 (Reviews): Review table with delete action for moderation
+- Tab 4 (Leads COFRE): Lead table with name/email/phone/type/message
+- Tab 5 (Leads Inversión): Investor lead table with full details
+- Tab 6 (Registros): Registration lead table
+- Tab 7 (Actividad): Activity log with typed icons and timestamps, scrollable
+- Demo actions: Verify/unverify, approve/reject COFRE, feature/unfeature (Excelencia badge), delete reviews
+- All actions persisted to store + demoChanges log
+- JSON export functionality
+- MVP demo disclaimer alert
+- Zero lint errors, HTTP 200 confirmed
+
+Stage Summary:
+- /admin-demo: Complete operational panel with 7 tabs, filters, demo actions, pending alerts
+- Store: Added updateBusiness, removeReview actions + businesses persistence
+- Key differentiators: Pending alerts at top, action buttons on every row, activity log, JSON export
