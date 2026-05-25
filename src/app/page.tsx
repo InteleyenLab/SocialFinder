@@ -291,7 +291,7 @@ export default function HomePage() {
                   step: 3,
                   icon: Handshake,
                   title: 'Compra seguro',
-                  desc: 'Contacta por WhatsApp o usa COFRE para proteger tu pago hasta que confirmes la entrega.',
+                  desc: 'Contacta por WhatsApp o usa COFRE para simular un pago protegido hasta que confirmes la entrega (piloto).',
                   gradient: 'from-sf-teal to-teal-400',
                 },
               ].map((item, i) => (
@@ -482,15 +482,15 @@ export default function HomePage() {
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
                   COFRE es el sistema de protección de transacciones de SOCIAL FINDER.
-                  Protege tu dinero hasta que confirmes que recibiste lo que compraste.
-                  Sin riesgos, sin preocupaciones.
+                  En el piloto COFRE, el flujo simula que tu pago queda protegido hasta que confirmes lo que compraste.
+                  Validación de confianza para compras digitales.
                 </p>
                 <ul className="space-y-3 mb-6">
                   {[
-                    'El comprador paga a COFRE',
+                    'El comprador simula el pago a COFRE',
                     'El vendedor envía el producto o servicio',
                     'El comprador confirma la recepción',
-                    'COFRE libera el pago al vendedor',
+                    'COFRE simula la liberación del pago al vendedor',
                   ].map((step, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm">
                       <span className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center text-white text-xs font-bold shrink-0">
@@ -641,7 +641,7 @@ export default function HomePage() {
               {[
                 { icon: Search, title: 'Encuentra fácil', desc: 'Busca por ciudad, categoría o nombre. Un solo lugar para todos los negocios de redes sociales.', gradient: 'from-sf-blue to-blue-400' },
                 { icon: BarChart3, title: 'Compara con datos', desc: 'Trust Score, reseñas, badges y historial. Decide con mejor información.', gradient: 'from-sf-violet to-purple-400' },
-                { icon: Shield, title: 'COFRE te protege', desc: 'Tu dinero queda protegido hasta que confirmes la entrega. Sin riesgo de estafa.', gradient: 'from-sf-teal to-teal-400' },
+                { icon: Shield, title: 'COFRE te protege (piloto)', desc: 'El flujo simula que tu pago queda protegido hasta que confirmes la entrega. Validación de confianza.', gradient: 'from-sf-teal to-teal-400' },
                 { icon: MessageCircle, title: 'Contacto directo', desc: 'WhatsApp, Instagram o teléfono. Tú eliges cómo contactar al negocio sin intermediarios.', gradient: 'from-sf-green to-emerald-400' },
               ].map((item, i) => (
                 <motion.div key={item.title} variants={fadeUp} custom={i}>

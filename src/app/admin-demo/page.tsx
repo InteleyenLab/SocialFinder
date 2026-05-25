@@ -276,6 +276,13 @@ export default function AdminDemoPage() {
     setFilterVerified('all');
   };
 
+  const handleClearData = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('sf_app_state');
+      toast.success('localStorage limpiado. Recarga la página para ver datos frescos.');
+    }
+  };
+
   const activeFiltersCount = [filterCity, filterCategory, filterPlan, filterCofre, filterVerified]
     .filter(f => f !== 'all').length + (searchQuery ? 1 : 0);
 
@@ -319,6 +326,10 @@ export default function AdminDemoPage() {
                 <Download className="w-4 h-4" />
                 Exportar JSON
               </Button>
+              <Button variant="outline" onClick={handleClearData} className="gap-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20">
+                <Trash2 className="w-4 h-4" />
+                Limpiar datos
+              </Button>
             </div>
           </div>
 
@@ -360,6 +371,43 @@ export default function AdminDemoPage() {
             </Card>
           ))}
         </div>
+
+        {/* ── Datos capturados localmente ── */}
+        <Card className="mt-4 border-2 border-dashed border-sf-blue/30 bg-sf-blue/5 dark:bg-sf-blue/10">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base flex items-center gap-2">
+              <ClipboardList className="w-4 h-4 text-sf-blue" />
+              Datos capturados localmente
+            </CardTitle>
+            <CardDescription>
+              Registros guardados en localStorage durante la sesión demo
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {[
+                { label: 'Leads COFRE', value: cofreLeads.length, color: 'text-teal-600', bg: 'bg-teal-100 dark:bg-teal-900/30' },
+                { label: 'Leads Inversión', value: investorLeads.length, color: 'text-amber-600', bg: 'bg-amber-100 dark:bg-amber-900/30' },
+                { label: 'Registros', value: registrationLeads.length, color: 'text-blue-600', bg: 'bg-blue-100 dark:bg-blue-900/30' },
+                { label: 'Reviews', value: reviews.length, color: 'text-violet-600', bg: 'bg-violet-100 dark:bg-violet-900/30' },
+                { label: 'Tx COFRE', value: cofreTransactions.length, color: 'text-emerald-600', bg: 'bg-emerald-100 dark:bg-emerald-900/30' },
+                { label: 'Cambios demo', value: demoChanges.length, color: 'text-rose-600', bg: 'bg-rose-100 dark:bg-rose-900/30' },
+              ].map((metric) => (
+                <div key={metric.label} className="flex items-center gap-2 p-2 rounded-lg bg-background border">
+                  <div className={`w-8 h-8 rounded ${metric.bg} flex items-center justify-center shrink-0`}>
+                    <span className={`text-sm font-bold ${metric.color}`}>{metric.value}</span>
+                  </div>
+                  <span className="text-xs text-muted-foreground leading-tight">{metric.label}</span>
+                </div>
+              ))}
+            </div>
+            {(cofreLeads.length + investorLeads.length + registrationLeads.length) === 0 && (
+              <p className="text-xs text-muted-foreground mt-3 text-center">
+                Aún no hay datos capturados. Completa formularios en COFRE, Invertir o Registro para verlos aquí.
+              </p>
+            )}
+          </CardContent>
+        </Card>
       </section>
 
       {/* ═══════════════════════════════════════════════════

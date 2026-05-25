@@ -21,6 +21,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { CATEGORIES } from '@/lib/types';
 import { getWhatsAppLink, timeAgo } from '@/lib/utils';
+import { toast } from 'sonner';
 
 /* ═══════════════════════════════════════════════════════════
    Helpers
@@ -155,7 +156,7 @@ export default function BusinessProfilePage() {
   const cofreMessages: Record<string, { title: string; desc: string }> = {
     active: {
       title: 'Este negocio participa en el flujo piloto de confianza COFRE dentro de SOCIAL FINDER.',
-      desc: 'Tu dinero está protegido hasta que confirmes la recepción del producto o servicio. Puedes simular una transacción protegida.',
+      desc: 'En el piloto, el flujo simula que tu pago queda protegido hasta que confirmes la recepción. En producción, COFRE retendría fondos reales.',
     },
     requested: {
       title: 'Este negocio solicitó activar COFRE. Validación en proceso.',
@@ -193,6 +194,7 @@ export default function BusinessProfilePage() {
     setReviewRating(5);
     setReviewComment('');
     setSubmitting(false);
+    toast.success('¡Reseña enviada! Se guardó en el panel admin demo.');
   };
 
   const planLabel = business.plan === 'empresarial' ? '⭐ Empresarial' : business.plan === 'pro' ? 'Pro' : '';
@@ -219,10 +221,19 @@ export default function BusinessProfilePage() {
             {/* ── Cover + Logo ── */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
               {/* Cover */}
-              <div className={`relative h-44 sm:h-56 md:h-64 -mx-4 sm:-mx-0 sm:rounded-xl overflow-hidden bg-gradient-to-br ${gradient}`}>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-7xl sm:text-8xl font-black text-white/10 select-none">{business.name.charAt(0)}</span>
-                </div>
+              <div className={`relative h-44 sm:h-56 md:h-64 -mx-4 sm:-mx-0 sm:rounded-xl overflow-hidden ${business.coverImage ? '' : 'bg-gradient-to-br ' + gradient}`}>
+                {business.coverImage ? (
+                  <img
+                    src={business.coverImage}
+                    alt={`Portada de ${business.name}`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-7xl sm:text-8xl font-black text-white/10 select-none">{business.name.charAt(0)}</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 {/* Plan badge on cover */}
                 {planLabel && (
                   <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
@@ -490,11 +501,20 @@ export default function BusinessProfilePage() {
                       {business.feed.map((img, i) => (
                         <div
                           key={i}
-                          className={`relative aspect-square rounded-lg overflow-hidden bg-gradient-to-br ${GRADIENTS[(i + 1) % GRADIENTS.length]} group cursor-pointer`}
+                          className={`relative aspect-square rounded-lg overflow-hidden ${img ? '' : 'bg-gradient-to-br ' + GRADIENTS[(i + 1) % GRADIENTS.length]} group cursor-pointer`}
                         >
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-3xl font-bold text-white/20">{business.name.charAt(i + 1) || business.name.charAt(0)}</span>
-                          </div>
+                          {img ? (
+                            <img
+                              src={img}
+                              alt={`${business.name} foto ${i + 1}`}
+                              className="absolute inset-0 w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <span className="text-3xl font-bold text-white/20">{business.name.charAt(i + 1) || business.name.charAt(0)}</span>
+                            </div>
+                          )}
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-smooth flex items-center justify-center">
                             <Images className="h-6 w-6 text-white opacity-0 group-hover:opacity-80 transition-smooth" />
                           </div>
@@ -636,7 +656,7 @@ export default function BusinessProfilePage() {
                     {business.cofreStatus === 'active' && (
                       <div className="flex items-center gap-2">
                         <Shield className="h-4 w-4 text-sf-teal shrink-0" />
-                        <span>Pagos seguros con COFRE</span>
+                        <span>Flujo piloto COFRE activo</span>
                       </div>
                     )}
                     {business.cofreStatus === 'requested' && (

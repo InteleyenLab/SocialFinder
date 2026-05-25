@@ -268,7 +268,7 @@ export default function InvertirPage() {
       city: form.company || undefined,
       message: `[${form.type}] ${form.message}` || undefined,
     });
-    toast.success('¡Gracias por tu interés! Te contactaremos pronto.');
+    toast.success('¡Gracias por tu interés! Tu lead se guardó en el panel admin demo (/admin-demo).');
     setForm({ name: '', email: '', phone: '', company: '', type: '', message: '' });
     setSubmitting(false);
   };

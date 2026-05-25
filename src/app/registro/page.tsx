@@ -299,6 +299,7 @@ export default function RegistroPage() {
       setCompleted(true);
       setLoading(false);
       goToStep(5);
+      toast.success('¡Registro exitoso! Tus datos se guardaron en el panel admin demo.');
     }, 800);
   };
 

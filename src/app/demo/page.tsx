@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, Suspense, useCallback, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
@@ -823,9 +823,82 @@ const keyMessageColors: Record<string, { bg: string; border: string; text: strin
   },
 };
 
+// ── Client-only wrapper to prevent hydration issues with framer-motion ──
+
+function ClientOnly({ children }: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional mount detection for SSR hydration safety
+  useEffect(() => { setMounted(true); }, []);
+  if (!mounted) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <span className="h-8 w-8 animate-spin rounded-full border-4 border-sf-blue border-t-transparent" />
+          <p className="text-muted-foreground text-sm">Cargando guía...</p>
+        </div>
+      </div>
+    );
+  }
+  return <>{children}</>;
+}
+
+// ── Error boundary wrapper (class component required by React) ──
+
+import { Component } from 'react';
+
+interface EBState { hasError: boolean; error: Error | null }
+class DemoErrorBoundary extends Component<{ children: ReactNode }, EBState> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+  static getDerivedStateFromError(error: Error): EBState {
+    return { hasError: true, error };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4">
+          <div className="flex flex-col items-center gap-4 text-center max-w-md">
+            <AlertTriangle className="h-12 w-12 text-amber-500" />
+            <h2 className="text-xl font-bold">Error en la guía de demo</h2>
+            <p className="text-muted-foreground text-sm">
+              Ocurrió un error al cargar esta sección. Intenta recargar la página.
+            </p>
+            <p className="text-xs text-muted-foreground/70 font-mono bg-muted px-3 py-1.5 rounded max-w-full overflow-hidden">
+              {this.state.error?.message || 'Error desconocido'}
+            </p>
+            <Button onClick={() => window.location.reload()}>Recargar página</Button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 // ── Main page ──
 
 export default function DemoGuidePage() {
+  return (
+    <DemoErrorBoundary>
+      <ClientOnly>
+        <Suspense fallback={
+          <div className="min-h-screen flex items-center justify-center">
+            <div className="flex flex-col items-center gap-3">
+              <span className="h-8 w-8 animate-spin rounded-full border-4 border-sf-blue border-t-transparent" />
+              <p className="text-muted-foreground text-sm">Cargando guía...</p>
+            </div>
+          </div>
+        }>
+          <DemoGuideContent />
+        </Suspense>
+      </ClientOnly>
+    </DemoErrorBoundary>
+  );
+}
+
+function DemoGuideContent() {
   const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
   const [expandedStep, setExpandedStep] = useState<string | null>(null);
   const [showTimerBar, setShowTimerBar] = useState(false);

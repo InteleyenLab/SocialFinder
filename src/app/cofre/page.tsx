@@ -38,10 +38,10 @@ const TIMELINE_STEPS = [
   },
   {
     id: 2,
-    label: 'Acuerdo de pago simulado',
+    label: 'Simulación de pago protegido',
     icon: CreditCard,
-    description: 'El comprador realiza un pago simulado que COFRE retiene como garantía.',
-    detail: 'En la versión MVP, el pago es simulado. En la versión final, COFRE retendrá fondos reales hasta confirmar la entrega satisfactoria.',
+    description: 'El comprador simula un pago que COFRE registraría como garantía en la versión real.',
+    detail: 'En el piloto MVP, el pago es simulado para validar la experiencia. En la versión final con integración financiera, COFRE registraría fondos reales hasta confirmar la entrega satisfactoria.',
     color: 'from-teal-700 to-teal-500',
     status: 'pago',
   },
@@ -65,10 +65,10 @@ const TIMELINE_STEPS = [
   },
   {
     id: 5,
-    label: 'Liberación',
+    label: 'Simulación de liberación',
     icon: Unlock,
-    description: 'COFRE libera los fondos al vendedor tras la confirmación del comprador.',
-    detail: 'Al confirmar la entrega satisfactoria, COFRE libera el pago retenido al vendedor. La transacción se marca como completada y ambas partes reciben su registro.',
+    description: 'COFRE simula la liberación del pago al vendedor tras la confirmación del comprador.',
+    detail: 'Al confirmar la entrega satisfactoria, COFRE simula la liberación del pago al vendedor. En la versión real, los fondos serían transferidos. La transacción se marca como completada y ambas partes reciben su registro.',
     color: 'from-green-500 to-green-400',
     status: 'liberacion',
   },
@@ -116,8 +116,8 @@ const PROBLEMS = [
    ═══════════════════════════════════════════════════════════ */
 
 const BUYER_BENEFITS = [
-  { icon: ShieldCheck, title: 'Dinero protegido', description: 'Tu pago se retiene hasta que confirmes la entrega satisfactoria del producto o servicio.' },
-  { icon: PackageCheck, title: 'Recibes lo que pagas', description: 'Si el producto no coincide con lo acordado, puedes abrir una disputa antes de la liberación.' },
+  { icon: ShieldCheck, title: 'Flujo de pago protegido (piloto)', description: 'En el piloto, el flujo simula que tu pago queda protegido hasta que confirmes la entrega. En producción, COFRE retendrá fondos reales.' },
+  { icon: PackageCheck, title: 'Recibes lo que pagas', description: 'Si el producto no coincide con lo acordado, puedes abrir una disputa antes de la liberación simulada del pago.' },
   { icon: BadgeCheck, title: 'Negocios verificados (piloto)', description: 'Solo operas con negocios que han verificado su identidad dentro de SOCIAL FINDER.' },
   { icon: FileText, title: 'Registro de transacción', description: 'Cada compra tiene un historial completo con fechas, montos y estados para tu seguridad.' },
   { icon: MessageSquareWarning, title: 'Mediación imparcial', description: 'Si algo sale mal, COFRE activa un proceso de mediación justo para resolver conflictos.' },
@@ -125,7 +125,7 @@ const BUYER_BENEFITS = [
 ];
 
 const SELLER_BENEFITS = [
-  { icon: Lock, title: 'Cobro garantizado', description: 'El pago del comprador queda retenido desde el inicio, asegurando que recibirás tu dinero al completar la entrega.' },
+  { icon: Lock, title: 'Flujo de cobro garantizado (piloto)', description: 'En el piloto, el flujo simula que el pago queda protegido desde el inicio. En producción, el cobro estaría garantizado al completar la entrega.' },
   { icon: ShieldCheck, title: 'Reputación construida', description: 'Cada transacción exitosa mejora tu trust score y atrae más compradores a tu negocio.' },
   { icon: BadgeCheck, title: 'Sello COFRE Activo', description: 'Mostrar el badge COFRE Activo en tu perfil genera confianza y diferencia tu negocio de la competencia.' },
   { icon: Scale, title: 'Protección contra reclamos injustos', description: 'El proceso de mediación también protege al vendedor de reclamaciones sin fundamento.' },
@@ -194,8 +194,8 @@ const FLOW_STEPS = [
   },
   {
     step: 2,
-    title: 'COFRE retiene el pago',
-    description: 'El comprador realiza el pago, que queda protegido en COFRE hasta confirmar la entrega.',
+    title: 'COFRE simula la retención del pago',
+    description: 'El comprador simula el pago, que se representa como protegido en COFRE hasta confirmar la entrega.',
     icon: Lock,
   },
   {
@@ -212,8 +212,8 @@ const FLOW_STEPS = [
   },
   {
     step: 5,
-    title: 'Fondos liberados',
-    description: 'COFRE libera los fondos al vendedor. Ambos reciben su registro de transacción.',
+    title: 'Simulación de liberación',
+    description: 'COFRE simula la liberación de fondos al vendedor. En producción, los fondos serían transferidos realmente. Ambos reciben su registro de transacción.',
     icon: Unlock,
   },
 ];
@@ -562,7 +562,7 @@ export default function COFREPage() {
     }
 
     setLeadSubmitted(true);
-    toast.success('¡Gracias por tu interés! Te contactaremos cuando COFRE esté listo.');
+    toast.success('¡Gracias por tu interés! Tu lead se guardó en el panel admin demo (/admin-demo).');
   };
 
   const handleCTA = (type: 'activate' | 'support') => {

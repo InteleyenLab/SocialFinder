@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/stores/app-store';
-import { BUSINESSES, REVIEWS, DEMO_USERS } from '@/data/mock-data';
+import { REVIEWS, DEMO_USERS } from '@/data/mock-data';
 import { formatCurrency, getTrustLevel, getWhatsAppLink, timeAgo } from '@/lib/utils';
 import type { Business, CofreStatus, PlanType } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -219,24 +219,46 @@ function getPilotItems(b: Business): PilotItem[] {
 // ═══════════════════════════════════════════════════════════════
 
 export default function DashboardPage() {
-  const { user, hydrated, hydrate, cofreTransactions, addCOFRELead, addDemoChange, reviews } = useAppStore();
+  const { user, hydrated, hydrate, cofreTransactions, addCOFRELead, addDemoChange, reviews, businesses } = useAppStore();
 
   // Hydrate on mount
   useEffect(() => { hydrate(); }, [hydrate]);
 
   // Always use demo seller as fallback — NO redirects
   const seller = user?.role === 'seller' ? user : DEMO_USERS.seller;
-  const business = BUSINESSES.find((b) => b.id === 'b001')!;
+
+  // Find business from store data (not static import)
+  // If logged in as seller, find their business; otherwise use first business with COFRE active as demo
+  const business = user?.role === 'seller'
+    ? businesses.find((b) => b.owner === user.name) || businesses.find((b) => b.cofreStatus === 'active') || businesses[0]
+    : businesses.find((b) => b.cofreStatus === 'active') || businesses[0];
+
+  const businessId = business?.id || 'b001';
 
   // Reviews for this business (from store + mock data)
-  const storeReviews = reviews.filter((r) => r.businessId === 'b001');
-  const mockReviews = REVIEWS.filter((r) => r.businessId === 'b001');
+  const storeReviews = reviews.filter((r) => r.businessId === businessId);
+  const mockReviews = REVIEWS.filter((r) => r.businessId === businessId);
   const businessReviews = storeReviews.length > 0 ? storeReviews : mockReviews;
 
   // COFRE transactions
-  const sellerTx = cofreTransactions.filter((tx) => tx.sellerBusinessId === 'b001');
+  const sellerTx = cofreTransactions.filter((tx) => tx.sellerBusinessId === businessId);
   const pendingTx = sellerTx.filter((tx) => tx.status === 'pending').length;
   const completedTx = sellerTx.filter((tx) => tx.status === 'completed').length;
+
+  // If no business found, show a fallback — always render, never crash
+  if (!business) {
+    return (
+      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <AlertTriangle className="h-10 w-10 text-sf-gold" />
+          <p className="text-muted-foreground">No se encontró el negocio. Intenta recargar la página.</p>
+          <Button variant="outline" onClick={() => window.location.reload()}>
+            Recargar
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   // Computed
   const profileProgress = calcProfileProgress(business);

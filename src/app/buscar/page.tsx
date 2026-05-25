@@ -56,6 +56,14 @@ function getGradient(name: string) {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   Normalize helper — removes accents/diacritics for search
+   ═══════════════════════════════════════════════════════════ */
+
+function normalize(str: string): string {
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/* ═══════════════════════════════════════════════════════════
    Search Result Card — dedicated to /buscar with all required fields
    ═══════════════════════════════════════════════════════════ */
 
@@ -230,21 +238,22 @@ function BuscarContent() {
 
     // Text search
     if (query.trim()) {
-      const q = query.toLowerCase().trim();
+      const q = normalize(query.trim());
       results = results.filter(b =>
-        b.name.toLowerCase().includes(q) ||
-        b.shortDescription.toLowerCase().includes(q) ||
-        b.description.toLowerCase().includes(q) ||
-        b.tags.some(t => t.toLowerCase().includes(q)) ||
-        b.category.toLowerCase().includes(q) ||
-        b.neighborhood.toLowerCase().includes(q) ||
-        b.city.toLowerCase().includes(q)
+        normalize(b.name).includes(q) ||
+        normalize(b.shortDescription).includes(q) ||
+        normalize(b.description).includes(q) ||
+        b.tags.some(t => normalize(t).includes(q)) ||
+        normalize(b.category).includes(q) ||
+        normalize(b.neighborhood).includes(q) ||
+        normalize(b.city).includes(q)
       );
     }
 
     // City
     if (city !== 'all') {
-      results = results.filter(b => b.city === city);
+      const normalizedCity = normalize(city);
+      results = results.filter(b => normalize(b.city) === normalizedCity);
     }
 
     // Category

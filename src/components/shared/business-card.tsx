@@ -54,14 +54,23 @@ export function BusinessCard({ business, compact = false }: BusinessCardProps) {
 
   return (
     <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-border/50 hover:-translate-y-1 hover:scale-[1.01]">
-      {/* Gradient Image Placeholder */}
-      <div className={`relative h-36 sm:h-44 bg-gradient-to-br ${getGradientFromName(business.name)} overflow-hidden`}>
-        {/* Large initial letter */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-5xl sm:text-6xl font-black text-white/20 select-none">
-            {business.name.charAt(0).toUpperCase()}
-          </span>
-        </div>
+      {/* Cover Image */}
+      <div className={`relative h-36 sm:h-44 overflow-hidden ${business.coverImage ? '' : 'bg-gradient-to-br ' + getGradientFromName(business.name)}`}>
+        {business.coverImage ? (
+          <img
+            src={business.coverImage}
+            alt={business.name}
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-5xl sm:text-6xl font-black text-white/20 select-none">
+              {business.name.charAt(0).toUpperCase()}
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
 
         {/* Badges overlay top-left */}
         <div className="absolute top-2 left-2 flex gap-1 flex-wrap">

@@ -48,7 +48,7 @@ interface RoadmapPhase {
 const phases: RoadmapPhase[] = [
   {
     id: 'mvp',
-    quarter: 'Q1 2025 (estimado)',
+    quarter: 'Mayo 2026 (estimado)',
     title: 'MVP SOCIAL FINDER',
     description: 'Producto funcional con búsqueda, perfiles y Trust Score',
     details: [
@@ -66,7 +66,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'cartagena',
-    quarter: 'Q2 2025 (estimado)',
+    quarter: 'Junio 2026 (estimado)',
     title: 'Piloto Cartagena',
     description: 'Validación con usuarios reales en la ciudad',
     details: [
@@ -84,7 +84,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'expansion-co',
-    quarter: 'Q3 2025 (estimado)',
+    quarter: 'Julio-Agosto 2026 (estimado)',
     title: 'Expansión a 5 ciudades',
     description: 'Bogotá, Medellín, Cali, Barranquilla, Santa Marta',
     details: [
@@ -101,7 +101,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'cofre-aliada',
-    quarter: 'Q4 2025 (estimado)',
+    quarter: 'Q4 2026 (estimado)',
     title: 'COFRE como herramienta aliada',
     description: 'Simulador de pagos protegidos integrado a SOCIAL FINDER',
     details: [
