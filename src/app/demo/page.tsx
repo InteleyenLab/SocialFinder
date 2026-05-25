@@ -45,6 +45,7 @@ import {
   Building2,
   Code2,
   Timer,
+  Info,
 } from 'lucide-react';
 import {
   Card,
@@ -1229,14 +1230,23 @@ export default function DemoGuidePage() {
 
                       <Card className={`${accent.border} shadow-premium overflow-hidden`}>
                         {/* Step header — always visible */}
-                        <button
-                          type="button"
+                        <div
+                          role="button"
+                          tabIndex={0}
                           onClick={() =>
                             setExpandedStep(
                               isOpen ? null : `step-${scriptStep.step}`
                             )
                           }
-                          className="w-full text-left"
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setExpandedStep(
+                                isOpen ? null : `step-${scriptStep.step}`
+                              );
+                            }
+                          }}
+                          className="w-full text-left cursor-pointer"
                         >
                           <CardHeader className="pb-3">
                             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
@@ -1302,7 +1312,7 @@ export default function DemoGuidePage() {
                               </div>
                             </div>
                           </CardHeader>
-                        </button>
+                        </div>
 
                         {/* Expandable content */}
                         <AnimatePresence>
