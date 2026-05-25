@@ -85,12 +85,12 @@ const BADGES: BadgeDef[] = [
   {
     id: 'premium',
     emoji: '💎',
-    name: 'Premium',
-    description: 'Suscriptor plan Premium',
+    name: 'Empresarial',
+    description: 'Suscriptor plan Empresarial',
     color: 'text-purple-700 dark:text-purple-300',
     bgColor: 'bg-purple-100 dark:bg-purple-900/30',
     borderColor: 'border-purple-200 dark:border-purple-800',
-    criteria: 'Suscripción activa al plan Premium',
+    criteria: 'Suscripción activa al plan Empresarial',
     icon: Diamond,
   },
   {
@@ -360,7 +360,7 @@ export default function PremiosPage() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold text-sm truncate">{business.name}</h3>
-                            {business.hasCOFRE && (
+                            {business.cofreStatus === 'active' && (
                               <Lock className="h-3 w-3 text-sf-teal shrink-0" />
                             )}
                           </div>

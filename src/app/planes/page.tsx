@@ -9,11 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import Link from 'next/link';
+import { PLAN_PRICES, PLAN_FEATURES } from '@/lib/types';
+import { formatCurrency } from '@/lib/utils';
 
 const PLANS = [
   {
-    id: 'free',
-    name: 'Free',
+    id: 'gratis' as const,
+    name: 'Gratis',
     price: '$0',
     period: '/mes',
     description: 'Empieza a mostrar tu negocio al mundo',
@@ -24,7 +26,7 @@ const PLANS = [
     badge: null,
     features: [
       { name: 'Perfil básico', included: true },
-      { name: '5 fotos', included: true },
+      { name: '3 fotos', included: true },
       { name: 'Sin COFRE', included: false },
       { name: 'Soporte comunidad', included: true },
       { name: 'Badge verificado', included: false },
@@ -32,14 +34,14 @@ const PLANS = [
       { name: 'Fotos ilimitadas', included: false },
       { name: 'Asesor personalizado', included: false },
     ],
-    cta: 'Plan Free',
+    cta: 'Plan Gratis',
     ctaHref: '/registro',
     ctaVariant: 'outline' as const,
   },
   {
-    id: 'pro',
+    id: 'pro' as const,
     name: 'Pro',
-    price: '$29.000',
+    price: formatCurrency(PLAN_PRICES.pro.monthly),
     period: '/mes',
     description: 'Destaca y vende con confianza usando COFRE',
     icon: Zap,
@@ -50,7 +52,7 @@ const PLANS = [
     popular: true,
     features: [
       { name: 'Perfil destacado', included: true },
-      { name: '20 fotos', included: true },
+      { name: '15 fotos', included: true },
       { name: 'COFRE activo', included: true },
       { name: 'Soporte prioritario', included: true },
       { name: 'Badge verificado', included: true },
@@ -63,9 +65,9 @@ const PLANS = [
     ctaVariant: 'default' as const,
   },
   {
-    id: 'premium',
-    name: 'Premium',
-    price: '$79.000',
+    id: 'empresarial' as const,
+    name: 'Empresarial',
+    price: formatCurrency(PLAN_PRICES.empresarial.monthly),
     period: '/mes',
     description: 'Todo incluido para maximizar tus ventas',
     icon: Crown,
@@ -83,21 +85,21 @@ const PLANS = [
       { name: 'Prioridad en búsquedas', included: true },
       { name: 'Soporte 24/7', included: true },
     ],
-    cta: 'Elegir Premium',
+    cta: 'Elegir Empresarial',
     ctaHref: null,
     ctaVariant: 'default' as const,
   },
 ];
 
 const COMPARISON_ROWS = [
-  { feature: 'Perfil de negocio', free: 'Básico', pro: 'Destacado', premium: 'Premium + prioridad' },
-  { feature: 'Fotos', free: '5', pro: '20', premium: 'Ilimitadas' },
-  { feature: 'COFRE', free: '—', pro: 'Activo', premium: 'Activo + analytics' },
-  { feature: 'Badge verificado', free: false, pro: true, premium: true },
-  { feature: 'Top ventas badge', free: false, pro: false, premium: true },
-  { feature: 'Estadísticas', free: false, pro: 'Básicas', premium: 'Avanzadas' },
-  { feature: 'Soporte', free: 'Comunidad', pro: 'Prioritario', premium: '24/7 + asesor' },
-  { feature: 'Prioridad en búsquedas', free: false, pro: false, premium: true },
+  { feature: 'Perfil de negocio', gratis: 'Básico', pro: 'Destacado', empresarial: 'Premium + prioridad' },
+  { feature: 'Fotos', gratis: '3', pro: '15', empresarial: 'Ilimitadas' },
+  { feature: 'COFRE', gratis: '—', pro: 'Activo', empresarial: 'Activo + analytics' },
+  { feature: 'Badge verificado', gratis: false, pro: true, empresarial: true },
+  { feature: 'Top ventas badge', gratis: false, pro: false, empresarial: true },
+  { feature: 'Estadísticas', gratis: false, pro: 'Básicas', empresarial: 'Avanzadas' },
+  { feature: 'Soporte', gratis: 'Comunidad', pro: 'Prioritario', empresarial: '24/7 + asesor' },
+  { feature: 'Prioridad en búsquedas', gratis: false, pro: false, empresarial: true },
 ];
 
 export default function PlanesPage() {
@@ -127,7 +129,7 @@ export default function PlanesPage() {
               <span className="text-sf-teal">impulsa</span> tu negocio
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Desde gratis hasta premium, cada plan está diseñado para acompañar tu crecimiento
+              Desde gratis hasta empresarial, cada plan está diseñado para acompañar tu crecimiento
             </p>
           </motion.div>
         </div>
@@ -216,7 +218,7 @@ export default function PlanesPage() {
                         className={`w-full gap-2 ${
                           plan.popular
                             ? 'cofre-gradient text-white hover:opacity-90'
-                            : plan.id === 'premium'
+                            : plan.id === 'empresarial'
                             ? 'bg-amber-500 hover:bg-amber-600 text-white'
                             : ''
                         }`}
@@ -253,12 +255,12 @@ export default function PlanesPage() {
               <thead>
                 <tr className="border-b">
                   <th className="text-left py-3 px-4 font-semibold">Característica</th>
-                  <th className="text-center py-3 px-4 font-semibold">Free</th>
+                  <th className="text-center py-3 px-4 font-semibold">Gratis</th>
                   <th className="text-center py-3 px-4 font-semibold">
                     <span className="text-sf-teal">Pro</span>
                   </th>
                   <th className="text-center py-3 px-4 font-semibold">
-                    <span className="text-sf-gold">Premium</span>
+                    <span className="text-sf-gold">Empresarial</span>
                   </th>
                 </tr>
               </thead>
@@ -266,7 +268,7 @@ export default function PlanesPage() {
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.feature} className="border-b last:border-0">
                     <td className="py-3 px-4 font-medium">{row.feature}</td>
-                    {(['free', 'pro', 'premium'] as const).map((plan) => {
+                    {(['gratis', 'pro', 'empresarial'] as const).map((plan) => {
                       const value = row[plan];
                       return (
                         <td key={plan} className="text-center py-3 px-4">
@@ -305,7 +307,7 @@ export default function PlanesPage() {
             <Shield className="h-12 w-12 text-sf-teal mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">¿No estás seguro?</h2>
             <p className="text-muted-foreground mb-6">
-              Empieza con el plan Free y mejora cuando estés listo. Todos los planes incluyen el respaldo de SOCIAL FINDER.
+              Empieza con el plan Gratis y mejora cuando estés listo. Todos los planes incluyen el respaldo de SOCIAL FINDER.
             </p>
             <Link href="/registro">
               <Button size="lg" className="cofre-gradient text-white hover:opacity-90 gap-2">

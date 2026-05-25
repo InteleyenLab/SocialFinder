@@ -4,36 +4,45 @@
 
 // ── Core Domain Types ──
 
+export type CofreStatus = 'active' | 'requested' | 'none';
+export type PlanType = 'gratis' | 'pro' | 'empresarial';
+
 export interface Business {
   id: string;
   slug: string;
   name: string;
-  description: string;
   category: string;
   city: string;
   neighborhood: string;
+  shortDescription: string;
+  description: string;
   phone: string;
   whatsapp: string;
   instagram: string;
   website?: string;
   owner: string;
   verified: boolean;
-  hasCOFRE: boolean;
+  cofreStatus: CofreStatus;
   trustScore: number;
   rating: number;
   reviewCount: number;
-  photos: string[];
+  coverImage: string;
+  feed: string[];
+  logo: string;
   badges: string[];
   joinedDate: string;
-  plan: 'free' | 'pro' | 'premium';
+  plan: PlanType;
   tags: string[];
-  shortDescription: string;
+  horario: string;
+  metodosPago: string[];
+  metodosEntrega: string[];
 }
 
 export interface Review {
   id: string;
   businessId: string;
   author: string;
+  avatar?: string;
   rating: number;
   comment: string;
   date: string;
@@ -86,22 +95,22 @@ export type Category =
   | 'reparaciones' | 'productos-digitales';
 
 export const CATEGORIES: { value: Category; label: string; icon: string }[] = [
-  { value: 'moda', label: 'Moda', icon: 'Shirt' },
-  { value: 'belleza', label: 'Belleza', icon: 'Sparkles' },
+  { value: 'moda', label: 'Moda y accesorios', icon: 'Shirt' },
+  { value: 'belleza', label: 'Belleza y cuidado personal', icon: 'Sparkles' },
   { value: 'gastronomia', label: 'Gastronomía', icon: 'ChefHat' },
   { value: 'tecnologia', label: 'Tecnología', icon: 'Monitor' },
-  { value: 'hogar', label: 'Hogar', icon: 'Home' },
-  { value: 'salud', label: 'Salud', icon: 'Heart' },
-  { value: 'servicios-profesionales', label: 'Servicios Profesionales', icon: 'Briefcase' },
+  { value: 'hogar', label: 'Hogar y decoración', icon: 'Home' },
+  { value: 'salud', label: 'Salud y bienestar', icon: 'Heart' },
+  { value: 'servicios-profesionales', label: 'Servicios profesionales', icon: 'Briefcase' },
   { value: 'mascotas', label: 'Mascotas', icon: 'PawPrint' },
   { value: 'vehiculos', label: 'Vehículos', icon: 'Car' },
   { value: 'educacion', label: 'Educación', icon: 'GraduationCap' },
-  { value: 'turismo', label: 'Turismo', icon: 'Palmtree' },
+  { value: 'turismo', label: 'Turismo y experiencias', icon: 'Palmtree' },
   { value: 'eventos', label: 'Eventos', icon: 'PartyPopper' },
   { value: 'artesanias', label: 'Artesanías', icon: 'Palette' },
-  { value: 'deportes', label: 'Deportes', icon: 'Dumbbell' },
-  { value: 'reparaciones', label: 'Reparaciones', icon: 'Wrench' },
-  { value: 'productos-digitales', label: 'Productos Digitales', icon: 'Download' },
+  { value: 'deportes', label: 'Deportes y fitness', icon: 'Dumbbell' },
+  { value: 'reparaciones', label: 'Reparaciones y mantenimiento', icon: 'Wrench' },
+  { value: 'productos-digitales', label: 'Productos digitales', icon: 'Download' },
 ];
 
 // ── Cities & Neighborhoods ──
@@ -119,6 +128,27 @@ export const CARTAGENA_NEIGHBORHOODS = [
   'San Lázaro', 'El Pozón', 'La Consolata', 'Chiquinquirá',
   'Nelson Mandela', 'Las Flores', 'San Francisco', 'Torices',
   'Los Alpes', 'El Prado', 'Bosque', 'La Castellana', 'Paseo de la Castellana'
+];
+
+export const BOGOTA_NEIGHBORHOODS = [
+  'Chapinero', 'Zona Rosa', 'La Candelaria', 'Teusaquillo', 'Usaquén',
+  'Suba', 'Kennedy', 'Engativá', 'Barrios Unidos', 'Puente Aranda',
+  'Centro Internacional', 'Chico', 'Santa Bárbara', 'Cedritos', 'Modelia'
+];
+
+export const MEDELLIN_NEIGHBORHOODS = [
+  'El Poblado', 'Laureles', 'Envigado', 'Sabaneta', 'Belén',
+  'Centro', 'Bello', 'Itagüí', 'Concepción', 'Florida Nueva'
+];
+
+export const CALI_NEIGHBORHOODS = [
+  'Granada', 'San Fernando', 'Chapinero', 'Ciudad Jardín', 'Versalles',
+  'San Antonio', 'Tequendama', 'Centro', 'Bellavista', 'Normandía'
+];
+
+export const BARRANQUILLA_NEIGHBORHOODS = [
+  'Alto Prado', 'Villa Country', 'Centro', 'Riomar', 'Boston',
+  'El Golf', 'La Campiña', 'Miramar', 'Siape', 'La Sierra'
 ];
 
 // ── URL-friendly city slugs ──
@@ -148,10 +178,10 @@ export const CITY_SLUGS: Record<string, string> = {
 export interface BadgeDefinition {
   id: string;
   label: string;
-  icon: string; // lucide icon name
-  color: string; // tailwind text color class
-  bgColor: string; // tailwind bg color class
-  borderColor: string; // tailwind border color class
+  icon: string;
+  color: string;
+  bgColor: string;
+  borderColor: string;
   description: string;
   criteria: string;
 }
@@ -209,13 +239,13 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'premium',
-    label: 'Premium',
+    label: 'Empresarial',
     icon: 'Crown',
     color: 'text-oro',
     bgColor: 'bg-oro-50',
     borderColor: 'border-oro-100',
-    description: 'Plan Premium activo',
-    criteria: 'Suscripción al plan Premium vigente',
+    description: 'Plan Empresarial activo',
+    criteria: 'Suscripción al plan Empresarial vigente',
   },
   {
     id: 'impacto-social',
@@ -253,33 +283,33 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
 
 export interface PlanFeature {
   name: string;
-  free: boolean | string;
+  gratis: boolean | string;
   pro: boolean | string;
-  premium: boolean | string;
+  empresarial: boolean | string;
 }
 
 export const PLAN_FEATURES: PlanFeature[] = [
-  { name: 'Perfil de negocio', free: true, pro: true, premium: true },
-  { name: 'Hasta 3 fotos', free: true, pro: false, premium: false },
-  { name: 'Hasta 15 fotos', free: false, pro: true, premium: true },
-  { name: 'Fotos ilimitadas', free: false, pro: false, premium: true },
-  { name: 'Verificación de identidad', free: false, pro: true, premium: true },
-  { name: 'Badge Verificado', free: false, pro: true, premium: true },
-  { name: 'Estadísticas básicas', free: true, pro: true, premium: true },
-  { name: 'Estadísticas avanzadas', free: false, pro: true, premium: true },
-  { name: 'Aparecer en búsquedas', free: 'Básico', pro: 'Destacado', premium: 'Prioritario' },
-  { name: 'COFRE protección', free: false, pro: '5/mes', premium: 'Ilimitado' },
-  { name: 'Respuestas a reseñas', free: false, pro: true, premium: true },
-  { name: 'Soporte prioritario', free: false, pro: true, premium: true },
-  { name: 'Badges premium', free: false, pro: false, premium: true },
-  { name: 'Promociones destacadas', free: false, pro: '1/mes', premium: '5/mes' },
-  { name: 'Informe mensual', free: false, pro: true, premium: true },
-  { name: 'Asesor personalizado', free: false, pro: false, premium: true },
-  { name: 'Acceso Academy completo', free: 'Básico', pro: 'Avanzado', premium: 'Completo + 1:1' },
+  { name: 'Perfil de negocio', gratis: true, pro: true, empresarial: true },
+  { name: 'Hasta 3 fotos', gratis: true, pro: false, empresarial: false },
+  { name: 'Hasta 15 fotos', gratis: false, pro: true, empresarial: true },
+  { name: 'Fotos ilimitadas', gratis: false, pro: false, empresarial: true },
+  { name: 'Verificación de identidad', gratis: false, pro: true, empresarial: true },
+  { name: 'Badge Verificado', gratis: false, pro: true, empresarial: true },
+  { name: 'Estadísticas básicas', gratis: true, pro: true, empresarial: true },
+  { name: 'Estadísticas avanzadas', gratis: false, pro: true, empresarial: true },
+  { name: 'Aparecer en búsquedas', gratis: 'Básico', pro: 'Destacado', empresarial: 'Prioritario' },
+  { name: 'COFRE protección', gratis: false, pro: '5/mes', empresarial: 'Ilimitado' },
+  { name: 'Respuestas a reseñas', gratis: false, pro: true, empresarial: true },
+  { name: 'Soporte prioritario', gratis: false, pro: true, empresarial: true },
+  { name: 'Badges empresariales', gratis: false, pro: false, empresarial: true },
+  { name: 'Promociones destacadas', gratis: false, pro: '1/mes', empresarial: '5/mes' },
+  { name: 'Informe mensual', gratis: false, pro: true, empresarial: true },
+  { name: 'Asesor personalizado', gratis: false, pro: false, empresarial: true },
+  { name: 'Acceso Academy completo', gratis: 'Básico', pro: 'Avanzado', empresarial: 'Completo + 1:1' },
 ];
 
 export const PLAN_PRICES = {
-  free: { monthly: 0, annual: 0, label: 'Gratis' },
+  gratis: { monthly: 0, annual: 0, label: 'Gratis' },
   pro: { monthly: 49900, annual: 449100, label: 'Pro' },
-  premium: { monthly: 89900, annual: 809100, label: 'Premium' },
+  empresarial: { monthly: 89900, annual: 809100, label: 'Empresarial' },
 } as const;

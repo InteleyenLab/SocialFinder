@@ -46,12 +46,12 @@ function TrustScoreBadge({ score }: { score: number }) {
 
 function PlanBadge({ plan }: { plan: Business['plan'] }) {
   switch (plan) {
-    case 'premium':
-      return <Badge className="bg-amber-500 hover:bg-amber-600">Premium</Badge>;
+    case 'empresarial':
+      return <Badge className="bg-amber-500 hover:bg-amber-600">Empresarial</Badge>;
     case 'pro':
       return <Badge className="bg-blue-500 hover:bg-blue-600">Pro</Badge>;
-    case 'free':
-      return <Badge variant="outline">Free</Badge>;
+    case 'gratis':
+      return <Badge variant="outline">Gratis</Badge>;
   }
 }
 
@@ -245,8 +245,10 @@ export default function AdminDemoPage() {
                             <PlanBadge plan={b.plan} />
                           </TableCell>
                           <TableCell>
-                            {b.hasCOFRE ? (
+                            {b.cofreStatus === 'active' ? (
                               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                            ) : b.cofreStatus === 'requested' ? (
+                              <Clock className="w-4 h-4 text-amber-500" />
                             ) : (
                               <XCircle className="w-4 h-4 text-muted-foreground/40" />
                             )}

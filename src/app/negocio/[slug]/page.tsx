@@ -27,6 +27,9 @@ import {
   ArrowLeft,
   CheckCircle2,
   Send,
+  Clock,
+  CreditCard,
+  Truck,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -123,8 +126,8 @@ export default function BusinessProfilePage() {
   const fav = isFavorite(business.id);
   const businessReviews = reviews.filter((r) => r.businessId === business.id);
   const gradients = getGradients(business.name);
-  const planLabel = business.plan === 'premium' ? '⭐ Premium' : business.plan === 'pro' ? 'Pro' : 'Gratuito';
-  const planColor = business.plan === 'premium' ? 'gold-gradient' : business.plan === 'pro' ? 'tech-gradient' : 'bg-muted';
+  const planLabel = business.plan === 'empresarial' ? '⭐ Empresarial' : business.plan === 'pro' ? 'Pro' : 'Gratis';
+  const planColor = business.plan === 'empresarial' ? 'gold-gradient' : business.plan === 'pro' ? 'tech-gradient' : 'bg-muted';
   const categoryLabel = business.category.charAt(0).toUpperCase() + business.category.slice(1).replace('-', ' ');
 
   const handleSubmitReview = () => {
@@ -165,32 +168,42 @@ export default function BusinessProfilePage() {
               transition={{ duration: 0.4, delay: 0.1 }}
             >
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl overflow-hidden">
-                {business.photos.map((_, i) => (
-                  <div
-                    key={i}
-                    className={`relative aspect-square bg-gradient-to-br ${gradients[i % gradients.length]} flex items-center justify-center ${
-                      i === 0 ? 'col-span-2 row-span-2' : ''
-                    }`}
-                  >
-                    <span className={`${i === 0 ? 'text-6xl' : 'text-3xl'} font-bold text-white/30`}>
-                      {business.name.charAt(0)}
-                    </span>
-                    {i === 0 && (
-                      <span className="absolute bottom-3 left-3 text-sm font-medium text-white/60">
-                        {business.name}
-                      </span>
+                {/* Cover image as large first item */}
+                <div
+                  className="relative aspect-square col-span-2 row-span-2 bg-gradient-to-br bg-cover bg-center"
+                  style={{ backgroundImage: business.coverImage ? `url(${business.coverImage})` : undefined }}
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br ${gradients[0]} flex items-center justify-center`}>
+                    {business.logo ? (
+                      <span className="text-6xl font-bold text-white/80">{business.logo}</span>
+                    ) : (
+                      <span className="text-6xl font-bold text-white/30">{business.name.charAt(0)}</span>
                     )}
                   </div>
+                  <span className="absolute bottom-3 left-3 text-sm font-medium text-white/60">
+                    {business.name}
+                  </span>
+                </div>
+                {/* Feed images */}
+                {business.feed.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`relative aspect-square bg-gradient-to-br ${gradients[(i + 1) % gradients.length]} flex items-center justify-center`}
+                  >
+                    <span className="text-3xl font-bold text-white/30">
+                      {business.name.charAt(i + 1) || business.name.charAt(0)}
+                    </span>
+                  </div>
                 ))}
-                {/* Fill grid if fewer than 5 photos */}
-                {business.photos.length < 5 &&
-                  Array.from({ length: 5 - business.photos.length }).map((_, i) => (
+                {/* Fill grid if fewer than 5 total images */}
+                {(1 + business.feed.length) < 5 &&
+                  Array.from({ length: 5 - 1 - business.feed.length }).map((_, i) => (
                     <div
                       key={`fill-${i}`}
-                      className={`relative aspect-square bg-gradient-to-br ${gradients[(business.photos.length + i) % gradients.length]} flex items-center justify-center`}
+                      className={`relative aspect-square bg-gradient-to-br ${gradients[(1 + business.feed.length + i) % gradients.length]} flex items-center justify-center`}
                     >
                       <span className="text-3xl font-bold text-white/20">
-                        {business.name.charAt(i + 1) || business.name.charAt(0)}
+                        {business.name.charAt(i + 2) || business.name.charAt(0)}
                       </span>
                     </div>
                   ))}
@@ -264,6 +277,8 @@ export default function BusinessProfilePage() {
                               ? 'bg-sf-green/10 text-sf-green'
                               : badge === 'Eco-Friendly'
                               ? 'bg-sf-green/10 text-sf-green'
+                              : badge === 'Empresarial'
+                              ? 'bg-amber-500/10 text-amber-600'
                               : badge === 'Artesanal'
                               ? 'bg-amber-500/10 text-amber-600'
                               : badge === 'Garantía'
@@ -346,7 +361,7 @@ export default function BusinessProfilePage() {
             </motion.div>
 
             {/* COFRE Section */}
-            {business.hasCOFRE && (
+            {business.cofreStatus === 'active' && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -369,6 +384,52 @@ export default function BusinessProfilePage() {
                             Simular transacción COFRE
                           </Button>
                         </Link>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+            {business.cofreStatus === 'requested' && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.4 }}
+              >
+                <Card className="border-teal-300 dark:border-teal-700 border-2 border-dashed">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-teal-50 dark:bg-teal-950/30">
+                        <Shield className="h-6 w-6 text-teal-500" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-teal-600 dark:text-teal-400 mb-1">COFRE Solicitado</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Este negocio ha solicitado activar COFRE. La protección de transacciones estará disponible próximamente.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+            {business.cofreStatus === 'none' && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.4 }}
+              >
+                <Card className="border-dashed border-muted-foreground/20">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-muted">
+                        <Shield className="h-6 w-6 text-muted-foreground" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold mb-1">Protección COFRE no disponible</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Este negocio aún no tiene COFRE activo. Las transacciones no cuentan con protección de pago.
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -541,6 +602,38 @@ export default function BusinessProfilePage() {
                     <span className="text-sm text-muted-foreground">Propietario</span>
                     <span className="text-sm font-medium">{business.owner}</span>
                   </div>
+                  <Separator />
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5" />
+                      Horario
+                    </span>
+                    <span className="text-sm font-medium">{business.horario}</span>
+                  </div>
+                  <Separator />
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-sm text-muted-foreground flex items-center gap-1.5 shrink-0">
+                      <CreditCard className="h-3.5 w-3.5" />
+                      Pagos
+                    </span>
+                    <div className="flex flex-wrap gap-1 justify-end">
+                      {business.metodosPago.map((m) => (
+                        <Badge key={m} variant="outline" className="text-[10px] h-5">{m}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <Separator />
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-sm text-muted-foreground flex items-center gap-1.5 shrink-0">
+                      <Truck className="h-3.5 w-3.5" />
+                      Entrega
+                    </span>
+                    <div className="flex flex-wrap gap-1 justify-end">
+                      {business.metodosEntrega.map((m) => (
+                        <Badge key={m} variant="outline" className="text-[10px] h-5">{m}</Badge>
+                      ))}
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -590,10 +683,16 @@ export default function BusinessProfilePage() {
                         <CheckCircle2 className="h-4 w-4 text-sf-green" />
                         <span>Identidad verificada</span>
                       </div>
-                      {business.hasCOFRE && (
+                      {business.cofreStatus === 'active' && (
                         <div className="flex items-center gap-2">
                           <Shield className="h-4 w-4 text-sf-teal" />
                           <span>Pagos seguros con COFRE</span>
+                        </div>
+                      )}
+                      {business.cofreStatus === 'requested' && (
+                        <div className="flex items-center gap-2">
+                          <Shield className="h-4 w-4 text-teal-500" />
+                          <span>COFRE solicitado</span>
                         </div>
                       )}
                       {business.reviewCount >= 20 && (

@@ -357,7 +357,7 @@ export default function DashboardPage() {
                 <InfoItem label="Propietario" value={business?.owner || seller.name} icon={<User className="h-4 w-4" />} />
                 <InfoItem label="Ciudad" value={`${business?.city || 'Cartagena'}, ${business?.neighborhood || ''}`} icon={<Eye className="h-4 w-4" />} />
                 <InfoItem label="Categoría" value={business?.category || 'General'} icon={<Package className="h-4 w-4" />} />
-                <InfoItem label="Plan actual" value={business?.plan || 'free'} icon={<Star className="h-4 w-4" />} />
+                <InfoItem label="Plan actual" value={business?.plan || 'gratis'} icon={<Star className="h-4 w-4" />} />
                 <InfoItem label="Teléfono" value={business?.phone || seller.phone || '-'} icon={<MessageSquare className="h-4 w-4" />} />
                 <InfoItem label="Instagram" value={business?.instagram || '-'} icon={<ExternalLink className="h-4 w-4" />} />
                 <InfoItem

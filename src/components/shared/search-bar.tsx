@@ -51,7 +51,7 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
     }
 
     if (onlyCOFRE) {
-      results = results.filter((b) => b.hasCOFRE);
+      results = results.filter((b) => b.cofreStatus === 'active' || b.cofreStatus === 'requested');
     }
 
     if (onlyVerified) {

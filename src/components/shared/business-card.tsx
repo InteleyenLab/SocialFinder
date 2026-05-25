@@ -30,10 +30,10 @@ function getGradientFromName(name: string): string {
 }
 
 function getPlanBadge(plan: Business["plan"]) {
-  if (plan === "premium") {
+  if (plan === "empresarial") {
     return (
       <Badge className="gold-gradient text-white border-0 text-[10px] font-bold px-1.5 py-0">
-        ⭐ Premium
+        ⭐ Empresarial
       </Badge>
     );
   }
@@ -76,8 +76,11 @@ export function BusinessCard({ business, compact = false }: BusinessCardProps) {
               Verificado
             </Badge>
           )}
-          {business.hasCOFRE && (
-            <CofreBadge size="sm" active />
+          {business.cofreStatus === 'active' && (
+            <CofreBadge size="sm" status="active" />
+          )}
+          {business.cofreStatus === 'requested' && (
+            <CofreBadge size="sm" status="requested" />
           )}
         </div>
 
@@ -105,7 +108,7 @@ export function BusinessCard({ business, compact = false }: BusinessCardProps) {
         </Button>
 
         {/* Plan badge bottom-right */}
-        {business.plan !== "free" && (
+        {business.plan !== "gratis" && (
           <div className="absolute bottom-2 right-2">
             {getPlanBadge(business.plan)}
           </div>

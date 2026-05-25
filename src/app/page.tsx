@@ -322,7 +322,7 @@ export default function HomePage() {
 
                     <div className="mt-4 pt-4 border-t flex items-center justify-center gap-2 text-sm text-sf-teal font-medium">
                       <Star className="h-4 w-4 fill-sf-teal" />
-                      +{BUSINESSES.filter(b => b.hasCOFRE).length} negocios con COFRE activo
+                      +{BUSINESSES.filter(b => b.cofreStatus === 'active').length} negocios con COFRE activo
                     </div>
                   </CardContent>
                 </Card>
