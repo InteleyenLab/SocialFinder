@@ -54,6 +54,14 @@ export const useAppStore = create<AppState>((set, get) => ({
       const stored = localStorage.getItem('sf_app_state');
       if (stored) {
         const parsed = JSON.parse(stored);
+        // Merge stored businesses with enriched defaults so new fields are always present
+        const storedBiz = parsed.businesses || [];
+        const businesses = BUSINESSES.map(enriched => {
+          const stored = storedBiz.find((s: Business) => s.id === enriched.id);
+          if (!stored) return enriched;
+          // Merge: stored values take priority, but missing fields fall back to enriched
+          return { ...enriched, ...stored };
+        });
         set({
           favorites: parsed.favorites || [],
           cofreTransactions: parsed.cofreTransactions || [],
@@ -62,7 +70,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           registrationLeads: parsed.registrationLeads || [],
           demoChanges: parsed.demoChanges || [],
           reviews: parsed.reviews || REVIEWS,
-          businesses: parsed.businesses || BUSINESSES,
+          businesses,
           user: parsed.user || null,
           isLoggedIn: parsed.isLoggedIn || false,
           hydrated: true,

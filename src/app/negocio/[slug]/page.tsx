@@ -132,12 +132,14 @@ function isOpenNow(horario: string): { open: boolean; label: string } {
   return { open: false, label: 'Cerrado ahora' };
 }
 
-function formatNumber(n: number): string {
+function formatNumber(n: number | undefined): string {
+  if (n == null) return '0';
   if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
   return n.toString();
 }
 
-function formatViews(n: number): string {
+function formatViews(n: number | undefined): string {
+  if (n == null) return '0';
   if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
   return n.toString();
@@ -437,11 +439,11 @@ export default function BusinessProfilePage() {
               <p className="text-xs text-muted-foreground">Seguidores</p>
             </div>
             <div className="text-center">
-              <p className="text-lg font-bold">{business.publications}</p>
+              <p className="text-lg font-bold">{business.publications ?? 0}</p>
               <p className="text-xs text-muted-foreground">Publicaciones</p>
             </div>
             <div className="text-center">
-              <p className="text-lg font-bold">{business.clientsServed}</p>
+              <p className="text-lg font-bold">{business.clientsServed ?? 0}</p>
               <p className="text-xs text-muted-foreground">Clientes</p>
             </div>
             <div className="text-center">
@@ -552,7 +554,7 @@ export default function BusinessProfilePage() {
         {/* ═══════════════════════════════════════════
             STORIES / HIGHLIGHTS ROW
             ═══════════════════════════════════════════ */}
-        {business.stories.length > 0 && (
+        {(business.stories?.length ?? 0) > 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 }}>
             <div className="mt-5 flex gap-4 overflow-x-auto pb-2 scrollbar-none">
               {business.stories.map((story) => (
@@ -596,7 +598,7 @@ export default function BusinessProfilePage() {
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
 
                   {/* Post Grid - Mixed social feed layout */}
-                  {business.posts.length > 0 ? (
+                  {(business.posts?.length ?? 0) > 0 ? (
                     <div className="space-y-3">
                       {(() => {
                         // Group posts: every 3rd is a featured card, the other 2 are compact grid
