@@ -3,7 +3,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ═══════════════════════════════════════════════════════════
+   SOCIAL FINDER + COFRE — Premium Visual Identity
+   ═══════════════════════════════════════════════════════════ */
+
 @theme inline {
+  /* ── shadcn/ui semantic tokens ── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -41,29 +46,108 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── SOCIAL FINDER brand palette ── */
+  --color-azul-confianza: #2563EB;
+  --color-violeta-tecnologia: #7C3AED;
+  --color-verde-crecimiento: #10B981;
+  --color-sf-fondo: #F8FAFC;
+  --color-sf-texto: #0F172A;
+
+  /* ── COFRE brand palette ── */
+  --color-teal-seguridad: #0F766E;
+  --color-oro: #F59E0B;
+  --color-oscuro-premium: #0B1120;
+  --color-verde-confianza: #22C55E;
+
+  /* ── Legacy aliases (backwards compat) ── */
   --color-sf-blue: #2563EB;
   --color-sf-violet: #7C3AED;
   --color-sf-green: #10B981;
   --color-sf-teal: #0F766E;
   --color-sf-gold: #F59E0B;
+
+  /* ── Extended palette shades ── */
+  --color-azul-50: #eff6ff;
+  --color-azul-100: #dbeafe;
+  --color-azul-200: #bfdbfe;
+  --color-azul-500: #3b82f6;
+  --color-azul-600: #2563EB;
+  --color-azul-700: #1d4ed8;
+  --color-azul-800: #1e40af;
+
+  --color-violeta-50: #f5f3ff;
+  --color-violeta-100: #ede9fe;
+  --color-violeta-500: #8b5cf6;
+  --color-violeta-600: #7C3AED;
+  --color-violeta-700: #6d28d9;
+
+  --color-verde-50: #ecfdf5;
+  --color-verde-100: #d1fae5;
+  --color-verde-500: #34d399;
+  --color-verde-600: #10B981;
+  --color-verde-700: #059669;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0F766E;
+  --color-teal-800: #115e59;
+
+  --color-oro-50: #fffbeb;
+  --color-oro-100: #fef3c7;
+  --color-oro-400: #fbbf24;
+  --color-oro-500: #F59E0B;
+  --color-oro-600: #d97706;
+
+  /* ── Animation keyframes ── */
+  --animate-badge-pulse: badge-pulse 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+
+  @keyframes badge-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.05); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   Light mode — SOCIAL FINDER defaults
+   ═══════════════════════════════════════════════════════════ */
 :root {
   --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0F172A;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0F172A;
   --primary: #2563EB;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary-foreground: #0F172A;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
   --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --accent-foreground: #0F172A;
   --destructive: #ef4444;
   --border: #e2e8f0;
   --input: #e2e8f0;
@@ -74,30 +158,33 @@
   --chart-4: #F59E0B;
   --chart-5: #0F766E;
   --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
+  --sidebar-foreground: #0F172A;
   --sidebar-primary: #2563EB;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
+  --sidebar-accent-foreground: #0F172A;
   --sidebar-border: #e2e8f0;
   --sidebar-ring: #2563EB;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   Dark mode — COFRE premium dark
+   ═══════════════════════════════════════════════════════════ */
 .dark {
-  --background: #0c1222;
-  --foreground: #f1f5f9;
-  --card: #1a2332;
-  --card-foreground: #f1f5f9;
-  --popover: #1a2332;
-  --popover-foreground: #f1f5f9;
+  --background: #0B1120;
+  --foreground: #F1F5F9;
+  --card: #131c31;
+  --card-foreground: #F1F5F9;
+  --popover: #131c31;
+  --popover-foreground: #F1F5F9;
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
   --secondary: #1e293b;
-  --secondary-foreground: #f1f5f9;
+  --secondary-foreground: #F1F5F9;
   --muted: #1e293b;
   --muted-foreground: #94a3b8;
   --accent: #1e293b;
-  --accent-foreground: #f1f5f9;
+  --accent-foreground: #F1F5F9;
   --destructive: #ef4444;
   --border: #1e293b;
   --input: #1e293b;
@@ -107,16 +194,19 @@
   --chart-3: #8b5cf6;
   --chart-4: #F59E0B;
   --chart-5: #14b8a6;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f1f5f9;
+  --sidebar: #0B1120;
+  --sidebar-foreground: #F1F5F9;
   --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-accent-foreground: #F1F5F9;
   --sidebar-border: #1e293b;
   --sidebar-ring: #3b82f6;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   Base layer
+   ═══════════════════════════════════════════════════════════ */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -126,9 +216,91 @@
   }
 }
 
-/* Custom scrollbar */
+/* ═══════════════════════════════════════════════════════════
+   Gradient utilities
+   ═══════════════════════════════════════════════════════════ */
+
+/* Hero: blue → violet → teal */
+.hero-gradient {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 40%, #0F766E 100%);
+}
+
+/* COFRE: teal */
+.cofre-gradient {
+  background: linear-gradient(135deg, #0F766E 0%, #14b8a6 100%);
+}
+
+/* Trust: blue */
+.trust-gradient {
+  background: linear-gradient(135deg, #2563EB 0%, #3b82f6 100%);
+}
+
+/* Tech: violet */
+.tech-gradient {
+  background: linear-gradient(135deg, #7C3AED 0%, #8b5cf6 100%);
+}
+
+/* Growth: green */
+.growth-gradient {
+  background: linear-gradient(135deg, #10B981 0%, #34d399 100%);
+}
+
+/* Gold */
+.gold-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #fbbf24 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Gradient text utilities
+   ═══════════════════════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-trust {
+  background: linear-gradient(135deg, #2563EB 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-tech {
+  background: linear-gradient(135deg, #7C3AED 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-growth {
+  background: linear-gradient(135deg, #10B981 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cofre {
+  background: linear-gradient(135deg, #0F766E 0%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Custom scrollbar
+   ═══════════════════════════════════════════════════════════ */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
@@ -137,56 +309,104 @@
   background: #cbd5e1;
   border-radius: 3px;
 }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #475569;
 }
-
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #10B981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
 }
 
-.gradient-text-gold {
-  background: linear-gradient(135deg, #F59E0B 0%, #f97316 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ═══════════════════════════════════════════════════════════
+   Premium shadow utilities
+   ═══════════════════════════════════════════════════════════ */
+.shadow-premium {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    0 12px 28px rgba(0, 0, 0, 0.04);
 }
 
-/* COFRE teal gradient */
-.cofre-gradient {
-  background: linear-gradient(135deg, #0F766E 0%, #14b8a6 100%);
+.shadow-premium-lg {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    0 20px 44px rgba(0, 0, 0, 0.06);
 }
 
-/* Blue trust gradient */
-.trust-gradient {
-  background: linear-gradient(135deg, #2563EB 0%, #3b82f6 100%);
+.dark .shadow-premium {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
-/* Violet tech gradient */
-.tech-gradient {
-  background: linear-gradient(135deg, #7C3AED 0%, #8b5cf6 100%);
+.dark .shadow-premium-lg {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 20px 44px rgba(0, 0, 0, 0.3);
 }
 
-/* Green growth gradient */
-.growth-gradient {
-  background: linear-gradient(135deg, #10B981 0%, #34d399 100%);
+/* Colored shadows */
+.shadow-azul {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+.shadow-violeta {
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+}
+.shadow-verde {
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+.shadow-teal {
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+}
+.shadow-oro {
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
 }
 
-/* Gold gradient */
-.gold-gradient {
-  background: linear-gradient(135deg, #F59E0B 0%, #fbbf24 100%);
+/* ═══════════════════════════════════════════════════════════
+   Badge pulse animation
+   ═══════════════════════════════════════════════════════════ */
+.badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
 }
 
-/* Hero gradient */
-.hero-gradient {
-  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 40%, #0F766E 100%);
+/* ═══════════════════════════════════════════════════════════
+   Bottom nav safe area padding (iOS notch)
+   ═══════════════════════════════════════════════════════════ */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Smooth transitions */
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Smooth transition utility
+   ═══════════════════════════════════════════════════════════ */
 .transition-smooth {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-smooth-slow {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Animation utility classes
+   ═══════════════════════════════════════════════════════════ */
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
 }

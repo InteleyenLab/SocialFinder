@@ -1,118 +1,171 @@
 "use client";
 
 import Link from "next/link";
-import { Star, Shield, ShieldCheck, Heart, MapPin, MessageCircle } from "lucide-react";
+import { Star, Heart, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
+import { TrustScore } from "@/components/shared/trust-score";
+import { CofreBadge } from "@/components/shared/cofre-badge";
 import type { Business } from "@/lib/types";
+import { CATEGORIES } from "@/lib/types";
 
 interface BusinessCardProps {
   business: Business;
   compact?: boolean;
 }
 
+function getGradientFromName(name: string): string {
+  const colors = [
+    "from-blue-500/20 via-violet-500/20 to-teal-500/20",
+    "from-emerald-500/20 via-cyan-500/20 to-blue-500/20",
+    "from-amber-500/20 via-orange-500/20 to-rose-500/20",
+    "from-violet-500/20 via-fuchsia-500/20 to-pink-500/20",
+    "from-teal-500/20 via-green-500/20 to-emerald-500/20",
+    "from-rose-500/20 via-pink-500/20 to-fuchsia-500/20",
+  ];
+  const idx = name.charCodeAt(0) % colors.length;
+  return colors[idx];
+}
+
+function getPlanBadge(plan: Business["plan"]) {
+  if (plan === "premium") {
+    return (
+      <Badge className="gold-gradient text-white border-0 text-[10px] font-bold px-1.5 py-0">
+        ⭐ Premium
+      </Badge>
+    );
+  }
+  if (plan === "pro") {
+    return (
+      <Badge className="tech-gradient text-white border-0 text-[10px] font-bold px-1.5 py-0">
+        Pro
+      </Badge>
+    );
+  }
+  return null;
+}
+
 export function BusinessCard({ business, compact = false }: BusinessCardProps) {
   const { isFavorite, addFavorite, removeFavorite } = useAppStore();
   const fav = isFavorite(business.id);
+  const categoryLabel = CATEGORIES.find((c) => c.value === business.category)?.label ?? business.category;
 
   return (
-    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50">
-      {/* Image Placeholder */}
-      <div className="relative h-40 bg-gradient-to-br from-sf-blue/10 via-sf-violet/10 to-sf-green/10 overflow-hidden">
+    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-border/50 hover:-translate-y-1 hover:scale-[1.01]">
+      {/* Gradient Image Placeholder */}
+      <div className={`relative h-36 sm:h-44 bg-gradient-to-br ${getGradientFromName(business.name)} overflow-hidden`}>
+        {/* Large initial letter */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-4xl font-bold text-sf-blue/20">{business.name.charAt(0)}</span>
+          <span className="text-5xl sm:text-6xl font-black text-white/20 select-none">
+            {business.name.charAt(0).toUpperCase()}
+          </span>
         </div>
-        {/* Badges overlay */}
+
+        {/* Badges overlay top-left */}
         <div className="absolute top-2 left-2 flex gap-1 flex-wrap">
           {business.verified && (
-            <Badge variant="secondary" className="bg-white/90 dark:bg-black/70 text-xs gap-1 shadow-sm">
-              <ShieldCheck className="h-3 w-3 text-sf-blue" /> Verificado
+            <Badge
+              variant="secondary"
+              className="bg-blue-500/90 text-white text-[10px] gap-0.5 shadow-sm backdrop-blur-sm border-0"
+            >
+              <svg className="h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Verificado
             </Badge>
           )}
           {business.hasCOFRE && (
-            <Badge variant="secondary" className="bg-sf-teal/90 text-white text-xs gap-1 shadow-sm">
-              <Shield className="h-3 w-3" /> COFRE
-            </Badge>
+            <CofreBadge size="sm" active />
           )}
         </div>
-        {/* Favorite */}
+
+        {/* Favorite button top-right */}
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-2 right-2 h-8 w-8 bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black/70"
+          className="absolute top-2 right-2 h-8 w-8 bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black/70 backdrop-blur-sm"
           onClick={(e) => {
             e.preventDefault();
-            if (fav) { removeFavorite(business.id); } else { addFavorite(business.id); }
+            e.stopPropagation();
+            if (fav) {
+              removeFavorite(business.id);
+            } else {
+              addFavorite(business.id);
+            }
           }}
+          aria-label={fav ? "Quitar de favoritos" : "Agregar a favoritos"}
         >
-          <Heart className={`h-4 w-4 ${fav ? 'fill-red-500 text-red-500' : 'text-gray-500'}`} />
+          <Heart
+            className={`h-4 w-4 transition-colors ${
+              fav ? "fill-red-500 text-red-500" : "text-gray-500 hover:text-red-400"
+            }`}
+          />
         </Button>
-        {/* Plan badge */}
-        {business.plan !== 'free' && (
+
+        {/* Plan badge bottom-right */}
+        {business.plan !== "free" && (
           <div className="absolute bottom-2 right-2">
-            <Badge className={
-              business.plan === 'premium' 
-                ? 'gold-gradient text-white border-0 text-xs' 
-                : 'tech-gradient text-white border-0 text-xs'
-            }>
-              {business.plan === 'premium' ? '⭐ Premium' : 'Pro'}
-            </Badge>
+            {getPlanBadge(business.plan)}
           </div>
         )}
       </div>
 
-      <CardContent className="p-4">
-        <Link href={`/negocio/${business.slug}`} className="block">
-          <h3 className="font-semibold text-base leading-tight mb-1 group-hover:text-sf-blue transition-smooth line-clamp-1">
+      <CardContent className="p-3 sm:p-4">
+        <Link href={`/negocio/${business.slug}`} className="block group/link">
+          <h3 className="font-semibold text-sm sm:text-base leading-tight mb-1 group-hover/link:text-sf-blue transition-smooth line-clamp-1">
             {business.name}
           </h3>
         </Link>
-        <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+        <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 mb-2">
           {business.shortDescription}
         </p>
 
         {!compact && (
           <>
-            <div className="flex items-center gap-3 text-xs text-muted-foreground mb-2">
-              <span className="flex items-center gap-1">
-                <MapPin className="h-3 w-3" />
-                {business.neighborhood}, {business.city}
-              </span>
+            {/* Location */}
+            <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
+              <MapPin className="h-3 w-3 shrink-0" />
+              <span className="truncate">{business.neighborhood}, {business.city}</span>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            {/* Category badge */}
+            <div className="mb-2">
+              <Badge variant="outline" className="text-[10px] h-5">
+                {categoryLabel}
+              </Badge>
+            </div>
+
+            {/* Bottom row: trust + rating + CTA */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <TrustScore score={business.trustScore} size="sm" />
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-0.5 shrink-0">
                   <Star className="h-3 w-3 fill-sf-gold text-sf-gold" />
                   <span className="text-xs font-medium">{business.rating}</span>
-                  <span className="text-xs text-muted-foreground">({business.reviewCount})</span>
+                  <span className="text-[10px] text-muted-foreground">({business.reviewCount})</span>
                 </div>
               </div>
-              <Link href={`/negocio/${business.slug}`}>
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1">
-                  <MessageCircle className="h-3 w-3" /> Ver
+              <Link href={`/negocio/${business.slug}`} className="shrink-0">
+                <Button variant="outline" size="sm" className="h-7 text-xs">
+                  Ver
                 </Button>
               </Link>
             </div>
           </>
         )}
+
+        {compact && (
+          <div className="flex items-center gap-2">
+            <TrustScore score={business.trustScore} size="sm" />
+            <div className="flex items-center gap-0.5">
+              <Star className="h-3 w-3 fill-sf-gold text-sf-gold" />
+              <span className="text-xs font-medium">{business.rating}</span>
+            </div>
+          </div>
+        )}
       </CardContent>
     </Card>
-  );
-}
-
-export function TrustScore({ score, size = 'md' }: { score: number; size?: 'sm' | 'md' | 'lg' }) {
-  const color = score >= 85 ? 'text-sf-green' : score >= 70 ? 'text-sf-gold' : 'text-orange-500';
-  const bgColor = score >= 85 ? 'bg-sf-green/10' : score >= 70 ? 'bg-sf-gold/10' : 'bg-orange-500/10';
-  const sizeClass = size === 'sm' ? 'text-xs px-2 py-0.5' : size === 'md' ? 'text-sm px-2.5 py-1' : 'text-base px-3 py-1.5';
-
-  return (
-    <span className={`inline-flex items-center gap-1 rounded-full font-medium ${color} ${bgColor} ${sizeClass}`}>
-      <ShieldCheck className={size === 'sm' ? 'h-3 w-3' : size === 'md' ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
-      {score}%
-    </span>
   );
 }

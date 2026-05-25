@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Search, MapPin, Filter, X, ChevronDown } from "lucide-react";
+import { useState, useMemo, useCallback } from "react";
+import { Search, MapPin, Filter, X, SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -34,9 +34,11 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
         (b) =>
           b.name.toLowerCase().includes(q) ||
           b.description.toLowerCase().includes(q) ||
+          b.shortDescription.toLowerCase().includes(q) ||
           b.tags.some((t) => t.toLowerCase().includes(q)) ||
           b.category.toLowerCase().includes(q) ||
-          b.neighborhood.toLowerCase().includes(q)
+          b.neighborhood.toLowerCase().includes(q) ||
+          b.city.toLowerCase().includes(q)
       );
     }
 
@@ -71,16 +73,29 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
         break;
     }
 
-    onResults(results);
     return results;
-  }, [query, city, category, onlyCOFRE, onlyVerified, sortBy, businesses, onResults]);
+  }, [query, city, category, onlyCOFRE, onlyVerified, sortBy, businesses]);
+
+  const handleResults = useCallback(
+    (results: Business[]) => {
+      onResults(results);
+    },
+    [onResults]
+  );
+
+  // Call onResults when filtered changes
+  useMemo(() => {
+    handleResults(filtered);
+  }, [filtered, handleResults]);
 
   const activeFilters = [
-    city !== "all" ? city : null,
-    category !== "all" ? CATEGORIES.find(c => c.value === category)?.label : null,
-    onlyCOFRE ? "COFRE" : null,
-    onlyVerified ? "Verificado" : null,
-  ].filter(Boolean);
+    city !== "all" ? { key: "city", label: city } : null,
+    category !== "all"
+      ? { key: "category", label: CATEGORIES.find((c) => c.value === category)?.label ?? category }
+      : null,
+    onlyCOFRE ? { key: "cofre", label: "COFRE" } : null,
+    onlyVerified ? { key: "verified", label: "Verificado" } : null,
+  ].filter((f): f is NonNullable<typeof f> => f !== null);
 
   const clearFilters = () => {
     setQuery("");
@@ -89,6 +104,23 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
     setOnlyCOFRE(false);
     setOnlyVerified(false);
     setSortBy("trust");
+  };
+
+  const removeFilter = (key: string) => {
+    switch (key) {
+      case "city":
+        setCity("all");
+        break;
+      case "category":
+        setCategory("all");
+        break;
+      case "cofre":
+        setOnlyCOFRE(false);
+        break;
+      case "verified":
+        setOnlyVerified(false);
+        break;
+    }
   };
 
   return (
@@ -106,44 +138,41 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
         </div>
         <Select value={city} onValueChange={setCity}>
           <SelectTrigger className="w-40 h-11 hidden sm:flex">
-            <MapPin className="h-4 w-4 mr-1" />
+            <MapPin className="h-4 w-4 mr-1 shrink-0" />
             <SelectValue placeholder="Ciudad" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Todas las ciudades</SelectItem>
             {CITIES.map((c) => (
-              <SelectItem key={c} value={c}>{c}</SelectItem>
+              <SelectItem key={c} value={c}>
+                {c}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
         <Button
-          variant="outline"
+          variant={showFilters ? "default" : "outline"}
           size="icon"
           className="h-11 w-11 shrink-0"
           onClick={() => setShowFilters(!showFilters)}
         >
-          <Filter className="h-4 w-4" />
+          <SlidersHorizontal className="h-4 w-4" />
         </Button>
       </div>
 
       {/* Active filters */}
       {activeFilters.length > 0 && (
         <div className="flex items-center gap-2 flex-wrap">
-          {activeFilters.map((f, i) => (
-            <Badge key={i} variant="secondary" className="gap-1">
-              {f}
+          {activeFilters.map((f) => (
+            <Badge key={f.key} variant="secondary" className="gap-1 text-xs">
+              {f.label}
               <X
-                className="h-3 w-3 cursor-pointer"
-                onClick={() => {
-                  if (f === city) setCity("all");
-                  if (f === CATEGORIES.find(c => c.value === category)?.label) setCategory("all");
-                  if (f === "COFRE") setOnlyCOFRE(false);
-                  if (f === "Verificado") setOnlyVerified(false);
-                }}
+                className="h-3 w-3 cursor-pointer hover:text-destructive"
+                onClick={() => removeFilter(f.key)}
               />
             </Badge>
           ))}
-          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs">
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs h-6">
             Limpiar todo
           </Button>
         </div>
@@ -151,7 +180,7 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
 
       {/* Extended filters */}
       {showFilters && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-muted/50 rounded-lg border">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-muted/50 rounded-lg border animate-in fade-in slide-in-from-top-2 duration-200">
           <div>
             <Label className="text-xs mb-1.5 block">Categoría</Label>
             <Select value={category} onValueChange={setCategory}>
@@ -161,21 +190,25 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
               <SelectContent>
                 <SelectItem value="all">Todas las categorías</SelectItem>
                 {CATEGORIES.map((c) => (
-                  <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                  <SelectItem key={c.value} value={c.value}>
+                    {c.label}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
           <div>
-            <Label className="text-xs mb-1.5 block">Ciudad (móvil)</Label>
+            <Label className="text-xs mb-1.5 block">Ciudad</Label>
             <Select value={city} onValueChange={setCity}>
-              <SelectTrigger className="sm:hidden">
+              <SelectTrigger>
                 <SelectValue placeholder="Todas" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas las ciudades</SelectItem>
                 {CITIES.map((c) => (
-                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                  <SelectItem key={c} value={c}>
+                    {c}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -197,18 +230,24 @@ export function SearchBar({ businesses, onResults }: SearchBarProps) {
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <Switch id="cofre-filter" checked={onlyCOFRE} onCheckedChange={setOnlyCOFRE} />
-              <Label htmlFor="cofre-filter" className="text-sm">Solo COFRE</Label>
+              <Label htmlFor="cofre-filter" className="text-sm">
+                Solo COFRE
+              </Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch id="verified-filter" checked={onlyVerified} onCheckedChange={setOnlyVerified} />
-              <Label htmlFor="verified-filter" className="text-sm">Solo verificados</Label>
+              <Label htmlFor="verified-filter" className="text-sm">
+                Solo verificados
+              </Label>
             </div>
           </div>
         </div>
       )}
 
+      {/* Results count */}
       <p className="text-sm text-muted-foreground">
-        {filtered.length} negocio{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}
+        {filtered.length} negocio{filtered.length !== 1 ? "s" : ""} encontrado
+        {filtered.length !== 1 ? "s" : ""}
       </p>
     </div>
   );

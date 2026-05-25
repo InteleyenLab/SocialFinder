@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BUSINESSES, REVIEWS } from '@/data/mock-data';
 import { useAppStore } from '@/stores/app-store';
-import { TrustScore } from '@/components/shared/business-card';
+import { TrustScore } from '@/components/shared/trust-score';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
