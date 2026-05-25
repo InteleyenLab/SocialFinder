@@ -32,6 +32,8 @@ import {
   Wallet,
   CalendarClock,
   ChevronRight,
+  Sparkles,
+  Info,
 } from 'lucide-react';
 import {
   Card,
@@ -325,7 +327,7 @@ export default function InvertirPage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/40 text-white hover:bg-white/10 font-semibold text-base px-8 h-12"
+                className="border-white/60 text-white hover:bg-white/20 hover:border-white/80 font-semibold text-base px-8 h-12 backdrop-blur-sm"
                 onClick={() =>
                   document.getElementById('roadmap-90')?.scrollIntoView({ behavior: 'smooth' })
                 }
@@ -352,8 +354,8 @@ export default function InvertirPage() {
             className="text-center mb-12"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 1
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                1
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
@@ -443,8 +445,8 @@ export default function InvertirPage() {
             className="text-center mb-12"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 2
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                2
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
@@ -604,8 +606,8 @@ export default function InvertirPage() {
             className="text-center mb-12"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 3
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                3
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
@@ -723,8 +725,8 @@ export default function InvertirPage() {
             className="text-center mb-12"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 4
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                4
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
@@ -782,17 +784,10 @@ export default function InvertirPage() {
             variants={fadeInUp}
             className="mt-8"
           >
-            <Alert className="border-amber-200 bg-amber-50 dark:bg-amber-950/20">
-              <DollarSign className="w-4 h-4 text-amber-600" />
-              <AlertTitle className="text-amber-700 dark:text-amber-400">
-                Sobre la cifra de inversión
-              </AlertTitle>
-              <AlertDescription className="text-amber-600/80 dark:text-amber-400/70">
-                No definimos una cifra cerrada en esta etapa porque el monto depende del
-                perfil del inversor, la velocidad de ejecución deseada y las condiciones
-                del mercado. Lo que sí definimos es el uso de cada peso. Hablemos.
-              </AlertDescription>
-            </Alert>
+            <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+              <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+              <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Cifras ilustrativas · No son compromiso de valoración</p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -810,8 +805,8 @@ export default function InvertirPage() {
             className="text-center mb-12"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 5
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                5
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
@@ -885,8 +880,8 @@ export default function InvertirPage() {
             className="text-center mb-10"
           >
             <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-amber-600 border-amber-300">
-                Bloque 6
+              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
+                6
               </Badge>
             </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">

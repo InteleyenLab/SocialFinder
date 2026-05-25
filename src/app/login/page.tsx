@@ -21,6 +21,8 @@ import {
   ShoppingBag,
   ShieldCheck,
   Loader2,
+  Sparkles,
+  Info,
 } from 'lucide-react';
 
 /* ── Demo account definitions ── */
@@ -280,12 +282,10 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        {/* ── Demo MVP Notice ── */}
-        <div className="flex items-center justify-center gap-2 rounded-lg bg-amber-50 dark:bg-amber-900/15 border border-amber-200/60 dark:border-amber-800/30 px-4 py-2.5">
-          <span className="text-sf-gold text-xs">⚠</span>
-          <p className="text-xs text-amber-700 dark:text-amber-400">
-            Modo demo MVP para presentación y validación.
-          </p>
+        {/* ── Pilot Note ── */}
+        <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+          <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+          <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Datos simulados para demo</p>
         </div>
       </div>
     </div>

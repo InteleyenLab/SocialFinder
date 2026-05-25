@@ -1,28 +1,40 @@
-# Task 3 - Full Stack Developer - Component Field Migration
+# Task ID: 3 — full-stack-developer
 
-## Task
-Update ALL components that reference old Business type fields to use the new fields.
+## Task: Update header navigation, demo notice, and bottom nav
 
-## Key Changes Made
-1. **hasCOFRE: boolean → cofreStatus: 'active' | 'requested' | 'none'**
-2. **plan: 'free' | 'pro' | 'premium' → plan: 'gratis' | 'pro' | 'empresarial'**
-3. **photos: string[] → feed: string[] + coverImage: string**
-4. **New fields added**: logo, horario, metodosPago, metodosEntrega
-5. **Badge name**: 'Premium' → 'Empresarial'
+### Summary of Changes
 
-## Files Updated
-- `/src/data/mock-data.ts` - All 50 businesses updated with new field structure
-- `/src/components/shared/business-card.tsx` - cofreStatus, plan names
-- `/src/components/shared/cofre-badge.tsx` - Complete rewrite for CofreStatus prop
-- `/src/components/shared/search-bar.tsx` - COFRE filter logic
-- `/src/app/page.tsx` - COFRE count filter
-- `/src/app/negocio/[slug]/page.tsx` - Gallery, COFRE section, sidebar info, badge colors
-- `/src/app/dashboard/page.tsx` - Plan default value
-- `/src/app/planes/page.tsx` - Complete rewrite with new plan names and prices
-- `/src/app/premios/page.tsx` - Badge names, cofreStatus
-- `/src/app/admin-demo/page.tsx` - PlanBadge, COFRE column
+1. **Header (`src/components/shared/header.tsx`)**
+   - NAV_LINKS updated: `Buscar` → `Explorar`, `Academia/GraduationCap` → `Premios/Trophy`
+   - Added `Trophy` to lucide-react imports (removed `GraduationCap`)
+   - Desktop search button text: "Buscar negocios" → "Explorar negocios"
+   - Mobile search link text: "Buscar negocios" → "Explorar negocios"
 
-## Verification
-- `bun run lint` → Zero errors
-- All routes HTTP 200
-- No references to hasCOFRE, .photos, plan==='free', plan==='premium' remain
+2. **Bottom Nav (`src/components/shared/bottom-nav.tsx`)**
+   - Complete rewrite with social feel:
+     - Inicio (Home) → /
+     - Explorar (Search) → /buscar
+     - Registrar (PlusCircle, elevated teal circle) → /registro
+     - Premios (Trophy, amber accent) → /premios
+     - Perfil (User) → /login or /dashboard if logged in
+   - Registrar gets special elevated circular button with teal background + shadow
+   - Premios uses amber-500 color scheme
+
+3. **Demo Notice (`src/components/shared/demo-notice.tsx`)**
+   - Background: `bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5`
+   - Border: `border-sf-violet/10`
+   - Text: `text-muted-foreground` (subtle, not bright blue)
+   - Icon: `Info` instead of `Sparkles`
+   - Default message: "Piloto MVP · Precios referenciales · Durante esta etapa no se realizan cobros"
+   - Dismiss button: muted colors, subtle hover
+
+4. **Bloque Check**
+   - No visible "Bloque" text found in src/ — only "BLOCK" in JSX comments (not user-facing)
+
+5. **Lint Fix**
+   - Fixed pre-existing `react-hooks/set-state-in-effect` error in `premios/page.tsx`
+   - Moved localStorage gala votes init from useEffect+setState to useState initializer
+
+### Verification
+- `bun run lint` → zero errors
+- Dev server compiles successfully

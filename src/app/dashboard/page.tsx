@@ -27,7 +27,7 @@ import {
   TrendingUp, CheckCircle2, Clock, XCircle, ExternalLink,
   Phone, Share2, Camera, UserPlus, Pencil, Crown,
   AlertTriangle, Sparkles, ShoppingBag, ArrowUpRight,
-  BarChart3, Users, Heart, Zap, MessageCircle,
+  BarChart3, Users, Heart, Zap, MessageCircle, Info
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -299,7 +299,7 @@ export default function DashboardPage() {
         </div>
         <div className="flex gap-2 shrink-0">
           <Link href={`/negocio/${business.slug}`}>
-            <Button variant="outline" size="sm" className="gap-2">
+            <Button variant="outline" size="sm" className="gap-2 border-sf-blue/30 text-sf-blue hover:bg-sf-blue/5">
               <Eye className="h-4 w-4" /> Ver perfil
             </Button>
           </Link>
@@ -462,7 +462,7 @@ export default function DashboardPage() {
           )}
           {profileProgress.pct < 100 && (
             <EditProfileDialog business={business}>
-              <Button variant="outline" size="sm" className="gap-2">
+              <Button variant="outline" size="sm" className="gap-2 border-sf-blue/30 text-sf-blue hover:bg-sf-blue/5">
                 <Pencil className="h-4 w-4" /> Completar perfil
               </Button>
             </EditProfileDialog>
@@ -492,7 +492,7 @@ export default function DashboardPage() {
               </div>
               {business.plan !== 'empresarial' && (
                 <Link href="/planes">
-                  <Button size="sm" variant={business.plan === 'gratis' ? 'default' : 'outline'} className="gap-1">
+                  <Button size="sm" variant="outline" className="gap-1 border-sf-blue/30 text-sf-blue hover:bg-sf-blue/5">
                     <ArrowUpRight className="h-3.5 w-3.5" /> Mejorar plan
                   </Button>
                 </Link>
@@ -547,7 +547,7 @@ export default function DashboardPage() {
                     <p className="text-xs text-muted-foreground">{rec.desc}</p>
                   </div>
                   <Link href={rec.href}>
-                    <Button size="sm" variant="outline" className="gap-1 shrink-0 opacity-70 group-hover:opacity-100 transition-smooth">
+                    <Button size="sm" variant="outline" className="gap-1 shrink-0 border-sf-blue/30 text-sf-blue hover:bg-sf-blue/5 opacity-70 group-hover:opacity-100 transition-smooth">
                       {rec.action} <ArrowUpRight className="h-3 w-3" />
                     </Button>
                   </Link>
@@ -719,7 +719,7 @@ export default function DashboardPage() {
                     <ActivateCOFREButton businessName={business.name} />
                   ) : (
                     <Link href={item.href}>
-                      <Button size="sm" variant="outline" className="gap-1 shrink-0">
+                      <Button size="sm" variant="outline" className="gap-1 shrink-0 border-sf-blue/30 text-sf-blue hover:bg-sf-blue/5">
                         {item.cta} <ArrowUpRight className="h-3 w-3" />
                       </Button>
                     </Link>
@@ -751,12 +751,10 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      {/* ═══ DEMO MVP NOTICE ═══ */}
-      <div className="flex items-center justify-center gap-2 rounded-lg bg-amber-50 dark:bg-amber-900/15 border border-amber-200/60 dark:border-amber-800/30 px-4 py-2.5">
-        <span className="text-sf-gold text-xs">⚠</span>
-        <p className="text-xs text-amber-700 dark:text-amber-400">
-          Modo demo MVP para presentación y validación. Los datos son simulados.
-        </p>
+      {/* ═══ PILOT NOTE ═══ */}
+      <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+        <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Datos simulados para demo</p>
       </div>
     </div>
   );

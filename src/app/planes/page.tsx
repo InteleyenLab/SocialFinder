@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   Check, X, Shield, Star, Zap, Crown, ArrowRight, Lock,
   MessageSquare, Store, Users, AlertTriangle, Sparkles,
-  BadgeCheck, TrendingUp, BarChart3, Headphones, Eye
+  BadgeCheck, TrendingUp, BarChart3, Headphones, Eye, Info
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -218,13 +218,10 @@ export default function PlanesPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.4 }}
         >
-          <Alert className="border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800">
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            <AlertTitle className="text-amber-800 dark:text-amber-300 font-semibold">MVP sin cobros</AlertTitle>
-            <AlertDescription className="text-amber-700 dark:text-amber-400">
-              Los precios mostrados son referenciales para el modelo futuro. Durante el piloto MVP, todos los planes son gratuitos. No se realizará ningún cobro.
-            </AlertDescription>
-          </Alert>
+          <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Precios referenciales · Durante esta etapa no se realizan cobros</p>
+          </div>
         </motion.div>
       </section>
 

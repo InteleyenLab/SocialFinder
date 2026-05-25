@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
   Search, Menu, X, Sun, Moon, LogOut, LayoutDashboard, Shield,
-  ChevronDown, Home, CreditCard, GraduationCap, TrendingUp, Gem
+  ChevronDown, Home, CreditCard, Trophy, TrendingUp, Gem
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
@@ -20,10 +20,10 @@ import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/buscar", label: "Buscar", icon: Search },
+  { href: "/buscar", label: "Explorar", icon: Search },
+  { href: "/premios", label: "Premios", icon: Trophy },
   { href: "/cofre", label: "COFRE", icon: CreditCard, highlight: true },
   { href: "/planes", label: "Planes", icon: Gem },
-  { href: "/academia", label: "Academia", icon: GraduationCap },
   { href: "/invertir", label: "Invertir", icon: TrendingUp },
 ];
 
@@ -109,7 +109,7 @@ export function Header() {
                 className="gap-2 text-muted-foreground hover:text-foreground hover:border-sf-blue/30 transition-all duration-200"
               >
                 <Search className="h-4 w-4" />
-                <span className="hidden md:inline">Buscar negocios</span>
+                <span className="hidden md:inline">Explorar negocios</span>
                 <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                   ⌘K
                 </kbd>
@@ -216,7 +216,7 @@ export function Header() {
               className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >
               <Search className="h-4 w-4" />
-              Buscar negocios
+              Explorar negocios
             </Link>
 
             <div className="h-px bg-border/60 my-1" />

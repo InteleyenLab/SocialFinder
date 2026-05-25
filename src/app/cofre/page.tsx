@@ -8,7 +8,7 @@ import {
   MessageSquareWarning, ChevronDown, ChevronRight, ArrowRight,
   User, ShoppingBag, Store, TrendingUp, Coins, Eye, Send,
   FileText, Clock, ShieldAlert, Heart, Scale, Users, Zap,
-  BadgeCheck, Globe, Smartphone, Banknote
+  BadgeCheck, Globe, Smartphone, Banknote, Sparkles, Info
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -670,7 +670,7 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          MVP NOTICE — Mandatory
+          PILOT NOTE
           ═══════════════════════════════════════════════════════ */}
       <section className="container mx-auto px-4 -mt-2 mb-10">
         <motion.div
@@ -678,13 +678,10 @@ export default function COFREPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
         >
-          <Alert className="border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800">
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            <AlertTitle className="text-amber-800 dark:text-amber-300 font-semibold">Versión MVP</AlertTitle>
-            <AlertDescription className="text-amber-700 dark:text-amber-400">
-              El flujo COFRE mostrado es una simulación funcional para validación. La activación de pagos protegidos requiere integración financiera, términos legales y operación de soporte.
-            </AlertDescription>
-          </Alert>
+          <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · El flujo COFRE es una simulación funcional para validación</p>
+          </div>
         </motion.div>
       </section>
 
@@ -1145,17 +1142,14 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          BOTTOM MVP NOTICE
+          BOTTOM PILOT NOTE
           ═══════════════════════════════════════════════════════ */}
       <section className="pb-10">
         <div className="container mx-auto px-4">
-          <Alert className="border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800">
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            <AlertTitle className="text-amber-800 dark:text-amber-300 font-semibold">Versión MVP</AlertTitle>
-            <AlertDescription className="text-amber-700 dark:text-amber-400">
-              El flujo COFRE mostrado es una simulación funcional para validación. La activación de pagos protegidos requiere integración financiera, términos legales y operación de soporte.
-            </AlertDescription>
-          </Alert>
+          <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · El flujo COFRE es una simulación funcional para validación</p>
+          </div>
         </div>
       </section>
     </div>

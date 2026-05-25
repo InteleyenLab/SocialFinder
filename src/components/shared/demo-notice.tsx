@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "sf_demo_notice_dismissed";
 const DEFAULT_MESSAGE =
-  "Versión MVP: esta funcionalidad es una simulación para validación. La activación completa requiere integración financiera y términos legales.";
+  "Piloto MVP · Precios referenciales · Durante esta etapa no se realizan cobros";
 
 function getInitialDismissed(): boolean {
   if (typeof window === "undefined") return false;
@@ -31,19 +31,19 @@ export function DemoNotice({ variant = "inline", message = DEFAULT_MESSAGE }: De
   if (dismissed) return null;
 
   const baseClasses =
-    "flex items-start gap-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-200";
+    "flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10";
 
   if (variant === "fixed") {
     return (
       <div
         className={`fixed bottom-0 left-0 right-0 z-50 ${baseClasses} px-4 py-3`}
       >
-        <Info className="h-4 w-4 shrink-0 mt-0.5" />
-        <p className="text-xs flex-1">{message}</p>
+        <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <p className="text-xs flex-1 text-muted-foreground">{message}</p>
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6 shrink-0 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+          className="h-6 w-6 shrink-0 text-muted-foreground/50 hover:text-muted-foreground hover:bg-sf-violet/5"
           onClick={handleDismiss}
           aria-label="Cerrar aviso"
         >
@@ -56,12 +56,12 @@ export function DemoNotice({ variant = "inline", message = DEFAULT_MESSAGE }: De
   if (variant === "banner") {
     return (
       <div className={`${baseClasses} px-4 py-2.5 rounded-lg`}>
-        <Info className="h-4 w-4 shrink-0 mt-0.5" />
-        <p className="text-xs flex-1">{message}</p>
+        <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <p className="text-xs flex-1 text-muted-foreground">{message}</p>
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6 shrink-0 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+          className="h-6 w-6 shrink-0 text-muted-foreground/50 hover:text-muted-foreground hover:bg-sf-violet/5"
           onClick={handleDismiss}
           aria-label="Cerrar aviso"
         >
@@ -74,12 +74,12 @@ export function DemoNotice({ variant = "inline", message = DEFAULT_MESSAGE }: De
   // Inline (default)
   return (
     <div className={`${baseClasses} px-3 py-2 rounded-md`}>
-      <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-      <p className="text-[11px] flex-1 leading-relaxed">{message}</p>
+      <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+      <p className="text-[11px] flex-1 leading-relaxed text-muted-foreground">{message}</p>
       <Button
         variant="ghost"
         size="icon"
-        className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+        className="h-5 w-5 shrink-0 text-muted-foreground/50 hover:text-muted-foreground hover:bg-sf-violet/5"
         onClick={handleDismiss}
         aria-label="Cerrar aviso"
       >

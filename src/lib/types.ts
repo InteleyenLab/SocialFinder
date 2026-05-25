@@ -7,6 +7,22 @@
 export type CofreStatus = 'active' | 'requested' | 'none';
 export type PlanType = 'gratis' | 'pro' | 'empresarial';
 
+export interface BusinessPost {
+  id: string;
+  image: string;
+  caption: string;
+  likes: number;
+  comments: number;
+  timeAgo: string;
+}
+
+export interface BusinessStory {
+  id: string;
+  label: string;
+  image: string;
+  hasNew?: boolean;
+}
+
 export interface Business {
   id: string;
   slug: string;
@@ -19,6 +35,8 @@ export interface Business {
   phone: string;
   whatsapp: string;
   instagram: string;
+  facebook?: string;
+  tiktok?: string;
   website?: string;
   owner: string;
   verified: boolean;
@@ -28,6 +46,9 @@ export interface Business {
   reviewCount: number;
   coverImage: string;
   feed: string[];
+  avatarImage?: string;
+  posts: BusinessPost[];
+  stories: BusinessStory[];
   logo: string;
   badges: string[];
   joinedDate: string;
@@ -36,6 +57,12 @@ export interface Business {
   horario: string;
   metodosPago: string[];
   metodosEntrega: string[];
+  // Social metrics (demo)
+  followers: number;
+  following: number;
+  publications: number;
+  clientsServed: number;
+  responseTime: string;
 }
 
 export interface Review {

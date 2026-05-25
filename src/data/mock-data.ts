@@ -1,11 +1,13 @@
 import type { Business, Review } from '@/lib/types';
+import { enrichBusinesses } from '@/data/social-data';
 
 /* ═══════════════════════════════════════════════════════════
    SOCIAL FINDER + COFRE — Complete Demo Dataset
    61 businesses · 65 reviews · 3 demo users
    ═══════════════════════════════════════════════════════════ */
 
-export const BUSINESSES: Business[] = [
+// Raw business data (will be enriched with social data by enrichBusinesses)
+const RAW_BUSINESSES: Partial<Business>[] = [
 
   // ── CARTAGENA (28 businesses) ──────────────────────────────
 
@@ -1500,6 +1502,9 @@ export const BUSINESSES: Business[] = [
     metodosEntrega: ['Domicilio', 'Solo presencial'],
   },
 ];
+
+// Enrich businesses with social data (posts, stories, followers, etc.)
+export const BUSINESSES: Business[] = enrichBusinesses(RAW_BUSINESSES);
 
 /* ═══════════════════════════════════════════════════════════
    REVIEWS — 65 reviews spread across businesses

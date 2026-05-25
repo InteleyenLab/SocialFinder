@@ -29,6 +29,8 @@ import {
   ExternalLink,
   RefreshCw,
   ChevronDown,
+  Sparkles,
+  Info,
 } from 'lucide-react';
 import {
   Card,
@@ -333,15 +335,11 @@ export default function AdminDemoPage() {
             </div>
           </div>
 
-          {/* MVP Notice */}
-          <Alert className="mt-4 border-amber-200 bg-amber-50 dark:bg-amber-950/20">
-            <AlertCircle className="w-4 h-4 text-amber-600" />
-            <AlertTitle className="text-amber-700 dark:text-amber-400">Panel de demostración</AlertTitle>
-            <AlertDescription className="text-amber-600/80 dark:text-amber-400/70">
-              Este es un panel administrativo demo. Las acciones se simulan y persisten en localStorage.
-              No representa un panel de producción con seguridad real.
-            </AlertDescription>
-          </Alert>
+          {/* Pilot Note */}
+          <div className="mt-4 flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
+            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Panel demo con datos en localStorage</p>
+          </div>
         </div>
       </section>
 
