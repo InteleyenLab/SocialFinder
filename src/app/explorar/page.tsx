@@ -124,9 +124,9 @@ function CompactCard({ business }: { business: Business }) {
   const categoryLabel = CATEGORIES.find(c => c.value === business.category)?.label ?? business.category;
 
   return (
-    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-200 border-border/50 hover:-translate-y-0.5">
-      {/* Cover Image */}
-      <div className="relative h-28 overflow-hidden bg-muted">
+    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-200 border-border/50 hover:-translate-y-0.5 rounded-lg !py-0 !gap-0">
+      {/* Cover Image — flush with top edge, no padding */}
+      <div className="relative h-32 overflow-hidden bg-muted rounded-t-lg">
         <Image
           src={business.coverImage}
           alt={business.name}
@@ -249,8 +249,8 @@ function PromotedCard({ business }: { business: Business }) {
 
   return (
     <Link href={`/negocio/${business.slug}`} className="shrink-0 w-56 sm:w-64 group">
-      <Card className="overflow-hidden hover:shadow-xl transition-all duration-200 border-sf-blue/20 hover:border-sf-blue/40">
-        <div className="relative h-32 overflow-hidden bg-muted">
+      <Card className="overflow-hidden hover:shadow-xl transition-all duration-200 border-sf-blue/20 hover:border-sf-blue/40 !py-0 !gap-0 rounded-lg">
+        <div className="relative h-32 overflow-hidden bg-muted rounded-t-lg">
           <Image
             src={business.coverImage}
             alt={business.name}
@@ -534,101 +534,60 @@ function AdCard({ business }: { business: Business }) {
   const categoryLabel = CATEGORIES.find(c => c.value === business.category)?.label ?? business.category;
 
   return (
-    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-200 border-sf-blue/20 bg-gradient-to-r from-sf-blue/5 via-transparent to-sf-teal/5 dark:from-sf-blue/10 dark:via-transparent dark:to-sf-teal/10">
-      <CardContent className="p-4">
-        {/* Sponsored badge */}
-        <div className="flex items-center gap-1.5 mb-3">
-          <Badge className="bg-sf-blue/15 text-sf-blue dark:bg-sf-blue/25 dark:text-blue-300 text-[10px] gap-1 border-0 px-2 py-0.5 h-5 font-medium">
-            <Sparkles className="h-3 w-3" /> Patrocinado
-          </Badge>
-          {business.plan === 'empresarial' && (
-            <Badge className="gold-gradient text-white border-0 text-[9px] font-bold px-1.5 py-0 h-5 gap-0.5">
-              <Crown className="h-2.5 w-2.5" /> Empresarial
-            </Badge>
-          )}
-          {business.plan === 'pro' && (
-            <Badge className="tech-gradient text-white border-0 text-[9px] font-bold px-1.5 py-0 h-5">
-              Pro
-            </Badge>
-          )}
-        </div>
-
-        {/* Main horizontal layout */}
-        <div className="flex items-center gap-4">
-          {/* Left: Avatar + Cover thumbnail */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-            <div className="relative h-14 w-20 rounded-lg overflow-hidden bg-muted shadow-sm">
-              <Image
-                src={business.coverImage}
-                alt={business.name}
-                fill
-                className="object-cover"
-                sizes="80px"
-              />
-            </div>
-            <div className="h-11 w-11 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center shrink-0">
-              {business.avatarImage ? (
-                <Image src={business.avatarImage} alt={business.name} width={44} height={44} className="object-cover" />
-              ) : (
-                <span className="text-sm font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
-              )}
-            </div>
-          </div>
-
-          {/* Mobile: Avatar only */}
-          <div className="sm:hidden h-10 w-10 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center shrink-0">
+    <Card className="group overflow-hidden hover:shadow-md transition-all duration-200 border-sf-blue/15 bg-gradient-to-r from-sf-blue/[0.03] via-transparent to-sf-teal/[0.03] dark:from-sf-blue/[0.06] dark:via-transparent dark:to-sf-teal/[0.06] !py-0 !gap-0 rounded-lg">
+      <CardContent className="px-3 py-2">
+        {/* Single-row compact layout */}
+        <div className="flex items-center gap-2.5">
+          {/* Avatar */}
+          <div className="h-8 w-8 rounded-full border border-white dark:border-card bg-muted overflow-hidden shadow-sm flex items-center justify-center shrink-0">
             {business.avatarImage ? (
-              <Image src={business.avatarImage} alt={business.name} width={40} height={40} className="object-cover" />
+              <Image src={business.avatarImage} alt={business.name} width={32} height={32} className="object-cover" />
             ) : (
-              <span className="text-xs font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
+              <span className="text-[10px] font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
             )}
           </div>
 
-          {/* Center: Business info */}
-          <div className="flex-1 min-w-0 space-y-1">
-            <Link href={`/negocio/${business.slug}`} className="group/link">
-              <h3 className="font-semibold text-sm leading-tight group-hover/link:text-sf-blue transition-colors line-clamp-1">
-                {business.name}
-              </h3>
-            </Link>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <Badge variant="outline" className="text-[10px] h-4 px-1.5">{categoryLabel}</Badge>
-              <MapPin className="h-2.5 w-2.5 text-muted-foreground shrink-0" />
-              <span className="text-[11px] text-muted-foreground truncate">{business.city}</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <TrustScore score={business.trustScore} size="sm" />
-              <div className="flex items-center gap-0.5">
-                <Star className="h-3 w-3 fill-sf-gold text-sf-gold" />
-                <span className="text-xs font-semibold">{business.rating}</span>
+          {/* Business info — inline */}
+          <div className="flex-1 min-w-0 flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <Link href={`/negocio/${business.slug}`} className="group/link">
+                  <span className="font-semibold text-xs leading-tight group-hover/link:text-sf-blue transition-colors line-clamp-1">
+                    {business.name}
+                  </span>
+                </Link>
+                <Badge className="bg-sf-blue/10 text-sf-blue dark:bg-sf-blue/20 dark:text-blue-300 text-[8px] gap-0.5 border-0 px-1 py-0 h-3.5 font-medium">
+                  <Sparkles className="h-2 w-2" /> Patrocinado
+                </Badge>
+                {business.plan === 'empresarial' && (
+                  <Badge className="gold-gradient text-white border-0 text-[8px] font-bold px-1 py-0 h-3.5 gap-0.5">
+                    <Crown className="h-2 w-2" />
+                  </Badge>
+                )}
+                {business.plan === 'pro' && (
+                  <Badge className="tech-gradient text-white border-0 text-[8px] font-bold px-1 py-0 h-3.5">
+                    Pro
+                  </Badge>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <Badge variant="outline" className="text-[9px] h-3.5 px-1">{categoryLabel}</Badge>
+                <MapPin className="h-2 w-2 text-muted-foreground shrink-0" />
+                <span className="text-[10px] text-muted-foreground truncate">{business.city}</span>
+                <Star className="h-2.5 w-2.5 fill-sf-gold text-sf-gold" />
+                <span className="text-[10px] font-semibold">{business.rating}</span>
+                <TrustScore score={business.trustScore} size="sm" />
               </div>
             </div>
-            <p className="text-[11px] text-muted-foreground line-clamp-1 leading-relaxed">
-              {business.shortDescription}
-            </p>
           </div>
 
-          {/* Right: CTA */}
-          <div className="shrink-0 hidden sm:block">
-            <Link href={`/negocio/${business.slug}`}>
-              <Button
-                size="sm"
-                className="h-8 text-xs gap-1.5 bg-sf-blue hover:bg-sf-blue/90 shadow-sm"
-              >
-                Conocer más <ArrowRight className="h-3 w-3" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-
-        {/* Mobile CTA */}
-        <div className="mt-2.5 sm:hidden">
-          <Link href={`/negocio/${business.slug}`}>
+          {/* CTA */}
+          <Link href={`/negocio/${business.slug}`} className="shrink-0">
             <Button
               size="sm"
-              className="w-full h-7 text-[11px] gap-1 bg-sf-blue hover:bg-sf-blue/90"
+              className="h-6 text-[10px] gap-1 bg-sf-blue hover:bg-sf-blue/90"
             >
-              Conocer más <ArrowRight className="h-2.5 w-2.5" />
+              Ver <ArrowRight className="h-2.5 w-2.5" />
             </Button>
           </Link>
         </div>

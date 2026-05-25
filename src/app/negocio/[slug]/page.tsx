@@ -1341,9 +1341,9 @@ export default function BusinessProfilePage() {
                   transition={{ duration: 0.3, delay: 0.5 + i * 0.05 }}
                 >
                   <Link href={`/negocio/${relBiz.slug}`}>
-                    <Card className="group overflow-hidden hover:shadow-lg transition-shadow border-border/50 h-full">
+                    <Card className="group overflow-hidden hover:shadow-lg transition-shadow border-border/50 h-full !py-0 !gap-0 rounded-lg">
                       {/* Mini cover */}
-                      <div className={cn('relative h-24 sm:h-28 bg-gradient-to-br', getGradient(relBiz.name))}>
+                      <div className={cn('relative h-24 sm:h-28 bg-gradient-to-br rounded-t-lg', getGradient(relBiz.name))}>
                         {relBiz.coverImage ? (
                           <img src={relBiz.coverImage} alt={relBiz.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                         ) : (

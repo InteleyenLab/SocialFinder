@@ -6,16 +6,11 @@
 import type { Business, BusinessPost, BusinessStory } from '@/lib/types';
 
 // ── Cover images mapped by business ID ──
+// Only map IDs that have actual local image files in /public/images/
 const COVER_MAP: Record<string, string> = {
   b001: '/images/b001-cover.png',
-  b002: '/images/b002-cover.png',
   b003: '/images/b003-cover.png',
   b004: '/images/b004-cover.png',
-  b005: '/images/b005-cover.png',
-  b006: '/images/b006-cover.png',
-  b007: '/images/b007-cover.png',
-  b008: '/images/b008-cover.png',
-  b009: '/images/b009-cover.png',
   b010: '/images/b010-cover.png',
   b011: '/images/b011-cover.png',
   b012: '/images/b012-cover.png',

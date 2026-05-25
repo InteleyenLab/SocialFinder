@@ -59,8 +59,10 @@ export const useAppStore = create<AppState>((set, get) => ({
         const businesses = BUSINESSES.map(enriched => {
           const stored = storedBiz.find((s: Business) => s.id === enriched.id);
           if (!stored) return enriched;
-          // Merge: stored values take priority, but missing fields fall back to enriched
-          return { ...enriched, ...stored };
+          // Merge: stored values take priority, but always use enriched coverImage
+          // (stored coverImage may point to a missing local file like /images/b006-cover.png)
+          const { coverImage: _storedCover, ...rest } = stored as Business & { coverImage?: string };
+          return { ...enriched, ...rest };
         });
         set({
           favorites: parsed.favorites || [],

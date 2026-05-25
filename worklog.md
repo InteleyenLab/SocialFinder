@@ -88,3 +88,29 @@ Stage Summary:
 - 35 total URL occurrences fixed across 2 files (28 in mock-data.ts, 6 in social-data.ts, plus 1 extra in mock-data.ts = 35 total)
 - All replacements use `replace_all=true` for complete coverage
 - Zero broken IDs remain in the codebase
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Reduce AdCard height, fix image padding in CompactCard, fix remaining image 404 errors
+
+Work Log:
+- Removed 6 missing local image references from COVER_MAP in social-data.ts (b002, b005, b006, b007, b008, b009) that were causing 404 errors
+- Fixed store hydration to always use enriched coverImage instead of stale localStorage values (coverImage excluded from stored data merge)
+- Redesigned AdCard from tall multi-row layout to compact single-row inline layout:
+  - Reduced from ~120px height to ~44px — single horizontal row
+  - Avatar (32px) + business name + badges (inline) + category + rating + CTA
+  - "Patrocinado" badge now inline next to name instead of separate row
+  - Removed cover image thumbnail and description to save space
+  - Gradient background made more subtle (sf-blue/3 to sf-teal/3)
+- Fixed Card padding issue: shadcn Card has `py-6 gap-6` by default, causing white padding above images
+  - Added `!py-0 !gap-0` override to CompactCard, PromotedCard, AdCard, and negocio/[slug] related cards
+  - Increased cover image height from h-28 to h-32 to compensate for removed padding
+  - Added `rounded-t-lg` to image containers for smooth border radius at top
+- Lint passes cleanly
+
+Stage Summary:
+- **AdCard made compact**: Single-row layout ~44px tall, down from ~120px
+- **Card padding fixed**: Images now flush with card top edge (no white gap)
+- **Local image 404s fixed**: Removed 6 missing COVER_MAP entries, always use enriched coverImage
+- **All cards updated**: CompactCard, PromotedCard, AdCard, negocio related-business cards
