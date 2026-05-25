@@ -156,3 +156,28 @@ Work Log:
 - Brand logo at top (hero-gradient SF logo), login link at bottom
 - Uses formatCurrency for plan prices, all brand color classes (sf-blue, sf-green, sf-gold, sf-teal, gradient-text, shadow-premium, etc.)
 - Zero lint errors, HTTP 200 confirmed, compiled successfully
+
+---
+Task ID: 4
+Agent: main
+Task: Rebuild /dashboard as comprehensive business dashboard
+
+Work Log:
+- Completely rewrote /src/app/dashboard/page.tsx with all 14+ required sections
+- Always loads — if no session, uses DEMO_USERS.seller / b001 (Sabor Cartagena) as fallback, NO redirects
+- Section 1: Greeting with business logo (hero-gradient), name, shortDescription, action buttons
+- Section 2: Profile summary card with cover image, name, verified badge, category/city/neighborhood, rating stars, badges
+- Section 3-6: Stats grid — Visitas al perfil (156, +24%), Clicks WhatsApp (34, +18%), Reseñas (count + rating), Trust Score (92% + level label)
+- Section 7: Trust Score detailed — SVG circular progress, 5 trust factors with check/X indicators (verified, COFRE, reviews, rating, profile completeness)
+- Section 8: Profile progress — Progress bar, percentage, missing items as warning badges, Edit Profile CTA
+- Section 9: Plan actual — PlanDisplay with Crown/Star/Sparkles icons, price, "Mejorar plan" button for non-empresarial
+- Section 10: Estado COFRE — 3-state display (active=green pulse+label, requested=gold pulse, none=inactive+activate CTA)
+- Section 11: Recomendaciones accionables — Dynamic recommendations engine based on business state (verify, activate COFRE, more photos, more reviews, upgrade plan, add horario)
+- Section 12: Actividad reciente — Reviews + COFRE transactions with timeAgo, demo placeholder activities
+- Section 13: Reseñas recientes — Review list with avatars, verified badges, star ratings, dates
+- Section 14: Editar perfil (demo) — Dialog with editable fields (name, descriptions, phone, WhatsApp, Instagram, horario), saves via addDemoChange
+- PREPARADO PARA PILOTO panel — 5 checklist items: Completar datos, Invitar clientes a reseñar, Activar COFRE, Mejorar fotos, Compartir perfil. Each with done/not-done state, contextual CTA buttons
+- ShareProfileButton — Uses navigator.share API with clipboard fallback, logs to demoChanges
+- ActivateCOFREButton — Adds COFRE lead + demo change, shows "Solicitado" badge after click
+- Demo MVP notice at bottom: "Modo demo MVP para presentación y validación."
+- Zero lint errors, HTTP 200 confirmed
