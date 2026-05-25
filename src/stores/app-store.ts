@@ -1,0 +1,184 @@
+import { create } from 'zustand';
+import type { Business, Review, User, COFRETransaction, Lead, Favorite } from '@/lib/types';
+import { BUSINESSES, REVIEWS, DEMO_USERS } from '@/data/mock-data';
+
+interface AppState {
+  // Data
+  businesses: Business[];
+  reviews: Review[];
+  user: User | null;
+  isLoggedIn: boolean;
+  favorites: Favorite[];
+  cofreTransactions: COFRETransaction[];
+  cofreLeads: Lead[];
+  investorLeads: Lead[];
+  registrationLeads: Lead[];
+  demoChanges: Record<string, unknown>[];
+
+  // Hydration
+  hydrated: boolean;
+
+  // Actions
+  hydrate: () => void;
+  login: (email: string, password: string) => { success: boolean; role?: string };
+  logout: () => void;
+  addFavorite: (businessId: string) => void;
+  removeFavorite: (businessId: string) => void;
+  isFavorite: (businessId: string) => boolean;
+  addCOFRETransaction: (tx: Omit<COFRETransaction, 'id' | 'createdAt'>) => void;
+  addCOFRELead: (lead: Omit<Lead, 'id' | 'createdAt'>) => void;
+  addInvestorLead: (lead: Omit<Lead, 'id' | 'createdAt'>) => void;
+  addRegistrationLead: (lead: Omit<Lead, 'id' | 'createdAt'>) => void;
+  addDemoChange: (change: Record<string, unknown>) => void;
+  addReview: (review: Omit<Review, 'id'>) => void;
+}
+
+export const useAppStore = create<AppState>((set, get) => ({
+  businesses: BUSINESSES,
+  reviews: REVIEWS,
+  user: null,
+  isLoggedIn: false,
+  favorites: [],
+  cofreTransactions: [],
+  cofreLeads: [],
+  investorLeads: [],
+  registrationLeads: [],
+  demoChanges: [],
+  hydrated: false,
+
+  hydrate: () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const stored = localStorage.getItem('sf_app_state');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        set({
+          favorites: parsed.favorites || [],
+          cofreTransactions: parsed.cofreTransactions || [],
+          cofreLeads: parsed.cofreLeads || [],
+          investorLeads: parsed.investorLeads || [],
+          registrationLeads: parsed.registrationLeads || [],
+          demoChanges: parsed.demoChanges || [],
+          reviews: parsed.reviews || REVIEWS,
+          user: parsed.user || null,
+          isLoggedIn: parsed.isLoggedIn || false,
+          hydrated: true,
+        });
+      } else {
+        set({ hydrated: true });
+      }
+    } catch {
+      set({ hydrated: true });
+    }
+  },
+
+  login: (email: string, _password: string) => {
+    if (email === 'vendedor@socialfinder.co') {
+      const user = DEMO_USERS.seller;
+      set({ user, isLoggedIn: true });
+      persistState(get());
+      return { success: true, role: 'seller' };
+    }
+    if (email === 'comprador@socialfinder.co') {
+      const user = DEMO_USERS.buyer;
+      set({ user, isLoggedIn: true });
+      persistState(get());
+      return { success: true, role: 'buyer' };
+    }
+    if (email === 'admin@socialfinder.co') {
+      const user = DEMO_USERS.admin;
+      set({ user, isLoggedIn: true });
+      persistState(get());
+      return { success: true, role: 'admin' };
+    }
+    // Generic login for demo
+    const user: User = { id: `u_${Date.now()}`, name: email.split('@')[0], email, role: 'buyer' };
+    set({ user, isLoggedIn: true });
+    persistState(get());
+    return { success: true, role: 'buyer' };
+  },
+
+  logout: () => {
+    set({ user: null, isLoggedIn: false });
+    persistState(get());
+  },
+
+  addFavorite: (businessId: string) => {
+    const favs = get().favorites;
+    if (!favs.find(f => f.businessId === businessId)) {
+      const newFavs = [...favs, { businessId, addedAt: new Date().toISOString() }];
+      set({ favorites: newFavs });
+      persistState(get());
+    }
+  },
+
+  removeFavorite: (businessId: string) => {
+    const newFavs = get().favorites.filter(f => f.businessId !== businessId);
+    set({ favorites: newFavs });
+    persistState(get());
+  },
+
+  isFavorite: (businessId: string) => {
+    return get().favorites.some(f => f.businessId === businessId);
+  },
+
+  addCOFRETransaction: (tx) => {
+    const newTx: COFRETransaction = { ...tx, id: `tx_${Date.now()}`, createdAt: new Date().toISOString() };
+    const txs = [...get().cofreTransactions, newTx];
+    set({ cofreTransactions: txs });
+    persistState(get());
+  },
+
+  addCOFRELead: (lead) => {
+    const newLead: Lead = { ...lead, id: `cl_${Date.now()}`, createdAt: new Date().toISOString() };
+    const leads = [...get().cofreLeads, newLead];
+    set({ cofreLeads: leads });
+    persistState(get());
+  },
+
+  addInvestorLead: (lead) => {
+    const newLead: Lead = { ...lead, id: `il_${Date.now()}`, createdAt: new Date().toISOString() };
+    const leads = [...get().investorLeads, newLead];
+    set({ investorLeads: leads });
+    persistState(get());
+  },
+
+  addRegistrationLead: (lead) => {
+    const newLead: Lead = { ...lead, id: `rl_${Date.now()}`, createdAt: new Date().toISOString() };
+    const leads = [...get().registrationLeads, newLead];
+    set({ registrationLeads: leads });
+    persistState(get());
+  },
+
+  addDemoChange: (change) => {
+    const changes = [...get().demoChanges, { ...change, id: `dc_${Date.now()}`, createdAt: new Date().toISOString() }];
+    set({ demoChanges: changes });
+    persistState(get());
+  },
+
+  addReview: (review) => {
+    const newReview: Review = { ...review, id: `r_${Date.now()}` };
+    const reviews = [...get().reviews, newReview];
+    set({ reviews });
+    persistState(get());
+  },
+}));
+
+function persistState(state: AppState) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem('sf_app_state', JSON.stringify({
+      favorites: state.favorites,
+      cofreTransactions: state.cofreTransactions,
+      cofreLeads: state.cofreLeads,
+      investorLeads: state.investorLeads,
+      registrationLeads: state.registrationLeads,
+      demoChanges: state.demoChanges,
+      reviews: state.reviews,
+      user: state.user,
+      isLoggedIn: state.isLoggedIn,
+    }));
+  } catch {
+    // Storage full
+  }
+}
