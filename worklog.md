@@ -259,3 +259,17 @@ Work Log:
 - ActivateCOFREButton — Adds COFRE lead + demo change, shows "Solicitado" badge after click
 - Demo MVP notice at bottom: "Modo demo MVP para presentación y validación."
 - Zero lint errors, HTTP 200 confirmed
+
+---
+Task ID: 9
+Agent: main
+Task: Rebuild /invertir and /roadmap pages
+
+Work Log:
+- Rewrote /invertir with 6-block investment structure
+- Rewrote /roadmap with 8 phases including COFRE independence milestone
+- Zero lint errors, both pages HTTP 200
+
+Stage Summary:
+- /invertir: 6-block investment page converting interest to conversation
+- /roadmap: 8-phase visual roadmap with COFRE independence evolution
