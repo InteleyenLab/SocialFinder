@@ -20,7 +20,7 @@ import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/buscar", label: "Explorar", icon: Search },
+  { href: "/explorar", label: "Explorar", icon: Search },
   { href: "/premios", label: "Premios", icon: Trophy },
   { href: "/cofre", label: "COFRE", icon: CreditCard, highlight: true },
   { href: "/planes", label: "Planes", icon: Gem },
@@ -102,7 +102,7 @@ export function Header() {
           {/* Right side */}
           <div className="flex items-center gap-2">
             {/* Quick Search */}
-            <Link href="/buscar" className="hidden sm:flex">
+            <Link href="/explorar" className="hidden sm:flex">
               <Button
                 variant="outline"
                 size="sm"
@@ -156,8 +156,8 @@ export function Header() {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link href="/buscar" className="gap-2 cursor-pointer">
-                      <Search className="h-4 w-4" /> Buscar negocios
+                    <Link href="/explorar" className="gap-2 cursor-pointer">
+                      <Search className="h-4 w-4" /> Explorar negocios
                     </Link>
                   </DropdownMenuItem>
                   {user.role === 'admin' && (
@@ -211,7 +211,7 @@ export function Header() {
           <div className="lg:hidden border-t border-border/60 py-3 space-y-1 animate-in slide-in-from-top-2 duration-200">
             {/* Mobile Search */}
             <Link
-              href="/buscar"
+              href="/explorar"
               onClick={() => setMobileOpen(false)}
               className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >

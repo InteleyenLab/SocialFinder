@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Inicio", icon: Home, color: "text-sf-blue" },
-  { href: "/buscar", label: "Explorar", icon: Search, color: "text-sf-blue" },
+  { href: "/explorar", label: "Explorar", icon: Search, color: "text-sf-blue" },
   { href: "/registro", label: "Registrar", icon: PlusCircle, color: "text-sf-teal", highlight: true },
   { href: "/premios", label: "Premios", icon: Trophy, color: "text-amber-500" },
   { href: "/login", label: "Perfil", icon: User, color: "text-sf-blue", authHref: "/dashboard" },

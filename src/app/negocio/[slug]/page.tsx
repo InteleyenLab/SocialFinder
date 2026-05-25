@@ -191,7 +191,7 @@ function NotFoundPage() {
           Lo sentimos, no pudimos encontrar el negocio que buscas. Puede que haya sido eliminado o el enlace sea incorrecto.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/buscar">
+          <Link href="/explorar">
             <Button className="gap-2 bg-sf-blue hover:bg-sf-blue/90">
               <MapPin className="h-4 w-4" /> Buscar negocios
             </Button>
@@ -332,7 +332,7 @@ export default function BusinessProfilePage() {
 
           {/* Top bar: back + actions */}
           <div className="absolute top-0 left-0 right-0 p-3 sm:p-4 flex items-center justify-between z-10">
-            <Link href="/buscar" className="flex items-center gap-1.5 text-sm text-white/90 hover:text-white bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5 transition-colors">
+            <Link href="/explorar" className="flex items-center gap-1.5 text-sm text-white/90 hover:text-white bg-black/30 hover:bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5 transition-colors">
               <ArrowLeft className="h-4 w-4" /> Volver
             </Link>
             <div className="flex items-center gap-2">
@@ -470,7 +470,7 @@ export default function BusinessProfilePage() {
           {business.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2">
               {business.tags.map(tag => (
-                <Link key={tag} href={`/buscar?q=${encodeURIComponent(tag)}`}>
+                <Link key={tag} href={`/explorar?q=${encodeURIComponent(tag)}`}>
                   <span className="text-xs text-sf-blue hover:text-sf-blue/80 cursor-pointer transition-colors">#{tag}</span>
                 </Link>
               ))}
@@ -1326,7 +1326,7 @@ export default function BusinessProfilePage() {
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg sm:text-xl font-bold">Negocios relacionados</h2>
-              <Link href={`/buscar?categoria=${encodeURIComponent(business.category)}`} className="text-sm text-sf-blue hover:underline flex items-center gap-1">
+              <Link href={`/explorar?categoria=${encodeURIComponent(business.category)}`} className="text-sm text-sf-blue hover:underline flex items-center gap-1">
                 Ver más <ChevronRight className="h-4 w-4" />
               </Link>
             </div>

@@ -91,7 +91,7 @@ const COURSES: Course[] = [
       { id: 's5', title: 'Seguimiento que no molesta', duration: '6 min' },
     ],
     keyTakeaway: 'La velocidad y claridad de tu primera respuesta define si el cliente compra o se va.',
-    productLink: { label: 'Ver negocios ejemplo', href: '/buscar' },
+    productLink: { label: 'Ver negocios ejemplo', href: '/explorar' },
     tags: ['WhatsApp', 'atención', 'cierre', 'plantillas'],
   },
   {

@@ -816,7 +816,7 @@ export default function RegistroPage() {
           </Button>
         ) : (
           <Button
-            onClick={() => router.push('/buscar')}
+            onClick={() => router.push('/explorar')}
             className="w-full bg-sf-green hover:bg-sf-green/90 text-white h-12 text-base"
           >
             <Search className="mr-2 h-5 w-5" />
@@ -825,7 +825,7 @@ export default function RegistroPage() {
         )}
 
         {/* Secondary CTAs */}
-        <Link href="/buscar" className="w-full">
+        <Link href="/explorar" className="w-full">
           <Button variant="outline" className="w-full h-11">
             <User className="mr-2 h-4 w-4" />
             Ver mi perfil

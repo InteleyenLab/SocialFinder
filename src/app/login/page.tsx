@@ -42,7 +42,7 @@ const DEMO_ACCOUNTS = [
     key: 'buyer',
     label: 'Comprador Demo',
     email: 'comprador@socialfinder.co',
-    redirect: '/buscar',
+    redirect: '/explorar',
     redirectLabel: 'Buscar',
     icon: ShoppingBag,
     colorClass: 'bg-sf-green/10 text-sf-green',
@@ -97,7 +97,7 @@ export default function LoginPage() {
       if (result.success) {
         toast.success('¡Bienvenido a SOCIAL FINDER!');
         if (result.role === 'seller') router.push('/dashboard');
-        else if (result.role === 'buyer') router.push('/buscar');
+        else if (result.role === 'buyer') router.push('/explorar');
         else if (result.role === 'admin') router.push('/admin-demo');
       } else {
         toast.error('Credenciales incorrectas');

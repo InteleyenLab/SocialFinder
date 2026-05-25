@@ -146,7 +146,7 @@ export default function HomePage() {
               custom={3}
               className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
             >
-              <Link href="/buscar">
+              <Link href="/explorar">
                 <Button size="lg" className="gap-2 text-base px-7 h-12 bg-sf-blue hover:bg-sf-blue/90 shadow-lg shadow-sf-blue/25 w-full sm:w-auto">
                   <Search className="h-4 w-4" />
                   Buscar Negocios
@@ -335,7 +335,7 @@ export default function HomePage() {
 
             <motion.div variants={fadeUp} custom={1} className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
               {cities.map((city) => (
-                <Link key={city} href={`/buscar?ciudad=${encodeURIComponent(city)}`}>
+                <Link key={city} href={`/explorar?ciudad=${encodeURIComponent(city)}`}>
                   <Badge
                     variant="outline"
                     className="px-3 py-1.5 text-sm hover:bg-sf-blue/5 hover:border-sf-blue/30 hover:text-sf-blue cursor-pointer transition-smooth"
@@ -369,7 +369,7 @@ export default function HomePage() {
                 <h2 className="text-2xl md:text-3xl font-bold">Categorías populares</h2>
                 <p className="text-muted-foreground mt-1">Encuentra lo que buscas por tipo de negocio</p>
               </div>
-              <Link href="/buscar" className="hidden sm:flex items-center gap-1 text-sf-blue hover:underline text-sm font-medium shrink-0">
+              <Link href="/explorar" className="hidden sm:flex items-center gap-1 text-sf-blue hover:underline text-sm font-medium shrink-0">
                 Ver todas <ChevronRight className="h-4 w-4" />
               </Link>
             </motion.div>
@@ -380,7 +380,7 @@ export default function HomePage() {
             >
               {topCategories.map((cat, i) => (
                 <motion.div key={cat.value} variants={fadeUp} custom={i}>
-                  <Link href={`/buscar?categoria=${encodeURIComponent(cat.value)}`}>
+                  <Link href={`/explorar?categoria=${encodeURIComponent(cat.value)}`}>
                     <Card className="h-full border-border/50 hover:shadow-lg transition-smooth group cursor-pointer overflow-hidden">
                       <CardContent className="p-4 flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${categoryGradients[i % categoryGradients.length]} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
@@ -400,7 +400,7 @@ export default function HomePage() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-6 text-center sm:hidden">
-              <Link href="/buscar">
+              <Link href="/explorar">
                 <Button variant="outline" className="gap-2">
                   Ver todas las categorías <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -431,7 +431,7 @@ export default function HomePage() {
                   {verifiedCount} negocios destacados del piloto (demo)
                 </p>
               </div>
-              <Link href="/buscar" className="hidden sm:flex items-center gap-1 text-sf-blue hover:underline text-sm font-medium shrink-0">
+              <Link href="/explorar" className="hidden sm:flex items-center gap-1 text-sf-blue hover:underline text-sm font-medium shrink-0">
                 Ver todos <ChevronRight className="h-4 w-4" />
               </Link>
             </motion.div>
@@ -448,7 +448,7 @@ export default function HomePage() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-8 text-center sm:hidden">
-              <Link href="/buscar">
+              <Link href="/explorar">
                 <Button variant="outline" className="gap-2">
                   Ver todos los negocios <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -659,7 +659,7 @@ export default function HomePage() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-8 text-center">
-              <Link href="/buscar">
+              <Link href="/explorar">
                 <Button size="lg" className="gap-2 bg-sf-blue hover:bg-sf-blue/90 shadow-lg shadow-sf-blue/25">
                   <Search className="h-4 w-4" /> Buscar Negocios <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -1028,7 +1028,7 @@ export default function HomePage() {
               custom={3}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <Link href="/buscar">
+              <Link href="/explorar">
                 <Button size="lg" className="gap-2 text-base px-8 h-12 bg-sf-blue hover:bg-sf-blue/90 shadow-lg shadow-sf-blue/25 w-full sm:w-auto">
                   <Search className="h-4 w-4" />
                   Buscar Negocios

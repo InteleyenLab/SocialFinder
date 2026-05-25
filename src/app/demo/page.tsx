@@ -90,7 +90,7 @@ const staggerContainer = {
 
 const routes = [
   { path: '/', purpose: 'Home', icon: Home, status: 'ok' as const },
-  { path: '/buscar', purpose: 'Buscar negocios', icon: Search, status: 'ok' as const },
+  { path: '/explorar', purpose: 'Explorar negocios', icon: Search, status: 'ok' as const },
   { path: '/negocio/[slug]', purpose: 'Perfil de negocio', icon: Store, status: 'ok' as const },
   { path: '/registro', purpose: 'Registro negocio', icon: ClipboardCheck, status: 'ok' as const },
   { path: '/login', purpose: 'Login demo', icon: LogIn, status: 'ok' as const },
@@ -120,7 +120,7 @@ const demoSteps = [
   {
     step: 2,
     title: 'Buscar',
-    route: '/buscar?ciudad=Cartagena',
+    route: '/explorar?ciudad=Cartagena',
     description:
       'Filtra por Cartagena. Muestra la densidad de negocios y el Trust Score.',
     icon: Search,
@@ -376,7 +376,7 @@ const scriptSteps: ScriptStep[] = [
     step: 2,
     title: 'Buscar — Búsqueda y filtros',
     time: '1:30 - 3:30',
-    route: '/buscar?ciudad=Cartagena',
+    route: '/explorar?ciudad=Cartagena',
     accent: 'violet',
     icon: Search,
     say: [
@@ -386,7 +386,7 @@ const scriptSteps: ScriptStep[] = [
       '"Verán que algunos negocios tienen COFRE activo — eso significa que sus transacciones están protegidas."',
     ],
     click: [
-      'Abrir /buscar?ciudad=Cartagena',
+      'Abrir /explorar?ciudad=Cartagena',
       'En el filtro de categoría, seleccionar "Moda"',
       'Hacer hover sobre el Trust Score de un negocio',
       'Señalar el badge de COFRE activo en los resultados',

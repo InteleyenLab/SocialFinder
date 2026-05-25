@@ -3,7 +3,7 @@ import { Mail, MapPin, Instagram } from "lucide-react";
 
 const FOOTER_LINKS = {
   plataforma: [
-    { href: "/buscar", label: "Buscar" },
+    { href: "/explorar", label: "Explorar" },
     { href: "/cofre", label: "COFRE" },
     { href: "/planes", label: "Planes" },
     { href: "/academia", label: "Academia" },
@@ -17,11 +17,11 @@ const FOOTER_LINKS = {
     { href: "/privacidad", label: "Privacidad" },
   ],
   ciudades: [
-    { href: "/buscar?ciudad=Cartagena", label: "Cartagena" },
-    { href: "/buscar?ciudad=Bogotá", label: "Bogotá" },
-    { href: "/buscar?ciudad=Medellín", label: "Medellín" },
-    { href: "/buscar?ciudad=Cali", label: "Cali" },
-    { href: "/buscar?ciudad=Barranquilla", label: "Barranquilla" },
+    { href: "/explorar?ciudad=Cartagena", label: "Cartagena" },
+    { href: "/explorar?ciudad=Bogotá", label: "Bogotá" },
+    { href: "/explorar?ciudad=Medellín", label: "Medellín" },
+    { href: "/explorar?ciudad=Cali", label: "Cali" },
+    { href: "/explorar?ciudad=Barranquilla", label: "Barranquilla" },
   ],
 };
 
