@@ -48,7 +48,7 @@ interface RoadmapPhase {
 const phases: RoadmapPhase[] = [
   {
     id: 'mvp',
-    quarter: 'Q1 2025',
+    quarter: 'Q1 2025 (estimado)',
     title: 'MVP SOCIAL FINDER',
     description: 'Producto funcional con búsqueda, perfiles y Trust Score',
     details: [
@@ -62,11 +62,11 @@ const phases: RoadmapPhase[] = [
     status: 'completed',
     icon: Rocket,
     accent: 'emerald',
-    tag: 'LIVE',
+    tag: 'LIVE (piloto)',
   },
   {
     id: 'cartagena',
-    quarter: 'Q2 2025',
+    quarter: 'Q2 2025 (estimado)',
     title: 'Piloto Cartagena',
     description: 'Validación con usuarios reales en la ciudad',
     details: [
@@ -84,7 +84,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'expansion-co',
-    quarter: 'Q3 2025',
+    quarter: 'Q3 2025 (estimado)',
     title: 'Expansión a 5 ciudades',
     description: 'Bogotá, Medellín, Cali, Barranquilla, Santa Marta',
     details: [
@@ -101,7 +101,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'cofre-aliada',
-    quarter: 'Q4 2025',
+    quarter: 'Q4 2025 (estimado)',
     title: 'COFRE como herramienta aliada',
     description: 'Simulador de pagos protegidos integrado a SOCIAL FINDER',
     details: [
@@ -119,7 +119,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'cofre-independiente',
-    quarter: 'Q1 2026',
+    quarter: 'Q1 2026 (estimado)',
     title: 'COFRE independiente',
     description: 'COFRE evoluciona a producto propio con identidad separada',
     details: [
@@ -137,7 +137,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'integraciones-fin',
-    quarter: 'Q2 2026',
+    quarter: 'Q2 2026 (estimado)',
     title: 'Integraciones financieras',
     description: 'Ecosistema de pagos y herramientas financieras para negocios',
     details: [
@@ -171,7 +171,7 @@ const phases: RoadmapPhase[] = [
   },
   {
     id: 'serie-a',
-    quarter: '2027',
+    quarter: '2027 (estimado)',
     title: 'Serie A y escalamiento',
     description: 'Crecimiento acelerado con respaldo institucional',
     details: [

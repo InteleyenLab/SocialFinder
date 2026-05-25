@@ -198,6 +198,7 @@ function SearchSkeleton() {
 
 function BuscarContent() {
   const searchParams = useSearchParams();
+  const { businesses } = useAppStore();
 
   // ── Read URL params as initial values ──
   const initialQuery = searchParams.get('q') ?? '';
@@ -225,7 +226,7 @@ function BuscarContent() {
 
   // ── Filtering & sorting ──
   const filtered = useMemo(() => {
-    let results = [...BUSINESSES];
+    let results = [...businesses];
 
     // Text search
     if (query.trim()) {
@@ -288,7 +289,7 @@ function BuscarContent() {
     }
 
     return results;
-  }, [query, city, category, onlyCOFRE, onlyVerified, planFilter, sortBy]);
+  }, [businesses, query, city, category, onlyCOFRE, onlyVerified, planFilter, sortBy]);
 
   // ── Active filter chips ──
   const activeFilters = useMemo(() => {
@@ -343,7 +344,7 @@ function BuscarContent() {
       >
         <h1 className="text-2xl md:text-3xl font-bold mb-1">Buscar Negocios</h1>
         <p className="text-muted-foreground text-sm sm:text-base">
-          Encuentra negocios verificados que venden por redes sociales en toda Colombia
+          Encuentra negocios del piloto que venden por redes sociales en toda Colombia
         </p>
       </motion.div>
 
@@ -543,7 +544,7 @@ function BuscarContent() {
           </Badge>
           {CATEGORIES.map(cat => {
             const isActive = category === cat.value;
-            const count = BUSINESSES.filter(b => b.category === cat.value).length;
+            const count = businesses.filter(b => b.category === cat.value).length;
             return (
               <Badge
                 key={cat.value}

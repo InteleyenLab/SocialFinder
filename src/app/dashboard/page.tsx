@@ -35,13 +35,13 @@ import { toast } from 'sonner';
 
 const DEMO_ANALYTICS = {
   visitas: 156,
-  visitasDelta: '+24%',
+  visitasDelta: '+24% (demo)',
   clicksWhatsApp: 34,
-  clicksDelta: '+18%',
+  clicksDelta: '+18% (demo)',
   clicksInstagram: 22,
-  clicksDelta: '+12%',
+  clicksDelta: '+12% (demo)',
   favoritos: 18,
-  favoritosDelta: '+8%',
+  favoritosDelta: '+8% (demo)',
 };
 
 // ── Profile completeness calculator ──
@@ -74,7 +74,7 @@ function getRecommendations(b: Business): { icon: React.ReactNode; title: string
     recs.push({
       icon: <Shield className="h-5 w-5 text-sf-blue" />,
       title: 'Verifica tu identidad',
-      desc: 'Los negocios verificados reciben 3x más consultas',
+      desc: 'Los negocios verificados pueden aumentar su visibilidad significativamente',
       action: 'Verificar',
       href: '/planes',
       priority: 'high',
@@ -96,7 +96,7 @@ function getRecommendations(b: Business): { icon: React.ReactNode; title: string
     recs.push({
       icon: <Camera className="h-5 w-5 text-sf-violet" />,
       title: 'Sube más fotos',
-      desc: 'Los perfiles con 3+ fotos obtienen 40% más interacciones',
+      desc: 'Los perfiles con 3+ fotos tienden a obtener más interacciones',
       action: 'Subir fotos',
       href: '#edit-profile',
       priority: 'medium',

@@ -93,21 +93,21 @@ const PROBLEMS = [
     title: 'Fraude digital',
     description: 'Compradores que pagan y nunca reciben el producto. Vendedores que envían algo distinto a lo acordado.',
     stat: '67%',
-    statLabel: 'de compradores han tenido una mala experiencia comprando por redes sociales',
+    statLabel: 'de compradores han tenido una mala experiencia comprando por redes sociales (dato ilustrativo)',
   },
   {
     icon: ShieldAlert,
     title: 'Incumplimientos',
     description: 'Productos que no coinciden con lo publicado. Tiempos de entrega no respetados. Promesas sin cumplir.',
     stat: '4 de 10',
-    statLabel: 'transacciones en redes sociales tienen algún tipo de inconveniente',
+    statLabel: 'transacciones en redes sociales tienen algún tipo de inconveniente (dato ilustrativo)',
   },
   {
     icon: Eye,
     title: 'Desconfianza estructural',
     description: 'Sin mecanismos de protección, muchos compradores y vendedores prefieren no operar digitalmente.',
     stat: '3x',
-    statLabel: 'más probabilidades de compra cuando existe un mecanismo de protección',
+    statLabel: 'más probabilidades de compra cuando existe un mecanismo de protección (basado en estudios de mercado)',
   },
 ];
 
@@ -118,7 +118,7 @@ const PROBLEMS = [
 const BUYER_BENEFITS = [
   { icon: ShieldCheck, title: 'Dinero protegido', description: 'Tu pago se retiene hasta que confirmes la entrega satisfactoria del producto o servicio.' },
   { icon: PackageCheck, title: 'Recibes lo que pagas', description: 'Si el producto no coincide con lo acordado, puedes abrir una disputa antes de la liberación.' },
-  { icon: BadgeCheck, title: 'Negocios verificados', description: 'Solo operas con negocios que han verificado su identidad dentro de SOCIAL FINDER.' },
+  { icon: BadgeCheck, title: 'Negocios verificados (piloto)', description: 'Solo operas con negocios que han verificado su identidad dentro de SOCIAL FINDER.' },
   { icon: FileText, title: 'Registro de transacción', description: 'Cada compra tiene un historial completo con fechas, montos y estados para tu seguridad.' },
   { icon: MessageSquareWarning, title: 'Mediación imparcial', description: 'Si algo sale mal, COFRE activa un proceso de mediación justo para resolver conflictos.' },
   { icon: TrendingUp, title: 'Mejores decisiones', description: 'Las reseñas y el trust score te ayudan a elegir negocios confiables antes de comprar.' },

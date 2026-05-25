@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { BUSINESSES, REVIEWS } from '@/data/mock-data';
 import { useAppStore } from '@/stores/app-store';
 import { TrustScore } from '@/components/shared/trust-score';
 import { CofreBadge } from '@/components/shared/cofre-badge';
@@ -120,9 +119,8 @@ function NotFoundPage() {
 export default function BusinessProfilePage() {
   const params = useParams();
   const slug = params.slug as string;
-  const business = BUSINESSES.find(b => b.slug === slug);
 
-  const { reviews, isFavorite, addFavorite, removeFavorite, addReview, hydrate, hydrated } = useAppStore();
+  const { businesses, reviews, isFavorite, addFavorite, removeFavorite, addReview, hydrate, hydrated } = useAppStore();
   const [reviewName, setReviewName] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
@@ -131,6 +129,9 @@ export default function BusinessProfilePage() {
   const [shared, setShared] = useState(false);
 
   useEffect(() => { hydrate(); }, [hydrate]);
+
+  // Use store businesses so admin changes (verify, COFRE, badges) are reflected
+  const business = businesses.find(b => b.slug === slug);
 
   // ── 404 ──
   if (!business) return <NotFoundPage />;
@@ -141,7 +142,7 @@ export default function BusinessProfilePage() {
   const gradient = getGradient(business.name);
 
   // Related businesses: same category and/or city, excluding self
-  const related = BUSINESSES
+  const related = businesses
     .filter(b => b.id !== business.id && (b.category === business.category || b.city === business.city))
     .sort((a, b) => {
       const aScore = (a.category === business.category ? 2 : 0) + (a.city === business.city ? 1 : 0) + a.trustScore * 0.01;
@@ -647,7 +648,7 @@ export default function BusinessProfilePage() {
                     {business.reviewCount >= 20 && (
                       <div className="flex items-center gap-2">
                         <Star className="h-4 w-4 text-sf-gold shrink-0" />
-                        <span>Múltiples reseñas verificadas</span>
+                        <span>Múltiples reseñas (demo)</span>
                       </div>
                     )}
                     {business.badges.includes('Top Ventas') && (

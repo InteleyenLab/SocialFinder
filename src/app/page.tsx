@@ -328,7 +328,7 @@ export default function HomePage() {
           >
             <motion.div variants={fadeUp} className="text-center mb-8">
               <h3 className="text-xl md:text-2xl font-bold">
-                Presente en <span className="gradient-text">{cityCount} ciudades</span> de Colombia
+                Disponible en <span className="gradient-text">{cityCount} ciudades</span> de Colombia (datos piloto)
               </h3>
               <p className="text-sm text-muted-foreground mt-1">Haz clic en una ciudad para ver negocios disponibles</p>
             </motion.div>
@@ -428,7 +428,7 @@ export default function HomePage() {
                 </Badge>
                 <h2 className="text-2xl md:text-3xl font-bold">Negocios destacados</h2>
                 <p className="text-muted-foreground mt-1">
-                  {verifiedCount} negocios verificados con alta confianza
+                  {verifiedCount} negocios destacados del piloto (demo)
                 </p>
               </div>
               <Link href="/buscar" className="hidden sm:flex items-center gap-1 text-sf-blue hover:underline text-sm font-medium shrink-0">
@@ -516,7 +516,7 @@ export default function HomePage() {
                         <Lock className="h-7 w-7 text-white" />
                       </div>
                       <h3 className="font-bold text-lg">Transacción Protegida</h3>
-                      <p className="text-sm text-muted-foreground">Ejemplo de compra con COFRE</p>
+                      <p className="text-sm text-muted-foreground">Ejemplo ilustrativo de compra con COFRE</p>
                     </div>
 
                     <div className="space-y-4">
@@ -640,7 +640,7 @@ export default function HomePage() {
             <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
               {[
                 { icon: Search, title: 'Encuentra fácil', desc: 'Busca por ciudad, categoría o nombre. Un solo lugar para todos los negocios de redes sociales.', gradient: 'from-sf-blue to-blue-400' },
-                { icon: BarChart3, title: 'Compara con datos', desc: 'Trust Score, reseñas verificadas, badges y historial. Decide con información real.', gradient: 'from-sf-violet to-purple-400' },
+                { icon: BarChart3, title: 'Compara con datos', desc: 'Trust Score, reseñas, badges y historial. Decide con mejor información.', gradient: 'from-sf-violet to-purple-400' },
                 { icon: Shield, title: 'COFRE te protege', desc: 'Tu dinero queda protegido hasta que confirmes la entrega. Sin riesgo de estafa.', gradient: 'from-sf-teal to-teal-400' },
                 { icon: MessageCircle, title: 'Contacto directo', desc: 'WhatsApp, Instagram o teléfono. Tú eliges cómo contactar al negocio sin intermediarios.', gradient: 'from-sf-green to-emerald-400' },
               ].map((item, i) => (

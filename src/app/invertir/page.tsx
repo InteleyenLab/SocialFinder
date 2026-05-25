@@ -96,7 +96,7 @@ const colombiaFacts = [
   { value: '5.2M', label: 'microempresas en Colombia', source: 'DANE' },
   { value: '70%', label: 'son informales', source: 'DANE' },
   { value: '82%', label: 'usan WhatsApp para vender', source: 'MinTIC' },
-  { value: '3.6M', label: 'negocios sociales estimados', source: 'Estimación SF' },
+  { value: '3.6M', label: 'negocios sociales estimados', source: 'Estimación SF (propia)' },
 ];
 
 const pilotDetails = [
@@ -668,8 +668,7 @@ export default function InvertirPage() {
                             Adopción digital acelerada
                           </p>
                           <p className="text-sm text-muted-foreground">
-                            Post-pandemia, el comercio social explotó. WhatsApp Business
-                            creció 80% en LATAM. El comportamiento ya cambió, la
+                            Post-pandemia, el comercio social explotó. WhatsApp Business creció significativamente en LATAM según reportes de Meta. El comportamiento ya cambió, la
                             infraestructura no.
                           </p>
                         </div>
@@ -688,8 +687,8 @@ export default function InvertirPage() {
                             Piloto validado
                           </p>
                           <p className="text-sm text-muted-foreground">
-                            Ya tenemos +50 negocios, Trust Score operativo y demanda
-                            orgánica. No es una idea, es un producto con traction.
+                            Ya tenemos más de 50 negocios en piloto, Trust Score operativo e interés
+                            validado en piloto. No es una idea, es un producto en validación.
                           </p>
                         </div>
                         <div>
