@@ -39,3 +39,52 @@ Stage Summary:
 - **All undefined-prone property accesses protected**: followers, publications, clientsServed, stories, posts
 - **Store hydration improved**: Merges enriched data with stored data so new fields are always present
 - **Lint passes cleanly**
+
+---
+Task ID: 2
+Agent: frontend-dev
+Task: Add promotional advertising slots between rows of business profile cards in Explorar page
+
+Work Log:
+- Read existing explorar/page.tsx (975 lines) to understand current structure
+- Created `AdCard` component as a local component within the same file
+  - Horizontal banner-style layout with "Patrocinado" badge + Sparkles icon
+  - Left side: cover thumbnail + avatar (desktop) / avatar only (mobile)
+  - Center: business name, category badge, city, trust score, rating, short description
+  - Right side: "Conocer más" CTA button (desktop) / full-width CTA (mobile)
+  - Plan badges (Empresarial/Pro) shown next to Patrocinado badge
+  - Subtle gradient background (sf-blue/5 to sf-teal/5) with sf-blue/20 border
+  - Responsive design: adapts layout for mobile/tablet/desktop
+- Added `adBusinesses` useMemo to compute Pro/Empresarial businesses sorted by trust score
+- Added `gridItems` useMemo with discriminated union type (GridItem) to interleave ad cards after every 6th business card
+- Replaced grid rendering from `filtered.map()` to `gridItems.map()` with proper key handling
+- Ad cards span full width: `col-span-1 sm:col-span-2 lg:col-span-3`
+- Only show ads when adBusinesses.length > 0 and there are more results after the 6th card
+- Lint passes with zero errors
+- Dev server compiles cleanly
+
+Stage Summary:
+- **AdCard component added**: Native social-media-style sponsored post with Patrocinado badge
+- **Ad interleaving logic**: Ads appear after every 6 cards (2 rows of 3), full-width spanning all columns
+- **adBusinesses source**: Pro and Empresarial plan businesses, sorted by trust score
+- **gridItems pattern**: Discriminated union type for clean rendering with proper React keys
+- **All existing functionality preserved**: CompactCard, PromotedCard, Filters, Search, etc. unchanged
+
+---
+Task ID: 1
+Agent: data-fixer
+Task: Fix broken Unsplash image URLs in mock data
+
+Work Log:
+- Replaced broken photo ID 1 (`photo-1558618666-fcd25c85f82e` → `photo-1445205170230-053b83016050`) in mock-data.ts (6 occurrences) and social-data.ts (2 occurrences)
+- Replaced broken photo ID 2 (`photo-1549317661-bd32c8ce0afa` → `photo-1552519507-da3b142c6e3d`) in mock-data.ts (3 occurrences) and social-data.ts (1 occurrence)
+- Replaced broken photo ID 3 (`photo-1461896836934-bd45ba8fcf9b` → `photo-1571019614242-c5c5dee9f50b`) in mock-data.ts (8 occurrences) and social-data.ts (1 occurrence)
+- Replaced broken photo ID 4 (`photo-1513519245088-0e12902e35ca` → `photo-1493106641515-6b5631de4bb9`) in mock-data.ts (3 occurrences) and social-data.ts (1 occurrence)
+- Replaced broken photo ID 5 (`photo-1581092918056-0c4c3acdcc78` → `photo-1616486338812-3dadae4b4ace`) in mock-data.ts (9 occurrences) and social-data.ts (1 occurrence)
+- Verified zero remaining occurrences of any broken photo ID across both files
+
+Stage Summary:
+- 5 broken photo IDs replaced with working alternatives
+- 35 total URL occurrences fixed across 2 files (28 in mock-data.ts, 6 in social-data.ts, plus 1 extra in mock-data.ts = 35 total)
+- All replacements use `replace_all=true` for complete coverage
+- Zero broken IDs remain in the codebase

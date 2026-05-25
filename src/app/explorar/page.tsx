@@ -527,6 +527,117 @@ function SearchSkeleton() {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   AdCard — Promotional advertising slot for subscribed businesses
+   ═══════════════════════════════════════════════════════════ */
+
+function AdCard({ business }: { business: Business }) {
+  const categoryLabel = CATEGORIES.find(c => c.value === business.category)?.label ?? business.category;
+
+  return (
+    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-200 border-sf-blue/20 bg-gradient-to-r from-sf-blue/5 via-transparent to-sf-teal/5 dark:from-sf-blue/10 dark:via-transparent dark:to-sf-teal/10">
+      <CardContent className="p-4">
+        {/* Sponsored badge */}
+        <div className="flex items-center gap-1.5 mb-3">
+          <Badge className="bg-sf-blue/15 text-sf-blue dark:bg-sf-blue/25 dark:text-blue-300 text-[10px] gap-1 border-0 px-2 py-0.5 h-5 font-medium">
+            <Sparkles className="h-3 w-3" /> Patrocinado
+          </Badge>
+          {business.plan === 'empresarial' && (
+            <Badge className="gold-gradient text-white border-0 text-[9px] font-bold px-1.5 py-0 h-5 gap-0.5">
+              <Crown className="h-2.5 w-2.5" /> Empresarial
+            </Badge>
+          )}
+          {business.plan === 'pro' && (
+            <Badge className="tech-gradient text-white border-0 text-[9px] font-bold px-1.5 py-0 h-5">
+              Pro
+            </Badge>
+          )}
+        </div>
+
+        {/* Main horizontal layout */}
+        <div className="flex items-center gap-4">
+          {/* Left: Avatar + Cover thumbnail */}
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <div className="relative h-14 w-20 rounded-lg overflow-hidden bg-muted shadow-sm">
+              <Image
+                src={business.coverImage}
+                alt={business.name}
+                fill
+                className="object-cover"
+                sizes="80px"
+              />
+            </div>
+            <div className="h-11 w-11 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center shrink-0">
+              {business.avatarImage ? (
+                <Image src={business.avatarImage} alt={business.name} width={44} height={44} className="object-cover" />
+              ) : (
+                <span className="text-sm font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile: Avatar only */}
+          <div className="sm:hidden h-10 w-10 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center shrink-0">
+            {business.avatarImage ? (
+              <Image src={business.avatarImage} alt={business.name} width={40} height={40} className="object-cover" />
+            ) : (
+              <span className="text-xs font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
+            )}
+          </div>
+
+          {/* Center: Business info */}
+          <div className="flex-1 min-w-0 space-y-1">
+            <Link href={`/negocio/${business.slug}`} className="group/link">
+              <h3 className="font-semibold text-sm leading-tight group-hover/link:text-sf-blue transition-colors line-clamp-1">
+                {business.name}
+              </h3>
+            </Link>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <Badge variant="outline" className="text-[10px] h-4 px-1.5">{categoryLabel}</Badge>
+              <MapPin className="h-2.5 w-2.5 text-muted-foreground shrink-0" />
+              <span className="text-[11px] text-muted-foreground truncate">{business.city}</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <TrustScore score={business.trustScore} size="sm" />
+              <div className="flex items-center gap-0.5">
+                <Star className="h-3 w-3 fill-sf-gold text-sf-gold" />
+                <span className="text-xs font-semibold">{business.rating}</span>
+              </div>
+            </div>
+            <p className="text-[11px] text-muted-foreground line-clamp-1 leading-relaxed">
+              {business.shortDescription}
+            </p>
+          </div>
+
+          {/* Right: CTA */}
+          <div className="shrink-0 hidden sm:block">
+            <Link href={`/negocio/${business.slug}`}>
+              <Button
+                size="sm"
+                className="h-8 text-xs gap-1.5 bg-sf-blue hover:bg-sf-blue/90 shadow-sm"
+              >
+                Conocer más <ArrowRight className="h-3 w-3" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        {/* Mobile CTA */}
+        <div className="mt-2.5 sm:hidden">
+          <Link href={`/negocio/${business.slug}`}>
+            <Button
+              size="sm"
+              className="w-full h-7 text-[11px] gap-1 bg-sf-blue hover:bg-sf-blue/90"
+            >
+              Conocer más <ArrowRight className="h-2.5 w-2.5" />
+            </Button>
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
    Main page content — uses useSearchParams, so needs Suspense
    ═══════════════════════════════════════════════════════════ */
 
@@ -568,6 +679,13 @@ function BuscarContent() {
       .filter(b => b.plan === 'pro' || b.plan === 'empresarial')
       .sort((a, b) => b.trustScore - a.trustScore)
       .slice(0, 8);
+  }, [businesses]);
+
+  // ── Ad businesses for inline advertising slots ──
+  const adBusinesses = useMemo(() => {
+    return businesses
+      .filter(b => b.plan === 'pro' || b.plan === 'empresarial')
+      .sort((a, b) => b.trustScore - a.trustScore);
   }, [businesses]);
 
   // ── Filtering & sorting ──
@@ -656,6 +774,29 @@ function BuscarContent() {
 
     return results;
   }, [businesses, query, city, category, onlyCOFRE, onlyVerified, openNow, trustMin, planFilter, paymentMethod, deliveryType, sortBy]);
+
+  // ── Grid items with interleaved ad slots ──
+  type GridItem =
+    | { type: 'business'; business: Business; index: number }
+    | { type: 'ad'; business: Business; adIndex: number };
+
+  const gridItems = useMemo((): GridItem[] => {
+    if (adBusinesses.length === 0) {
+      return filtered.map((business, index) => ({ type: 'business' as const, business, index }));
+    }
+    const items: GridItem[] = [];
+    let adCounter = 0;
+    filtered.forEach((business, i) => {
+      items.push({ type: 'business', business, index: i });
+      // Insert ad after every 6th card, if there are more results after
+      if ((i + 1) % 6 === 0 && (i + 1) < filtered.length) {
+        const adBiz = adBusinesses[adCounter % adBusinesses.length];
+        items.push({ type: 'ad', business: adBiz, adIndex: adCounter });
+        adCounter++;
+      }
+    });
+    return items;
+  }, [filtered, adBusinesses]);
 
   // ── Active filter chips ──
   const activeFilters = useMemo(() => {
@@ -914,16 +1055,31 @@ function BuscarContent() {
                 transition={{ duration: 0.3 }}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
               >
-                {filtered.map((business, i) => (
-                  <motion.div
-                    key={business.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: Math.min(i * 0.03, 0.3) }}
-                  >
-                    <CompactCard business={business} />
-                  </motion.div>
-                ))}
+                {gridItems.map((item) => {
+                  if (item.type === 'business') {
+                    return (
+                      <motion.div
+                        key={item.business.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, delay: Math.min(item.index * 0.03, 0.3) }}
+                      >
+                        <CompactCard business={item.business} />
+                      </motion.div>
+                    );
+                  }
+                  return (
+                    <motion.div
+                      key={`ad-${item.adIndex}`}
+                      className="col-span-1 sm:col-span-2 lg:col-span-3"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <AdCard business={item.business} />
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             ) : (
               /* Empty State */

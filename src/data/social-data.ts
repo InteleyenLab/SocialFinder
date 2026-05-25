@@ -52,7 +52,7 @@ const CATEGORY_IMAGES: Record<string, string[]> = {
   ],
   moda: [
     'https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80',
-    'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80',
+    'https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80',
     'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80',
     'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80',
   ],
@@ -82,7 +82,7 @@ const CATEGORY_IMAGES: Record<string, string[]> = {
   ],
   vehiculos: [
     'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
-    'https://images.unsplash.com/photo-1549317661-bd32c8ce0afa?w=600&q=80',
+    'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80',
     'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80',
   ],
   educacion: [
@@ -103,16 +103,16 @@ const CATEGORY_IMAGES: Record<string, string[]> = {
   artesanias: [
     'https://images.unsplash.com/photo-1567225591450-06036b3392a6?w=800&q=80',
     'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=600&q=80',
-    'https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=600&q=80',
+    'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=600&q=80',
   ],
   deportes: [
-    'https://images.unsplash.com/photo-1461896836934-bd45ba8fcf9b?w=800&q=80',
+    'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
     'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80',
     'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80',
   ],
   reparaciones: [
-    'https://images.unsplash.com/photo-1581092918056-0c4c3acdcc78?w=800&q=80',
-    'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80',
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80',
+    'https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80',
   ],
   'productos-digitales': [
     'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80',
