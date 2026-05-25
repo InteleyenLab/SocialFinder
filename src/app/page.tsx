@@ -230,7 +230,7 @@ export default function HomePage() {
                   icon: Wallet,
                   title: 'El dinero queda expuesto',
                   desc: 'Transferir dinero sin protección es el riesgo más grande. Sin escrow, sin garantía de entrega, sin respaldo.',
-                  color: 'text-red-600',
+                  color: 'text-red-600 dark:text-red-400',
                   bg: 'bg-red-500/10',
                 },
               ].map((item, i) => (

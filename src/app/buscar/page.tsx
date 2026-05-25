@@ -107,7 +107,7 @@ function SearchResultCard({ business }: { business: Business }) {
           }}
           aria-label={fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}
         >
-          <Heart className={`h-4 w-4 transition-colors ${fav ? 'fill-red-500 text-red-500' : 'text-gray-500 hover:text-red-400'}`} />
+          <Heart className={`h-4 w-4 transition-colors ${fav ? 'fill-red-500 text-red-500' : 'text-gray-500 dark:text-gray-400 hover:text-red-400'}`} />
         </Button>
       </div>
 

@@ -1,16 +1,15 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
   ExternalLink,
   CheckCircle2,
-  MapPin,
   Shield,
   Search,
   Store,
   LayoutDashboard,
-  Wallet,
   TrendingUp,
   Rocket,
   Eye,
@@ -22,7 +21,6 @@ import {
   EyeOff,
   CircleDollarSign,
   Lightbulb,
-  Info,
   ArrowRight,
   Home,
   LogIn,
@@ -30,6 +28,23 @@ import {
   GraduationCap,
   Trophy,
   Route,
+  ChevronDown,
+  Clock,
+  MessageSquare,
+  MousePointerClick,
+  Sparkles,
+  Ban,
+  ArrowRightLeft,
+  ListChecks,
+  Users,
+  Target,
+  Megaphone,
+  X,
+  Play,
+  Briefcase,
+  Building2,
+  Code2,
+  Timer,
 } from 'lucide-react';
 import {
   Card,
@@ -41,6 +56,13 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Progress } from '@/components/ui/progress';
 import {
   Table,
   TableBody,
@@ -303,11 +325,562 @@ const noteVariantStyles: Record<
   },
 };
 
+// ── 15-min demo script data ──
+
+interface ScriptStep {
+  step: number;
+  title: string;
+  time: string;
+  route: string;
+  accent: string;
+  icon: React.ComponentType<{ className?: string }>;
+  say: string[];
+  click: string[];
+  highlight: string[];
+  avoid: string[];
+  transition: string;
+}
+
+const scriptSteps: ScriptStep[] = [
+  {
+    step: 1,
+    title: 'Home — Planteamiento del problema',
+    time: '0:00 - 1:30',
+    route: '/',
+    accent: 'blue',
+    icon: Home,
+    say: [
+      '"Imaginen que necesitan comprar algo por redes sociales en Cartagena. ¿Cómo saben si el vendedor es confiable? Hoy no hay forma de saberlo."',
+      '"Millones de negocios informales en LATAM venden por WhatsApp e Instagram, pero no existe un directorio confiable ni un sistema de confianza."',
+      '"SOCIAL FINDER nació para resolver exactamente eso: organizar la economía social y darle confianza al comprador."',
+    ],
+    click: [
+      'Abrir la página principal (/)',
+      'Scroll lento por el hero para mostrar el mensaje principal',
+      'Señalar el CTA "Explorar negocios"',
+    ],
+    highlight: [
+      'El problema central: falta de confianza en compras por redes sociales',
+      'La propuesta de valor: directorio + sistema de confianza',
+      'El CTA invita a explorar, no a registrarse — primer contacto sin fricción',
+    ],
+    avoid: [
+      'No mencionar números exactos de usuarios',
+      'No hablar de la competencia todavía',
+      'No entrar en detalles técnicos de cómo funciona el Trust Score',
+    ],
+    transition: '"Y esto no es solo teoría — veamos cómo funciona en la práctica."',
+  },
+  {
+    step: 2,
+    title: 'Buscar — Búsqueda y filtros',
+    time: '1:30 - 3:30',
+    route: '/buscar?ciudad=Cartagena',
+    accent: 'violet',
+    icon: Search,
+    say: [
+      '"Vamos a buscar negocios de moda en Cartagena."',
+      '"Observen los filtros: por ciudad, por categoría, por nivel de confianza."',
+      '"Cada negocio tiene un Trust Score — un indicador de confianza calculado automáticamente. No es manual, es algorítmico."',
+      '"Verán que algunos negocios tienen COFRE activo — eso significa que sus transacciones están protegidas."',
+    ],
+    click: [
+      'Abrir /buscar?ciudad=Cartagena',
+      'En el filtro de categoría, seleccionar "Moda"',
+      'Hacer hover sobre el Trust Score de un negocio',
+      'Señalar el badge de COFRE activo en los resultados',
+    ],
+    highlight: [
+      'La densidad de resultados — muestra que hay demanda real',
+      'El Trust Score visible en cada tarjeta — transparencia inmediata',
+      'El filtro de COFRE — el comprador puede elegir solo negocios protegidos',
+    ],
+    avoid: [
+      'No mencionar que los datos son de demo (a menos que pregunten)',
+      'No hacer clic en "Ver perfil" todavía — es el siguiente paso',
+      'No mostrar el panel de admin',
+    ],
+    transition: '"Veamos el detalle de uno de estos negocios con mejor reputación."',
+  },
+  {
+    step: 3,
+    title: 'Perfil de negocio — Trust Score y badges',
+    time: '3:30 - 5:00',
+    route: '/negocio/sabor-cartagena',
+    accent: 'green',
+    icon: Store,
+    say: [
+      '"Este es Sabor Cartagena — un negocio del piloto con alta reputación."',
+      '"El Trust Score de 85/100 no es arbitrario: se calcula según reseñas, tiempo activo, respuesta a mensajes y verificación de datos."',
+      '"Los badges muestran logros: negocio verificado, más de 10 reseñas, COFRE activo. Son señales de confianza que el comprador ve de inmediato."',
+      '"Y lo más importante: el sello de COFRE activo. Esto le dice al comprador que si algo sale mal, hay un mecanismo de protección."',
+    ],
+    click: [
+      'Abrir /negocio/sabor-cartagena',
+      'Scroll hasta la sección de Trust Score (barra lateral)',
+      'Señalar los badges uno por uno',
+      'Hacer hover sobre el badge de COFRE activo',
+      'Mostrar las reseñas del negocio',
+    ],
+    highlight: [
+      'El Trust Score como elemento central del perfil — no es solo decorativo',
+      'Los badges son logros verificables, no autodeclarados',
+      'COFRE activo = protección real para el comprador',
+      'Las reseñas son visibles y contribuyen al Trust Score',
+    ],
+    avoid: [
+      'No entrar en el algoritmo detallado del Trust Score',
+      'No decir que las reseñas son "verificadas" — son datos demo',
+      'No mostrar el formulario de contacto del negocio',
+    ],
+    transition: '"Ahora veamos cómo se ve esto desde el lado del vendedor. Vamos a entrar al dashboard."',
+  },
+  {
+    step: 4,
+    title: 'Login — Acceso rápido demo',
+    time: '5:00 - 6:00',
+    route: '/login',
+    accent: 'amber',
+    icon: LogIn,
+    say: [
+      '"Para entrar como vendedor usamos el acceso rápido de demo."',
+      '"En producción, cada negocio tiene sus credenciales. Pero para esta demo, usamos el botón de acceso rápido."',
+    ],
+    click: [
+      'Abrir /login',
+      'Hacer clic en el botón "Negocio Demo" (acceso rápido)',
+      'Esperar a que redirija al dashboard',
+    ],
+    highlight: [
+      'El acceso rápido está diseñado solo para la demo — en producción sería login normal',
+      'La redirección automática al dashboard muestra la fluidez del flujo',
+    ],
+    avoid: [
+      'No mostrar las credenciales de admin ni de comprador',
+      'No explicar cómo funciona el sistema de autenticación',
+      'No detenerse mucho aquí — es un paso de transición',
+    ],
+    transition: '"Y así de fácil, el vendedor accede a su panel de control."',
+  },
+  {
+    step: 5,
+    title: 'Dashboard — Estadísticas y checklist',
+    time: '6:00 - 8:00',
+    route: '/dashboard',
+    accent: 'blue',
+    icon: LayoutDashboard,
+    say: [
+      '"Este es el dashboard del vendedor. Aquí ve sus estadísticas clave: consultas, reseñas, Trust Score actual."',
+      '"Las recomendaciones le dicen al negocio qué puede mejorar para subir su Trust Score. Es como un asesor automatizado."',
+      '"El checklist de piloto muestra los pasos que el negocio debe completar: verificar datos, activar COFRE, completar perfil. Cada paso sube su confianza."',
+      '"Todo está diseñado para que el negocio tenga incentivos claros para mejorar su perfil."',
+    ],
+    click: [
+      'Abrir /dashboard',
+      'Scroll por las tarjetas de estadísticas',
+      'Hacer hover en las recomendaciones',
+      'Scroll hasta el checklist de piloto',
+      'Señalar el progreso del checklist',
+    ],
+    highlight: [
+      'Las estadísticas muestran el valor que el negocio recibe — visibilidad',
+      'Las recomendaciones son accionables — no solo informativas',
+      'El checklist gamifica la mejora del perfil — incentivo psicológico',
+      'Los deltas con "(demo)" son transparentes sobre el origen de los datos',
+    ],
+    avoid: [
+      'No mencionar que las estadísticas son simuladas (la etiqueta "demo" ya lo indica)',
+      'No hacer clic en editar perfil o configuraciones',
+      'No mostrar las notificaciones si las hay',
+    ],
+    transition: '"Ahora veamos la pieza clave que diferencia SOCIAL FINDER de cualquier directorio: COFRE."',
+  },
+  {
+    step: 6,
+    title: 'COFRE — Flujo de protección',
+    time: '8:00 - 10:00',
+    route: '/cofre',
+    accent: 'teal',
+    icon: Shield,
+    say: [
+      '"COFRE es el sistema de protección al comprador. Es lo que convierte una compra por redes sociales de un riesgo en una transacción segura."',
+      '"El flujo es simple: el comprador activa COFRE, el vendedor confirma la entrega, y si algo sale mal, COFRE interviene."',
+      '"Miren la línea de tiempo: pedido → confirmación → entrega → liberación del pago. Cada paso tiene protección."',
+      '"Hoy COFRE está en simulación — es un prototipo funcional que demuestra el flujo completo. La versión real requiere integración con pasarelas de pago."',
+    ],
+    click: [
+      'Abrir /cofre',
+      'Scroll por la sección de problemas (estadísticas ilustrativas)',
+      'Hacer scroll hasta el flujo de protección (timeline)',
+      'Señalar cada paso del timeline',
+      'Scroll hasta el formulario de interés COFRE',
+    ],
+    highlight: [
+      'COFRE es el diferenciador principal — ningún directorio de redes sociales tiene esto',
+      'El flujo de protección es claro y visual — fácil de entender para cualquier audiencia',
+      'La simulación demuestra que el flujo está diseñado, no es solo una idea',
+      'El formulario de interés valida demanda antes de construir la integración financiera',
+    ],
+    avoid: [
+      'No decir que COFRE ya procesa pagos reales',
+      'No entrar en detalles de la integración financiera',
+      'No mostrar el admin panel para cambiar estados de COFRE',
+    ],
+    transition: '"Con esto claro, hablemos de la oportunidad de negocio."',
+  },
+  {
+    step: 7,
+    title: 'Invertir — Oportunidad de mercado',
+    time: '10:00 - 12:00',
+    route: '/invertir',
+    accent: 'amber',
+    icon: TrendingUp,
+    say: [
+      '"El mercado de comercio social en LATAM es enorme y creciendo. Más de 50 millones de negocios informales usan WhatsApp para vender."',
+      '"Nuestro roadmap de 90 días es claro: validar el modelo, escalar el piloto y preparar la integración financiera de COFRE."',
+      '"No pedimos que crean en promesas — pedimos que vean lo que ya funciona y conversen sobre cómo acelerarlo."',
+    ],
+    click: [
+      'Abrir /invertir',
+      'Scroll por la sección de tamaño de mercado',
+      'Señalar las fuentes de los datos (SF propia, estudios de mercado)',
+      'Scroll hasta el roadmap de 90 días',
+      'Mostrar las métricas de tracción del piloto',
+    ],
+    highlight: [
+      'El tamaño del mercado TAM/SAM/SOM — oportunidad real y medible',
+      'El roadmap de 90 días — plan concreto, no visión vaga',
+      'Las métricas de tracción: más de 50 negocios en piloto, interés validado',
+      'Las fuentes están etiquetadas como "Estimación SF (propia)" — transparencia',
+    ],
+    avoid: [
+      'No dar cifras de revenue o proyecciones financieras específicas',
+      'No prometer retornos de inversión',
+      'No mostrar esta sección como una oferta de valores',
+    ],
+    transition: '"Y todo esto encaja en una hoja de ruta más amplia. Veamos el roadmap completo."',
+  },
+  {
+    step: 8,
+    title: 'Roadmap — Visión de producto',
+    time: '12:00 - 13:30',
+    route: '/roadmap',
+    accent: 'emerald',
+    icon: Rocket,
+    say: [
+      '"Aquí está la hoja de ruta completa. Desde el MVP piloto hasta la escala regional."',
+      '"Lo importante: COFRE es un producto independiente. Puede funcionar dentro de SOCIAL FINDER o integrarse con otras plataformas. Eso lo hace mucho más valioso."',
+      '"Cada fase tiene entregables claros. No son wishes, son compromisos."',
+    ],
+    click: [
+      'Abrir /roadmap',
+      'Scroll por las fases del roadmap',
+      'Señalar la fase actual (MVP LIVE piloto)',
+      'Hacer hover en las tarjetas de cada trimestre',
+      'Señalar la independencia de COFRE como producto',
+    ],
+    highlight: [
+      'El MVP ya está en piloto — no es solo una presentación',
+      'COFRE como producto independiente — opcion de salida (exit) estratégica',
+      'Las fechas están etiquetadas como "(estimado)" — transparencia total',
+      'La visión regional muestra ambición realista',
+    ],
+    avoid: [
+      'No comprometer fechas específicas como garantía',
+      'No dar detalles de la estrategia de pricing futuro',
+      'No mencionar competidores por nombre',
+    ],
+    transition: '"Volvamos a la página de inversión. Quiero pedirles algo concreto."',
+  },
+  {
+    step: 9,
+    title: 'Cierre — Llamado a la acción',
+    time: '13:30 - 15:00',
+    route: '/invertir',
+    accent: 'gold',
+    icon: Award,
+    say: [
+      '"Les he mostrado el problema, la solución, la tracción y el plan. Ahora necesito su ayuda para acelerar esto."',
+      '"No les pido un cheque ahora. Les pido una conversación. 15 minutos para entender cómo pueden participar."',
+      '"El formulario de contacto está aquí. Déjenme su nombre y su interés. Yo los contacto esta semana."',
+    ],
+    click: [
+      'Volver a /invertir',
+      'Hacer scroll hasta el formulario de contacto',
+      'Señalar los campos del formulario',
+      'Hacer hover en el botón de envío',
+    ],
+    highlight: [
+      'El CTA es una conversación, no una inversión — baja fricción',
+      'El formulario es simple — nombre, email, interés',
+      'El compromiso de seguimiento es personal ("yo los contacto")',
+    ],
+    avoid: [
+      'No presionar para firmar o comprometerse en el momento',
+      'No mostrar el formulario como vinculante',
+      'No alargar más de 15 minutos — cerrar con energía',
+    ],
+    transition: '"Gracias por su atención. Estoy disponible para preguntas."',
+  },
+];
+
+// ── Pre-demo checklist data ──
+
+const preDemoChecklist = [
+  { id: 'localStorage', label: 'Limpiar localStorage: abrir consola → localStorage.clear()', icon: Trash2 },
+  { id: 'chrome', label: 'Abrir Chrome en modo escritorio (pantalla completa si es proyector)', icon: Monitor },
+  { id: 'credentials', label: 'Tener credenciales listas: vendedor@socialfinder.co', icon: Mail },
+  { id: 'tabs', label: 'Cerrar pestañas innecesarias — solo la demo debe estar abierta', icon: X },
+  { id: 'internet', label: 'Verificar conexión a internet estable', icon: Monitor },
+  { id: 'routes', label: 'Verificar que todas las rutas cargan correctamente (ver tabla arriba)', icon: Route },
+];
+
+// ── Audience-specific tips ──
+
+const audienceTips = [
+  {
+    audience: 'Inversores',
+    icon: TrendingUp,
+    color: 'amber',
+    tips: [
+      'Enfatiza el tamaño del mercado (TAM/SAM/SOM) y la tracción del piloto',
+      'Muestra COFRE como producto independiente — opción de salida estratégica',
+      'Destaca la transparencia: datos etiquetados como "estimados" o "demo"',
+      'Cierra pidiendo una conversación, no una inversión inmediata',
+    ],
+  },
+  {
+    audience: 'Entidades públicas',
+    icon: Building2,
+    color: 'blue',
+    tips: [
+      'Enfatiza la formalización de negocios informales — impacto social',
+      'Muestra el Trust Score como herramienta de transparencia',
+      'Destaca que el piloto genera datos reales sobre economía informal',
+      'Conecta COFRE con protección al consumidor',
+    ],
+  },
+  {
+    audience: 'Emprendedores',
+    icon: Briefcase,
+    color: 'green',
+    tips: [
+      'Enfatiza cómo SOCIAL FINDER les da visibilidad sin costo inicial',
+      'Muestra el checklist como guía para mejorar su perfil',
+      'Destaca que los badges son logros alcanzables',
+      'Muestra que COFRE protege tanto al vendedor como al comprador',
+    ],
+  },
+  {
+    audience: 'Jurado técnico',
+    icon: Code2,
+    color: 'violet',
+    tips: [
+      'Menciona la arquitectura modular — COFRE como microservicio',
+      'Explica el algoritmo del Trust Score (pesos, señales)',
+      'Destaca el estado de simulación de COFRE — no ocultar',
+      'Menciona la escalabilidad técnica del roadmap',
+    ],
+  },
+];
+
+// ── Key messages ──
+
+const keyMessages = [
+  {
+    number: 1,
+    title: 'Problema real',
+    message: 'Millones de negocios informales en LATAM venden por redes sociales sin confianza ni directorio.',
+    icon: Target,
+    color: 'red',
+  },
+  {
+    number: 2,
+    title: 'Solución concreta',
+    message: 'SOCIAL FINDER organiza la economía social + COFRE la hace segura. No es solo un directorio.',
+    icon: Sparkles,
+    color: 'blue',
+  },
+  {
+    number: 3,
+    title: 'Tracción validada',
+    message: 'Más de 50 negocios en piloto, Trust Score funcional, flujo COFRE diseñado y simulado.',
+    icon: CheckCircle2,
+    color: 'green',
+  },
+  {
+    number: 4,
+    title: 'COFRE es independiente',
+    message: 'COFRE puede funcionar dentro o fuera de SOCIAL FINDER. Es un producto con valor propio.',
+    icon: Shield,
+    color: 'teal',
+  },
+  {
+    number: 5,
+    title: 'Transparencia total',
+    message: 'Datos estimados se marcan como tales. No hay promesas infladas. Lo que ven es lo que hay.',
+    icon: Eye,
+    color: 'amber',
+  },
+];
+
+// ── Color helpers for script sections ──
+
+const scriptSectionColors: Record<string, { bg: string; border: string; text: string; badgeBg: string; badgeText: string }> = {
+  say: {
+    bg: 'bg-blue-50 dark:bg-blue-950/20',
+    border: 'border-blue-200 dark:border-blue-800',
+    text: 'text-blue-700 dark:text-blue-300',
+    badgeBg: 'bg-blue-100 dark:bg-blue-900/40',
+    badgeText: 'text-blue-600 dark:text-blue-400',
+  },
+  click: {
+    bg: 'bg-violet-50 dark:bg-violet-950/20',
+    border: 'border-violet-200 dark:border-violet-800',
+    text: 'text-violet-700 dark:text-violet-300',
+    badgeBg: 'bg-violet-100 dark:bg-violet-900/40',
+    badgeText: 'text-violet-600 dark:text-violet-400',
+  },
+  highlight: {
+    bg: 'bg-emerald-50 dark:bg-emerald-950/20',
+    border: 'border-emerald-200 dark:border-emerald-800',
+    text: 'text-emerald-700 dark:text-emerald-300',
+    badgeBg: 'bg-emerald-100 dark:bg-emerald-900/40',
+    badgeText: 'text-emerald-600 dark:text-emerald-400',
+  },
+  avoid: {
+    bg: 'bg-amber-50 dark:bg-amber-950/20',
+    border: 'border-amber-200 dark:border-amber-800',
+    text: 'text-amber-700 dark:text-amber-300',
+    badgeBg: 'bg-amber-100 dark:bg-amber-900/40',
+    badgeText: 'text-amber-600 dark:text-amber-400',
+  },
+};
+
+const audienceColors: Record<string, { bg: string; border: string; text: string; iconBg: string }> = {
+  amber: {
+    bg: 'bg-amber-50 dark:bg-amber-950/20',
+    border: 'border-amber-200 dark:border-amber-800',
+    text: 'text-amber-600 dark:text-amber-400',
+    iconBg: 'bg-amber-100 dark:bg-amber-900/40',
+  },
+  blue: {
+    bg: 'bg-blue-50 dark:bg-blue-950/20',
+    border: 'border-blue-200 dark:border-blue-800',
+    text: 'text-blue-600 dark:text-blue-400',
+    iconBg: 'bg-blue-100 dark:bg-blue-900/40',
+  },
+  green: {
+    bg: 'bg-emerald-50 dark:bg-emerald-950/20',
+    border: 'border-emerald-200 dark:border-emerald-800',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    iconBg: 'bg-emerald-100 dark:bg-emerald-900/40',
+  },
+  violet: {
+    bg: 'bg-violet-50 dark:bg-violet-950/20',
+    border: 'border-violet-200 dark:border-violet-800',
+    text: 'text-violet-600 dark:text-violet-400',
+    iconBg: 'bg-violet-100 dark:bg-violet-900/40',
+  },
+};
+
+const keyMessageColors: Record<string, { bg: string; border: string; text: string; iconBg: string; numberBg: string }> = {
+  red: {
+    bg: 'bg-red-50 dark:bg-red-950/20',
+    border: 'border-red-200 dark:border-red-800',
+    text: 'text-red-600 dark:text-red-400',
+    iconBg: 'bg-red-100 dark:bg-red-900/40',
+    numberBg: 'bg-red-500',
+  },
+  blue: {
+    bg: 'bg-blue-50 dark:bg-blue-950/20',
+    border: 'border-blue-200 dark:border-blue-800',
+    text: 'text-blue-600 dark:text-blue-400',
+    iconBg: 'bg-blue-100 dark:bg-blue-900/40',
+    numberBg: 'bg-blue-500',
+  },
+  green: {
+    bg: 'bg-emerald-50 dark:bg-emerald-950/20',
+    border: 'border-emerald-200 dark:border-emerald-800',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    iconBg: 'bg-emerald-100 dark:bg-emerald-900/40',
+    numberBg: 'bg-emerald-500',
+  },
+  teal: {
+    bg: 'bg-teal-50 dark:bg-teal-950/20',
+    border: 'border-teal-200 dark:border-teal-800',
+    text: 'text-teal-600 dark:text-teal-400',
+    iconBg: 'bg-teal-100 dark:bg-teal-900/40',
+    numberBg: 'bg-teal-500',
+  },
+  amber: {
+    bg: 'bg-amber-50 dark:bg-amber-950/20',
+    border: 'border-amber-200 dark:border-amber-800',
+    text: 'text-amber-600 dark:text-amber-400',
+    iconBg: 'bg-amber-100 dark:bg-amber-900/40',
+    numberBg: 'bg-amber-500',
+  },
+};
+
 // ── Main page ──
 
 export default function DemoGuidePage() {
+  const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
+  const [expandedStep, setExpandedStep] = useState<string | null>(null);
+  const [showTimerBar, setShowTimerBar] = useState(false);
+  const [timerStep, setTimerStep] = useState(0);
+
+  const toggleCheck = (id: string) => {
+    setCheckedItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const startDemoTimer = () => {
+    setShowTimerBar(true);
+    setTimerStep(0);
+  };
+
+  const progressPercent = timerStep > 0 ? Math.round((timerStep / 9) * 100) : 0;
+
   return (
     <div className="min-h-screen bg-background">
+      {/* ═══════════════════════════════════════════════════
+          FLOATING PROGRESS BAR
+          ═══════════════════════════════════════════════════ */}
+      <AnimatePresence>
+        {showTimerBar && (
+          <motion.div
+            initial={{ y: -60, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -60, opacity: 0 }}
+            className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b shadow-sm"
+          >
+            <div className="max-w-5xl mx-auto px-4 py-2 flex items-center gap-3">
+              <Timer className="w-4 h-4 text-amber-500 shrink-0" />
+              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 shrink-0">
+                Paso {timerStep}/9
+              </span>
+              <Progress value={progressPercent} className="flex-1 h-2" />
+              <span className="text-xs text-muted-foreground shrink-0">
+                {progressPercent}%
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-6 w-6 p-0 shrink-0"
+                onClick={() => setShowTimerBar(false)}
+              >
+                <X className="w-3 h-3" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* ═══════════════════════════════════════════════════
           HEADER
           ═══════════════════════════════════════════════════ */}
@@ -412,9 +985,486 @@ export default function DemoGuidePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          DEMO NAVIGATION FLOW
+          GUIÓN DE DEMO — 15 MINUTOS
           ═══════════════════════════════════════════════════ */}
       <section className="py-12 sm:py-16 bg-muted/50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+            variants={staggerContainer}
+          >
+            {/* Section header */}
+            <motion.div variants={fadeInUp} className="text-center mb-8">
+              <Badge variant="outline" className="mb-3 text-amber-600 border-amber-300 dark:border-amber-700">
+                <Megaphone className="w-3 h-3 mr-1" />
+                Guión completo
+              </Badge>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+                Guión de Demo — 15 minutos
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Cada paso con tiempos exactos, qué decir, qué hacer clic, qué destacar y qué evitar.
+                Despliega cada paso para ver el guión detallado.
+              </p>
+              <div className="mt-4">
+                <Button
+                  onClick={startDemoTimer}
+                  className="gap-2 bg-amber-500 hover:bg-amber-600 text-white"
+                >
+                  <Play className="w-4 h-4" />
+                  Iniciar barra de progreso
+                </Button>
+              </div>
+            </motion.div>
+
+            {/* Pre-demo checklist */}
+            <motion.div variants={fadeInUp} className="mb-8">
+              <Card className="shadow-premium border-2 border-dashed border-amber-300 dark:border-amber-700">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center">
+                      <ListChecks className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Pre-demo: Checklist obligatorio</CardTitle>
+                      <CardDescription>
+                        Completa todos antes de empezar la presentación.{' '}
+                        <span className="font-semibold text-amber-600 dark:text-amber-400">
+                          {checkedItems.size}/{preDemoChecklist.length} listos
+                        </span>
+                      </CardDescription>
+                    </div>
+                    {checkedItems.size === preDemoChecklist.length && (
+                      <Badge className="ml-auto bg-emerald-500 hover:bg-emerald-600 text-white">
+                        <CheckCircle2 className="w-3 h-3 mr-1" />
+                        Todo listo
+                      </Badge>
+                    )}
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <div className="space-y-2">
+                    {preDemoChecklist.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => toggleCheck(item.id)}
+                        className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-all text-left ${
+                          checkedItems.has(item.id)
+                            ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800'
+                            : 'bg-background border-border hover:border-amber-300 dark:hover:border-amber-700'
+                        }`}
+                      >
+                        <div
+                          className={`w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 transition-all ${
+                            checkedItems.has(item.id)
+                              ? 'bg-emerald-500 border-emerald-500'
+                              : 'border-muted-foreground/30'
+                          }`}
+                        >
+                          {checkedItems.has(item.id) && (
+                            <CheckCircle2 className="w-4 h-4 text-white" />
+                          )}
+                        </div>
+                        <item.icon
+                          className={`w-4 h-4 shrink-0 ${
+                            checkedItems.has(item.id)
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-muted-foreground'
+                          }`}
+                        />
+                        <span
+                          className={`text-sm ${
+                            checkedItems.has(item.id)
+                              ? 'line-through text-muted-foreground'
+                              : 'text-foreground'
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Key messages summary */}
+            <motion.div variants={fadeInUp} className="mb-8">
+              <Card className="shadow-premium">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center">
+                      <Target className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">5 mensajes clave</CardTitle>
+                      <CardDescription>
+                        Los 5 puntos más importantes que tu audiencia debe recordar.
+                      </CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    {keyMessages.map((msg) => {
+                      const colors = keyMessageColors[msg.color] || keyMessageColors.blue;
+                      return (
+                        <div
+                          key={msg.number}
+                          className={`p-3 rounded-lg border ${colors.border} ${colors.bg}`}
+                        >
+                          <div className="flex items-center gap-2 mb-2">
+                            <div
+                              className={`w-6 h-6 rounded-full ${colors.numberBg} text-white text-xs font-bold flex items-center justify-center`}
+                            >
+                              {msg.number}
+                            </div>
+                            <span className={`text-xs font-bold ${colors.text}`}>
+                              {msg.title}
+                            </span>
+                          </div>
+                          <p className="text-xs text-foreground/70 leading-relaxed">
+                            {msg.message}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Audience-specific tips */}
+            <motion.div variants={fadeInUp} className="mb-10">
+              <Card className="shadow-premium">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center">
+                      <Users className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Tips por audiencia</CardTitle>
+                      <CardDescription>
+                        Adapta tu discurso según quién te escucha.
+                      </CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <Accordion type="single" collapsible className="w-full">
+                    {audienceTips.map((audience) => {
+                      const colors = audienceColors[audience.color] || audienceColors.blue;
+                      return (
+                        <AccordionItem key={audience.audience} value={audience.audience}>
+                          <AccordionTrigger className="hover:no-underline py-3">
+                            <div className="flex items-center gap-3">
+                              <div
+                                className={`w-8 h-8 rounded-lg ${colors.iconBg} flex items-center justify-center`}
+                              >
+                                <audience.icon className={`w-4 h-4 ${colors.text}`} />
+                              </div>
+                              <span className="text-sm font-semibold">{audience.audience}</span>
+                              <Badge
+                                variant="outline"
+                                className={`text-[10px] ${colors.border} ${colors.text}`}
+                              >
+                                {audience.tips.length} tips
+                              </Badge>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <ul className="space-y-2 pl-11">
+                              {audience.tips.map((tip, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <div
+                                    className={`w-5 h-5 rounded ${colors.iconBg} flex items-center justify-center shrink-0 mt-0.5`}
+                                  >
+                                    <span className={`text-[10px] font-bold ${colors.text}`}>
+                                      {i + 1}
+                                    </span>
+                                  </div>
+                                  <span className="text-sm text-foreground/80">{tip}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
+                  </Accordion>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Script steps — Accordion timeline */}
+            <div className="relative">
+              {/* Timeline vertical line */}
+              <div className="absolute left-6 sm:left-8 top-0 bottom-0 w-0.5 bg-border" />
+
+              <div className="space-y-4">
+                {scriptSteps.map((scriptStep) => {
+                  const accent = accentConfig[scriptStep.accent] || accentConfig.blue;
+                  const isOpen = expandedStep === `step-${scriptStep.step}`;
+
+                  return (
+                    <motion.div
+                      key={scriptStep.step}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, margin: '-40px' }}
+                      variants={fadeInUp}
+                      className="relative pl-16 sm:pl-20"
+                    >
+                      {/* Timeline marker */}
+                      <div
+                        className={`absolute left-3 sm:left-5 top-6 w-6 h-6 rounded-full ${accent.dot} border-2 border-white dark:border-gray-900 flex items-center justify-center z-10`}
+                      >
+                        <span className="text-[10px] font-bold text-white">
+                          {scriptStep.step}
+                        </span>
+                      </div>
+
+                      <Card className={`${accent.border} shadow-premium overflow-hidden`}>
+                        {/* Step header — always visible */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedStep(
+                              isOpen ? null : `step-${scriptStep.step}`
+                            )
+                          }
+                          className="w-full text-left"
+                        >
+                          <CardHeader className="pb-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                              <div className="flex items-center gap-3">
+                                <div
+                                  className={`w-10 h-10 rounded-lg ${accent.iconBg} flex items-center justify-center`}
+                                >
+                                  <scriptStep.icon className={`w-5 h-5 ${accent.text}`} />
+                                </div>
+                                <div>
+                                  <CardTitle className="text-base">
+                                    Paso {scriptStep.step}: {scriptStep.title}
+                                  </CardTitle>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <code className="text-xs font-mono text-muted-foreground">
+                                      {scriptStep.route}
+                                    </code>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 sm:ml-auto">
+                                <Badge
+                                  className={`${accent.iconBg} ${accent.text} border-0 gap-1 text-xs`}
+                                >
+                                  <Clock className="w-3 h-3" />
+                                  {scriptStep.time}
+                                </Badge>
+                                {showTimerBar && (
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className={`gap-1.5 text-xs ${accent.border} ${accent.text}`}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setTimerStep(scriptStep.step);
+                                    }}
+                                  >
+                                    <Timer className="w-3 h-3" />
+                                    Activo
+                                  </Button>
+                                )}
+                                <Link
+                                  href={scriptStep.route}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className={`gap-1.5 text-xs ${accent.border} ${accent.text}`}
+                                  >
+                                    <ExternalLink className="w-3 h-3" />
+                                    Abrir
+                                  </Button>
+                                </Link>
+                                <motion.div
+                                  animate={{ rotate: isOpen ? 180 : 0 }}
+                                  transition={{ duration: 0.2 }}
+                                >
+                                  <ChevronDown className="w-5 h-5 text-muted-foreground" />
+                                </motion.div>
+                              </div>
+                            </div>
+                          </CardHeader>
+                        </button>
+
+                        {/* Expandable content */}
+                        <AnimatePresence>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden"
+                            >
+                              <CardContent className="pt-0 pb-4 space-y-4">
+                                {/* SAY section */}
+                                <div
+                                  className={`rounded-lg border p-3 ${scriptSectionColors.say.bg} ${scriptSectionColors.say.border}`}
+                                >
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <div
+                                      className={`w-6 h-6 rounded ${scriptSectionColors.say.badgeBg} flex items-center justify-center`}
+                                    >
+                                      <MessageSquare
+                                        className={`w-3.5 h-3.5 ${scriptSectionColors.say.badgeText}`}
+                                      />
+                                    </div>
+                                    <span
+                                      className={`text-xs font-bold ${scriptSectionColors.say.badgeText}`}
+                                    >
+                                      QUÉ DECIR
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5 pl-2">
+                                    {scriptStep.say.map((phrase, i) => (
+                                      <li
+                                        key={i}
+                                        className={`text-sm ${scriptSectionColors.say.text} leading-relaxed`}
+                                      >
+                                        <span className="font-medium">{i + 1}.</span> {phrase}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                {/* CLICK section */}
+                                <div
+                                  className={`rounded-lg border p-3 ${scriptSectionColors.click.bg} ${scriptSectionColors.click.border}`}
+                                >
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <div
+                                      className={`w-6 h-6 rounded ${scriptSectionColors.click.badgeBg} flex items-center justify-center`}
+                                    >
+                                      <MousePointerClick
+                                        className={`w-3.5 h-3.5 ${scriptSectionColors.click.badgeText}`}
+                                      />
+                                    </div>
+                                    <span
+                                      className={`text-xs font-bold ${scriptSectionColors.click.badgeText}`}
+                                    >
+                                      QUÉ HACER CLIC
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5 pl-2">
+                                    {scriptStep.click.map((action, i) => (
+                                      <li
+                                        key={i}
+                                        className={`text-sm ${scriptSectionColors.click.text} leading-relaxed`}
+                                      >
+                                        <span className="font-medium">{i + 1}.</span> {action}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                {/* HIGHLIGHT section */}
+                                <div
+                                  className={`rounded-lg border p-3 ${scriptSectionColors.highlight.bg} ${scriptSectionColors.highlight.border}`}
+                                >
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <div
+                                      className={`w-6 h-6 rounded ${scriptSectionColors.highlight.badgeBg} flex items-center justify-center`}
+                                    >
+                                      <Sparkles
+                                        className={`w-3.5 h-3.5 ${scriptSectionColors.highlight.badgeText}`}
+                                      />
+                                    </div>
+                                    <span
+                                      className={`text-xs font-bold ${scriptSectionColors.highlight.badgeText}`}
+                                    >
+                                      QUÉ DESTACAR
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5 pl-2">
+                                    {scriptStep.highlight.map((item, i) => (
+                                      <li
+                                        key={i}
+                                        className={`text-sm ${scriptSectionColors.highlight.text} leading-relaxed`}
+                                      >
+                                        <span className="font-medium">★</span> {item}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                {/* AVOID section */}
+                                <div
+                                  className={`rounded-lg border p-3 ${scriptSectionColors.avoid.bg} ${scriptSectionColors.avoid.border}`}
+                                >
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <div
+                                      className={`w-6 h-6 rounded ${scriptSectionColors.avoid.badgeBg} flex items-center justify-center`}
+                                    >
+                                      <Ban
+                                        className={`w-3.5 h-3.5 ${scriptSectionColors.avoid.badgeText}`}
+                                      />
+                                    </div>
+                                    <span
+                                      className={`text-xs font-bold ${scriptSectionColors.avoid.badgeText}`}
+                                    >
+                                      QUÉ EVITAR
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5 pl-2">
+                                    {scriptStep.avoid.map((item, i) => (
+                                      <li
+                                        key={i}
+                                        className={`text-sm ${scriptSectionColors.avoid.text} leading-relaxed`}
+                                      >
+                                        <span className="font-medium">✕</span> {item}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                {/* Transition phrase */}
+                                <div className="rounded-lg border border-dashed border-foreground/20 bg-muted/30 p-3">
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <ArrowRightLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                                    <span className="text-xs font-bold text-muted-foreground">
+                                      TRANSICIÓN
+                                    </span>
+                                  </div>
+                                  <p className="text-sm italic text-foreground/70 leading-relaxed">
+                                    {scriptStep.transition}
+                                  </p>
+                                </div>
+                              </CardContent>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </Card>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════
+          DEMO NAVIGATION FLOW
+          ═══════════════════════════════════════════════════ */}
+      <section className="py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -511,7 +1561,7 @@ export default function DemoGuidePage() {
       {/* ═══════════════════════════════════════════════════
           QUICK NAVIGATION BUTTONS
           ═══════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 bg-muted/50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -577,7 +1627,7 @@ export default function DemoGuidePage() {
       {/* ═══════════════════════════════════════════════════
           DEMO TIPS
           ═══════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16 bg-muted/50">
+      <section className="py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -624,7 +1674,7 @@ export default function DemoGuidePage() {
       {/* ═══════════════════════════════════════════════════
           IMPORTANT NOTES
           ═══════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 bg-muted/50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -673,7 +1723,7 @@ export default function DemoGuidePage() {
       {/* ═══════════════════════════════════════════════════
           FOOTER
           ═══════════════════════════════════════════════════ */}
-      <section className="py-10 bg-muted/50 border-t">
+      <section className="py-10 border-t">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial="hidden"

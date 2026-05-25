@@ -767,12 +767,14 @@ export default function BusinessProfilePage() {
                         <span className="text-3xl font-black text-white/15">{relBiz.name.charAt(0)}</span>
                       </div>
                       {relBiz.verified && (
-                        <Badge variant="secondary" className="absolute top-1.5 left-1.5 bg-blue-500/90 text-white text-[9px] gap-0.5 border-0 py-0">
+                        <Badge variant="secondary" className="absolute top-1.5 left-1.5 bg-blue-500/90 text-white text-[9px] gap-0.5 border-0 py-0 z-10">
                           <ShieldCheck className="h-2.5 w-2.5" /> Verificado
                         </Badge>
                       )}
                       {relBiz.cofreStatus === 'active' && (
-                        <CofreBadge size="sm" status="active" />
+                        <div className="absolute top-1.5 right-1.5 z-10">
+                          <CofreBadge size="sm" status="active" />
+                        </div>
                       )}
                     </div>
                     <CardContent className="p-3">

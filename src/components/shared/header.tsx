@@ -41,9 +41,6 @@ export function Header() {
   const { user, isLoggedIn, logout } = useAppStore();
   const { theme, setTheme } = useTheme();
 
-  // Reset mobile menu when pathname changes (via ref comparison in render)
-  // Links already call setMobileOpen(false) on click
-
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(href + "/");

@@ -296,7 +296,7 @@ export default function DashboardPage() {
             <div className="flex items-center gap-4 flex-1 min-w-0">
               <img
                 src={business.coverImage}
-                alt={business.name}
+                alt={`Foto de perfil de ${business.name}`}
                 className="w-16 h-16 rounded-xl object-cover shrink-0"
               />
               <div className="min-w-0">

@@ -9,7 +9,7 @@ export function LoadingState({ message }: LoadingStateProps) {
     <div className="flex flex-col items-center justify-center py-16 px-4">
       <div className="relative mb-4">
         {/* Outer ring */}
-        <div className="w-12 h-12 border-3 border-muted rounded-full animate-spin border-t-sf-blue" />
+        <div className="w-12 h-12 border-[3px] border-muted rounded-full animate-spin border-t-sf-blue" />
         {/* Inner dot */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-2 h-2 bg-sf-blue rounded-full animate-pulse" />
