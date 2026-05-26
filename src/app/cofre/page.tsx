@@ -2,13 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import {
   Shield, ShieldCheck, Lock, AlertTriangle, AlertCircle,
   Handshake, CreditCard, PackageCheck, CheckCircle2, Unlock,
   MessageSquareWarning, ChevronDown, ChevronRight, ArrowRight,
   User, ShoppingBag, Store, TrendingUp, Coins, Eye, Send,
-  FileText, Clock, ShieldAlert, Heart, Scale, Users, Zap,
-  BadgeCheck, Globe, Smartphone, Banknote, Sparkles, Info
+  FileText, Clock, Heart, Scale, Users, Zap,
+  BadgeCheck, Globe, Smartphone, Banknote, Info,
+  MapPin, MessageCircle, Truck, Utensils, Shirt, Stethoscope,
+  Briefcase, Laptop, PawPrint, Sparkles, CheckCheck, Timer,
+  Fingerprint, ArrowDownRight, CircleDot
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,156 +20,240 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
 import { useAppStore } from '@/stores/app-store';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — Timeline Step Data
+   COFRE — Image paths (local generated)
    ═══════════════════════════════════════════════════════════ */
+const IMG = {
+  hero: '/cofre/hero-entrepreneur.png',
+  buyerPhone: '/cofre/buyer-phone.png',
+  delivery: '/cofre/delivery.png',
+  packing: '/cofre/packing-orders.png',
+  receiving: '/cofre/receiving-package.png',
+  storefront: '/cofre/storefront-dusk.png',
+  seal: '/cofre/cofre-seal.png',
+  vida: {
+    comida: '/cofre/vida-comida.png',
+    ropa: '/cofre/vida-ropa.png',
+    salud: '/cofre/vida-salud.png',
+    servicios: '/cofre/vida-servicios.png',
+    tech: '/cofre/vida-tech.png',
+    mascotas: '/cofre/vida-mascotas.png',
+  },
+};
 
-const TIMELINE_STEPS = [
+/* ═══════════════════════════════════════════════════════════
+   COFRE — Flow 5 Steps Data
+   ═══════════════════════════════════════════════════════════ */
+const FLOW_STEPS = [
   {
-    id: 1,
-    label: 'Acuerdo',
+    step: 1,
+    title: 'Acuerdo',
+    subtitle: 'Comprador y vendedor definen todo',
+    description: 'Producto, precio y condiciones quedan registrados. Nada se pierde en un chat.',
     icon: Handshake,
-    description: 'Comprador y vendedor acuerdan el producto, precio y condiciones de la transacción.',
-    detail: 'Ambas partes definen qué se compra, a qué precio, y las condiciones de entrega. COFRE registra el acuerdo para proteger ambas partes.',
     color: 'from-teal-600 to-teal-500',
-    status: 'acuerdo',
   },
   {
-    id: 2,
-    label: 'Simulación de pago protegido',
+    step: 2,
+    title: 'Simulación de pago',
+    subtitle: 'El pago se representa como protegido',
+    description: 'COFRE simula que el pago queda resguardado hasta confirmar la entrega. En la versión real, los fondos estarían retenidos.',
     icon: CreditCard,
-    description: 'El comprador simula un pago que COFRE registraría como garantía en la versión real.',
-    detail: 'En el piloto MVP, el pago es simulado para validar la experiencia. En la versión final con integración financiera, COFRE registraría fondos reales hasta confirmar la entrega satisfactoria.',
     color: 'from-teal-700 to-teal-500',
-    status: 'pago',
   },
   {
-    id: 3,
-    label: 'Entrega',
+    step: 3,
+    title: 'Entrega',
+    subtitle: 'El vendedor envía o entrega',
+    description: 'El vendedor registra la entrega con fecha y evidencia. Ambos pueden hacer seguimiento.',
     icon: PackageCheck,
-    description: 'El vendedor entrega el producto o servicio según lo acordado.',
-    detail: 'El vendedor marca la entrega como realizada. Se genera un registro con fecha, hora y evidencia para auditoría.',
     color: 'from-emerald-600 to-emerald-400',
-    status: 'entrega',
   },
   {
-    id: 4,
-    label: 'Confirmación',
+    step: 4,
+    title: 'Confirmación',
+    subtitle: 'El comprador verifica',
+    description: '¿Llegó bien? El comprador confirma y se avanza al cierre. Si no, se abre mediación.',
     icon: CheckCircle2,
-    description: 'El comprador confirma que recibió lo acordado en condiciones satisfactorias.',
-    detail: 'El comprador verifica la entrega y confirma conformidad. Tiene un plazo para reportar cualquier inconveniente antes de la liberación automática.',
     color: 'from-emerald-500 to-green-400',
-    status: 'confirmacion',
   },
   {
-    id: 5,
-    label: 'Simulación de liberación',
+    step: 5,
+    title: 'Cierre del caso',
+    subtitle: 'Todo queda registrado',
+    description: 'Se simula la liberación del pago al vendedor. Ambos reciben su recibo y la transacción queda en el historial.',
     icon: Unlock,
-    description: 'COFRE simula la liberación del pago al vendedor tras la confirmación del comprador.',
-    detail: 'Al confirmar la entrega satisfactoria, COFRE simula la liberación del pago al vendedor. En la versión real, los fondos serían transferidos. La transacción se marca como completada y ambas partes reciben su registro.',
     color: 'from-green-500 to-green-400',
-    status: 'liberacion',
-  },
-  {
-    id: 6,
-    label: 'Disputa',
-    icon: MessageSquareWarning,
-    description: 'Si hay inconformidad, se abre un proceso de mediación imparcial.',
-    detail: 'En caso de desacuerdo, COFRE activa un proceso de mediación donde un tercero revisa las evidencias de ambas partes para resolver el conflicto de forma justa.',
-    color: 'from-amber-500 to-orange-400',
-    status: 'disputa',
   },
 ];
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — Problem Data
+   COFRE — "Comprar a ciegas" scenes
    ═══════════════════════════════════════════════════════════ */
-
-const PROBLEMS = [
+const BLIND_SCENES = [
   {
-    icon: AlertTriangle,
-    title: 'Fraude digital',
-    description: 'Compradores que pagan y nunca reciben el producto. Vendedores que envían algo distinto a lo acordado.',
-    stat: '67%',
-    statLabel: 'de compradores han tenido una mala experiencia comprando por redes sociales (dato ilustrativo)',
+    emoji: '😵',
+    title: 'Pagué y no me respondieron',
+    description: 'Transferiste por Nequi y el vendedor desapareció del chat.',
   },
   {
-    icon: ShieldAlert,
-    title: 'Incumplimientos',
-    description: 'Productos que no coinciden con lo publicado. Tiempos de entrega no respetados. Promesas sin cumplir.',
-    stat: '4 de 10',
-    statLabel: 'transacciones en redes sociales tienen algún tipo de inconveniente (dato ilustrativo)',
+    emoji: '🤔',
+    title: 'No sé si el negocio es real',
+    description: 'Viste una publicación en Instagram pero no hay forma de verificar quién está al otro lado.',
   },
   {
-    icon: Eye,
-    title: 'Desconfianza estructural',
-    description: 'Sin mecanismos de protección, muchos compradores y vendedores prefieren no operar digitalmente.',
-    stat: '3x',
-    statLabel: 'más probabilidades de compra cuando existe un mecanismo de protección (basado en estudios de mercado)',
+    emoji: '📱',
+    title: 'El acuerdo se perdió en WhatsApp',
+    description: 'Los mensajes se borraron, no hay registro de lo acordado y nadie se hace responsable.',
   },
 ];
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — Benefits Data
+   COFRE — Vida Diaria categories
    ═══════════════════════════════════════════════════════════ */
-
-const BUYER_BENEFITS = [
-  { icon: ShieldCheck, title: 'Flujo de pago protegido (piloto)', description: 'En el piloto, el flujo simula que tu pago queda protegido hasta que confirmes la entrega. En producción, COFRE retendrá fondos reales.' },
-  { icon: PackageCheck, title: 'Recibes lo que pagas', description: 'Si el producto no coincide con lo acordado, puedes abrir una disputa antes de la liberación simulada del pago.' },
-  { icon: BadgeCheck, title: 'Negocios verificados (piloto)', description: 'Solo operas con negocios que han verificado su identidad dentro de SOCIAL FINDER.' },
-  { icon: FileText, title: 'Registro de transacción', description: 'Cada compra tiene un historial completo con fechas, montos y estados para tu seguridad.' },
-  { icon: MessageSquareWarning, title: 'Mediación imparcial', description: 'Si algo sale mal, COFRE activa un proceso de mediación justo para resolver conflictos.' },
-  { icon: TrendingUp, title: 'Mejores decisiones', description: 'Las reseñas y el trust score te ayudan a elegir negocios confiables antes de comprar.' },
-];
-
-const SELLER_BENEFITS = [
-  { icon: Lock, title: 'Flujo de cobro garantizado (piloto)', description: 'En el piloto, el flujo simula que el pago queda protegido desde el inicio. En producción, el cobro estaría garantizado al completar la entrega.' },
-  { icon: ShieldCheck, title: 'Reputación construida', description: 'Cada transacción exitosa mejora tu trust score y atrae más compradores a tu negocio.' },
-  { icon: BadgeCheck, title: 'Sello COFRE Activo', description: 'Mostrar el badge COFRE Activo en tu perfil genera confianza y diferencia tu negocio de la competencia.' },
-  { icon: Scale, title: 'Protección contra reclamos injustos', description: 'El proceso de mediación también protege al vendedor de reclamaciones sin fundamento.' },
-  { icon: Users, title: 'Más compradores', description: 'Los compradores prefieren negocios con protección COFRE, lo que incrementa tus oportunidades de venta.' },
-  { icon: Zap, title: 'Diferenciación competitiva', description: 'COFRE convierte tu negocio en una opción más segura frente a vendedores sin protección.' },
-];
-
-const INVESTOR_BENEFITS = [
-  { icon: TrendingUp, title: 'Mercado en crecimiento', description: 'El comercio digital en Colombia crece más del 30% anual. La confianza es el eslabón faltante.' },
-  { icon: Coins, title: 'Modelo escalable', description: 'COFRE puede funcionar dentro de SOCIAL FINDER y luego como herramienta independiente con modelo de comisión por transacción.' },
-  { icon: Globe, title: 'Problema universal', description: 'La desconfianza en compras digitales no es solo colombiana. COFRE puede escalar a toda Latinoamérica.' },
-  { icon: Banknote, title: 'Ingresos recurrentes', description: 'Comisión por transacción + suscripción premium + servicios premium de mediación generan ingresos recurrentes.' },
-  { icon: Smartphone, title: 'Primero móvil', description: 'Diseñado desde el inicio para la economía móvil: WhatsApp, Instagram, pagos digitales, Nequi, Daviplata.' },
-  { icon: Heart, title: 'Impacto social', description: 'Proteger a miles de microempresarios y compradores genera impacto social medible y reputación positiva.' },
+const VIDA_CATEGORIES = [
+  {
+    title: 'Comida a domicilio',
+    description: 'Pediste almuerzo, ya pagaste, pero ¿llega? COFRE organiza el acuerdo para que sepas qué sigue.',
+    icon: Utensils,
+    image: IMG.vida.comida,
+  },
+  {
+    title: 'Ropa y accesorios',
+    description: 'Ese vestido que viste en historias, con COFRE tienes un registro del acuerdo y seguimiento visible.',
+    icon: Shirt,
+    image: IMG.vida.ropa,
+  },
+  {
+    title: 'Salud y bienestar',
+    description: 'Servicios de spa, consultas, productos naturales. COFRE deja claro qué acordaste y cómo va.',
+    icon: Stethoscope,
+    image: IMG.vida.salud,
+  },
+  {
+    title: 'Servicios profesionales',
+    description: 'Diseño, consultoría, clases. COFRE registra el alcance del servicio y confirma la entrega.',
+    icon: Briefcase,
+    image: IMG.vida.servicios,
+  },
+  {
+    title: 'Tecnología',
+    description: 'Celulares, accesorios, gadgets. COFRE simula la protección del pago hasta que confirmes que llegó.',
+    icon: Laptop,
+    image: IMG.vida.tech,
+  },
+  {
+    title: 'Mascotas',
+    description: 'Alimentos, accesorios, veterinaria. Tu mascota merece compras con seguimiento claro.',
+    icon: PawPrint,
+    image: IMG.vida.mascotas,
+  },
 ];
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — FAQ Data
+   COFRE — Historias
    ═══════════════════════════════════════════════════════════ */
+const HISTORIAS = [
+  {
+    business: 'Sabor Cartagena',
+    quote: '"Antes los pedidos se perdían en WhatsApp. Ahora cada acuerdo tiene pasos claros."',
+    steps: ['Acuerdo registrado', 'Entrega marcada', 'Confirmación del cliente'],
+    image: IMG.vida.comida,
+    tag: 'Comida a domicilio',
+  },
+  {
+    business: 'Salud Total Cartagena',
+    quote: '"Mis clientes pueden ver el seguimiento de su servicio. Eso genera tranquilidad."',
+    steps: ['Servicio acordado', 'Seguimiento visible', 'Cierre con confirmación'],
+    image: IMG.vida.salud,
+    tag: 'Servicios de salud',
+  },
+  {
+    business: 'Moda Playera',
+    quote: '"El registro de la entrega me protege a mí y al comprador. Ambos ganamos."',
+    steps: ['Pedido acordado', 'Entrega confirmada', 'Caso cerrado con recibo'],
+    image: IMG.vida.ropa,
+    tag: 'Moda y accesorios',
+  },
+];
 
+/* ═══════════════════════════════════════════════════════════
+   COFRE — Segment benefits (compact)
+   ═══════════════════════════════════════════════════════════ */
+const SEGMENTS = [
+  {
+    id: 'comprador',
+    icon: ShoppingBag,
+    title: 'Para compradores',
+    subtitle: 'Claridad y seguimiento',
+    benefits: [
+      'Ves cada paso de tu compra en un solo lugar',
+      'El acuerdo queda registrado, no se pierde en un chat',
+      'Si algo no coincide, puedes abrir una disputa en el flujo piloto',
+    ],
+    cta: 'Soy comprador',
+    color: 'teal',
+    image: IMG.buyerPhone,
+  },
+  {
+    id: 'vendedor',
+    icon: Store,
+    title: 'Para vendedores',
+    subtitle: 'Confianza y reputación',
+    benefits: [
+      'Cada transacción exitosa mejora tu Trust Score',
+      'El sello COFRE Activo en tu perfil genera confianza',
+      'El registro protege contra reclamos injustos',
+    ],
+    cta: 'Soy vendedor',
+    color: 'emerald',
+    image: IMG.packing,
+  },
+  {
+    id: 'inversionista',
+    icon: TrendingUp,
+    title: 'Para inversionistas',
+    subtitle: 'Infraestructura de confianza',
+    benefits: [
+      'El comercio digital en Colombia crece +30% anual',
+      'Modelo escalable a toda Latinoamérica',
+      'Comisión por transacción + suscripción premium',
+    ],
+    cta: 'Soy inversionista',
+    color: 'amber',
+    image: IMG.storefront,
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════
+   COFRE — MVP Transparency Data
+   ═══════════════════════════════════════════════════════════ */
+const MVP_TODAY = [
+  { icon: Fingerprint, text: 'Simulación funcional del flujo de protección' },
+  { icon: Users, text: 'Captura de interés de compradores y vendedores' },
+  { icon: CheckCheck, text: 'Validación de la experiencia de usuario' },
+  { icon: BadgeCheck, text: 'Reputación y Trust Score en perfiles' },
+];
+
+const MVP_FUTURE = [
+  { icon: CreditCard, text: 'Integraciones financieras reales (Nequi, Daviplata, PSE)' },
+  { icon: MessageCircle, text: 'Soporte y mediación con equipo dedicado' },
+  { icon: FileText, text: 'Términos legales y condiciones de servicio' },
+  { icon: Zap, text: 'Automatización de liberación y reembolso' },
+];
+
+/* ═══════════════════════════════════════════════════════════
+   COFRE — FAQ Data (compact, honest)
+   ═══════════════════════════════════════════════════════════ */
 const FAQ_ITEMS = [
   {
     question: '¿COFRE ya procesa pagos reales?',
-    answer: 'No. Esta versión MVP simula el flujo completo de una transacción protegida para validar el modelo, la experiencia de usuario y el interés del mercado. La activación de pagos reales requiere integración financiera, términos legales y operación de soporte.',
-  },
-  {
-    question: '¿Qué pasa si algo sale mal en una transacción real?',
-    answer: 'Cuando COFRE esté activo con pagos reales, habrá un proceso de mediación donde un tercero imparcial revisa las evidencias de ambas partes. Si el comprador tiene razón, se devuelve el dinero. Si el vendedor tiene razón, se liberan los fondos. El objetivo es ser justo para ambos lados.',
-  },
-  {
-    question: '¿Cuánto costará COFRE cuando esté activo?',
-    answer: 'El modelo de precios está en definición. Se evalúa una pequeña comisión por transacción protegida para compradores, y un plan de suscripción para vendedores que quieran ofrecer COFRE en su negocio. Los primeros en registrarse tendrán condiciones preferenciales.',
-  },
-  {
-    question: '¿COFRE es solo para SOCIAL FINDER?',
-    answer: 'COFRE nace dentro de SOCIAL FINDER como capa de confianza, pero está diseñado para poder operar como herramienta independiente en el futuro. La validación del piloto en SOCIAL FINDER es el primer paso.',
-  },
-  {
-    question: '¿Por qué debería registrar mi interés ahora?',
-    answer: 'Registrar tu interés nos ayuda a medir la demanda real y priorizar el desarrollo. Los primeros registrados tendrán acceso anticipado, condiciones preferenciales y la oportunidad de dar feedback que moldeará el producto final.',
+    answer: 'No. Esta versión MVP simula el flujo completo de una transacción protegida para validar el modelo, la experiencia y el interés del mercado. La activación de pagos reales requiere integración financiera, términos legales y operación de soporte.',
   },
   {
     question: '¿Mis datos están seguros?',
@@ -176,52 +264,41 @@ const FAQ_ITEMS = [
     answer: 'No tenemos una fecha exacta. Depende de la validación del piloto, integraciones financieras, marco legal y volumen de interés. Nuestro compromiso es ser transparentes: lo activaremos cuando esté listo, no antes.',
   },
   {
+    question: '¿COFRE es solo para SOCIAL FINDER?',
+    answer: 'COFRE nace dentro de SOCIAL FINDER como capa de confianza, pero está diseñado para poder operar como herramienta independiente en el futuro.',
+  },
+  {
     question: '¿Cómo funciona la simulación?',
-    answer: 'La simulación te permite recorrer paso a paso cómo funcionará una transacción protegida con COFRE: acuerdo, pago retenido, entrega, confirmación, liberación y disputa. Es funcional e interactiva, pero no mueve dinero real.',
+    answer: 'La simulación te permite recorrer paso a paso cómo funcionará una transacción protegida con COFRE. Es funcional e interactiva, pero no mueve dinero real.',
+  },
+  {
+    question: '¿Por qué registrar mi interés ahora?',
+    answer: 'Nos ayuda a medir la demanda real y priorizar el desarrollo. Los primeros registrados tendrán acceso anticipado, condiciones preferenciales y la oportunidad de dar feedback.',
   },
 ];
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — How It Works Flow Data
+   COFRE — Simulator demo data
    ═══════════════════════════════════════════════════════════ */
+const SIMULATOR_DEFAULTS = {
+  buyer: 'Laura Martínez',
+  seller: 'Sabor Cartagena',
+  product: 'Almuerzo ejecutivo x5',
+  value: '$85.000',
+  method: 'Nequi',
+};
 
-const FLOW_STEPS = [
-  {
-    step: 1,
-    title: 'Acuerdo entre partes',
-    description: 'Comprador y vendedor definen producto, precio y condiciones a través de SOCIAL FINDER.',
-    icon: Handshake,
-  },
-  {
-    step: 2,
-    title: 'COFRE simula la retención del pago',
-    description: 'El comprador simula el pago, que se representa como protegido en COFRE hasta confirmar la entrega.',
-    icon: Lock,
-  },
-  {
-    step: 3,
-    title: 'Vendedor entrega',
-    description: 'El vendedor envía o entrega el producto/servicio según lo acordado y registra la entrega.',
-    icon: PackageCheck,
-  },
-  {
-    step: 4,
-    title: 'Comprador confirma',
-    description: 'El comprador verifica que todo está correcto y confirma la recepción satisfactoria.',
-    icon: CheckCircle2,
-  },
-  {
-    step: 5,
-    title: 'Simulación de liberación',
-    description: 'COFRE simula la liberación de fondos al vendedor. En producción, los fondos serían transferidos realmente. Ambos reciben su registro de transacción.',
-    icon: Unlock,
-  },
+const SIMULATOR_STEPS = [
+  { label: 'Acuerdo', status: 'done' as const },
+  { label: 'Pago simulado', status: 'done' as const },
+  { label: 'Entrega', status: 'current' as const },
+  { label: 'Confirmación', status: 'pending' as const },
+  { label: 'Cierre', status: 'pending' as const },
 ];
 
 /* ═══════════════════════════════════════════════════════════
    COFRE — FAQ Accordion Item
    ═══════════════════════════════════════════════════════════ */
-
 function FAQItem({ item, index }: { item: typeof FAQ_ITEMS[0]; index: number }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -232,281 +309,116 @@ function FAQItem({ item, index }: { item: typeof FAQ_ITEMS[0]; index: number }) 
       viewport={{ once: true }}
       transition={{ delay: index * 0.05, duration: 0.3 }}
     >
-      <Card className="overflow-hidden transition-smooth hover:shadow-md">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3"
-          aria-expanded={isOpen}
-        >
-          <div className="flex items-start gap-3 min-w-0">
-            <div className="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center shrink-0 mt-0.5">
-              <HelpNumber number={index + 1} />
-            </div>
-            <span className="font-medium text-sm sm:text-base leading-snug">{item.question}</span>
-          </div>
-          <ChevronDown
-            className={cn(
-              'h-5 w-5 text-muted-foreground shrink-0 transition-transform duration-200',
-              isOpen && 'rotate-180'
-            )}
-          />
-        </button>
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="px-4 sm:px-5 pb-4 sm:pb-5 pl-13 sm:pl-14">
-                <Separator className="mb-3" />
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.answer}</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Card>
-    </motion.div>
-  );
-}
-
-function HelpNumber({ number }: { number: number }) {
-  return (
-    <span className="text-xs font-bold text-teal-700 dark:text-teal-300">{number}</span>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   COFRE — Benefits Section Component
-   ═══════════════════════════════════════════════════════════ */
-
-function BenefitsGrid({
-  benefits,
-  accentColor,
-}: {
-  benefits: typeof BUYER_BENEFITS;
-  accentColor: 'teal' | 'blue' | 'gold';
-}) {
-  const colorMap = {
-    teal: {
-      iconBg: 'bg-teal-100 dark:bg-teal-900/30',
-      iconText: 'text-teal-700 dark:text-teal-300',
-      border: 'hover:border-teal-200 dark:hover:border-teal-800',
-    },
-    blue: {
-      iconBg: 'bg-blue-100 dark:bg-blue-900/30',
-      iconText: 'text-blue-700 dark:text-blue-300',
-      border: 'hover:border-blue-200 dark:hover:border-blue-800',
-    },
-    gold: {
-      iconBg: 'bg-amber-100 dark:bg-amber-900/30',
-      iconText: 'text-amber-700 dark:text-amber-300',
-      border: 'hover:border-amber-200 dark:hover:border-amber-800',
-    },
-  };
-
-  const colors = colorMap[accentColor];
-
-  return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      {benefits.map((benefit, index) => {
-        const Icon = benefit.icon;
-        return (
-          <motion.div
-            key={benefit.title}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.08, duration: 0.4 }}
-          >
-            <Card className={cn('h-full transition-smooth', colors.border)}>
-              <CardContent className="p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <div className={cn('w-10 h-10 rounded-lg flex items-center justify-center shrink-0', colors.iconBg)}>
-                    <Icon className={cn('h-5 w-5', colors.iconText)} />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-sm mb-1">{benefit.title}</h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{benefit.description}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        );
-      })}
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   COFRE — Timeline Visual Component
-   ═══════════════════════════════════════════════════════════ */
-
-function MobileTimelineItem({ step, index, isLast }: { step: typeof TIMELINE_STEPS[0]; index: number; isLast: boolean }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const Icon = step.icon;
-  const isDispute = step.status === 'disputa';
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -15 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08, duration: 0.3 }}
-    >
-      <Card
-        className={cn(
-          'cursor-pointer transition-smooth overflow-hidden',
-          isDispute && isOpen
-            ? 'border-amber-300 dark:border-amber-700'
-            : 'hover:border-teal-200 dark:hover:border-teal-800'
-        )}
+      <button
         onClick={() => setIsOpen(!isOpen)}
+        className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 rounded-xl border bg-card hover:bg-accent/5 transition-smooth"
+        aria-expanded={isOpen}
       >
-        <div className="p-4 flex items-center gap-3">
-          <div className="relative">
-            {!isLast && (
-              <div className="absolute top-10 left-1/2 -translate-x-1/2 w-0.5 h-4 bg-teal-200 dark:bg-teal-800" />
-            )}
-            <div
-              className={cn(
-                'w-10 h-10 rounded-full flex items-center justify-center shrink-0',
-                isDispute
-                  ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'
-                  : 'bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300'
-              )}
-            >
-              <Icon className="h-5 w-5" />
-            </div>
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center shrink-0 mt-0.5">
+            <span className="text-xs font-bold text-teal-700 dark:text-teal-300">{index + 1}</span>
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase">
-                {isDispute ? 'Opcional' : `Paso ${step.id}`}
-              </span>
-            </div>
-            <span className="text-sm font-semibold">{step.label}</span>
-          </div>
-          <ChevronDown
-            className={cn(
-              'h-4 w-4 text-muted-foreground transition-transform duration-200',
-              isOpen && 'rotate-180'
-            )}
-          />
+          <span className="font-medium text-sm sm:text-base leading-snug">{item.question}</span>
         </div>
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="px-4 pb-4">
-                <Separator className="mb-3" />
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.detail}</p>
-              </div>
-            </motion.div>
+        <ChevronDown
+          className={cn(
+            'h-5 w-5 text-muted-foreground shrink-0 transition-transform duration-200',
+            isOpen && 'rotate-180'
           )}
-        </AnimatePresence>
-      </Card>
+        />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="px-4 sm:px-5 pb-4 pl-13 sm:pl-14">
+              <Separator className="mb-3" />
+              <p className="text-sm text-muted-foreground leading-relaxed">{item.answer}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
 
-function TimelineVisual() {
-  const [activeStep, setActiveStep] = useState<number | null>(null);
-
+/* ═══════════════════════════════════════════════════════════
+   COFRE — Simulator Card Component
+   ═══════════════════════════════════════════════════════════ */
+function SimulatorCard() {
   return (
-    <div className="max-w-3xl mx-auto">
-      {/* Desktop Timeline */}
-      <div className="hidden md:block">
-        <div className="relative">
-          {/* Connection line */}
-          <div className="absolute top-8 left-0 right-0 h-0.5 bg-teal-200 dark:bg-teal-800 z-0" />
-          <div className="flex justify-between relative z-10">
-            {TIMELINE_STEPS.map((step, index) => {
-              const Icon = step.icon;
-              const isActive = activeStep === step.id;
-              const isDispute = step.status === 'disputa';
-
-              return (
-                <motion.div
-                  key={step.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.4 }}
-                  className="flex flex-col items-center text-center cursor-pointer"
-                  style={{ width: `${100 / 6}%` }}
-                  onClick={() => setActiveStep(isActive ? null : step.id)}
-                >
-                  <div
-                    className={cn(
-                      'w-16 h-16 rounded-full flex items-center justify-center mb-3 transition-smooth shadow-teal',
-                      isActive
-                        ? `bg-gradient-to-br ${step.color} text-white scale-110 shadow-lg`
-                        : isDispute
-                        ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 border-2 border-amber-300 dark:border-amber-700'
-                        : 'bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-2 border-teal-200 dark:border-teal-800 hover:border-teal-400'
-                    )}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-xs font-bold text-teal-600 dark:text-teal-400 mb-0.5">
-                    {isDispute ? 'OPCIONAL' : `PASO ${step.id}`}
-                  </span>
-                  <span className="text-sm font-semibold leading-tight">{step.label}</span>
-                </motion.div>
-              );
-            })}
-          </div>
+    <div className="relative rounded-2xl border border-teal-200/60 dark:border-teal-700/40 bg-white/90 dark:bg-[#0f1d2e]/90 backdrop-blur-md shadow-premium-lg overflow-hidden">
+      {/* Top bar */}
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-100 dark:border-teal-800/40 bg-teal-50/50 dark:bg-teal-950/20">
+        <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
+          <Shield className="h-3.5 w-3.5 text-white" />
         </div>
-
-        {/* Detail panel */}
-        <AnimatePresence mode="wait">
-          {activeStep && (
-            <motion.div
-              key={activeStep}
-              initial={{ opacity: 0, y: 10, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: 'auto' }}
-              exit={{ opacity: 0, y: -10, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="mt-6"
-            >
-              <Card className="border-teal-200 dark:border-teal-800 bg-teal-50/50 dark:bg-teal-950/20">
-                <CardContent className="p-5">
-                  {(() => {
-                    const step = TIMELINE_STEPS.find(s => s.id === activeStep);
-                    if (!step) return null;
-                    const Icon = step.icon;
-                    return (
-                      <div className="flex items-start gap-4">
-                        <div className={cn('w-12 h-12 rounded-full flex items-center justify-center shrink-0 bg-gradient-to-br text-white', step.color)}>
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-lg mb-1">{step.label}</h4>
-                          <p className="text-sm text-muted-foreground mb-2">{step.description}</p>
-                          <p className="text-sm leading-relaxed">{step.detail}</p>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <span className="text-sm font-bold text-teal-800 dark:text-teal-200">COFRE</span>
+        <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+          Simulación MVP
+        </Badge>
       </div>
 
-      {/* Mobile Timeline */}
-      <div className="md:hidden space-y-3">
-        {TIMELINE_STEPS.map((step, index) => (
-          <MobileTimelineItem key={step.id} step={step} index={index} isLast={index === TIMELINE_STEPS.length - 1} />
-        ))}
+      <div className="p-4 sm:p-5 space-y-4">
+        {/* Transaction info */}
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <p className="text-xs text-muted-foreground mb-0.5">Compradora</p>
+            <p className="font-semibold text-teal-800 dark:text-teal-200">{SIMULATOR_DEFAULTS.buyer}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground mb-0.5">Negocio</p>
+            <p className="font-semibold text-teal-800 dark:text-teal-200">{SIMULATOR_DEFAULTS.seller}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground mb-0.5">Producto</p>
+            <p className="font-medium">{SIMULATOR_DEFAULTS.product}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground mb-0.5">Valor demo</p>
+            <p className="font-bold text-lg text-teal-700 dark:text-teal-300">{SIMULATOR_DEFAULTS.value}</p>
+          </div>
+        </div>
+
+        <Separator />
+
+        {/* Status */}
+        <div className="flex items-center gap-2">
+          <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+          <span className="text-sm font-medium text-amber-700 dark:text-amber-300">Entrega pendiente de confirmación</span>
+        </div>
+
+        {/* Steps progress */}
+        <div className="space-y-2">
+          {SIMULATOR_STEPS.map((step, i) => (
+            <div key={step.label} className="flex items-center gap-2.5">
+              {step.status === 'done' ? (
+                <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+              ) : step.status === 'current' ? (
+                <CircleDot className="h-4 w-4 text-amber-500 shrink-0" />
+              ) : (
+                <div className="h-4 w-4 rounded-full border-2 border-muted shrink-0" />
+              )}
+              <span className={cn(
+                'text-sm',
+                step.status === 'done' && 'text-muted-foreground line-through',
+                step.status === 'current' && 'font-semibold text-amber-700 dark:text-amber-300',
+                step.status === 'pending' && 'text-muted-foreground',
+              )}>
+                {step.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Code */}
+        <div className="bg-teal-50/80 dark:bg-teal-950/30 rounded-lg px-3 py-2 text-xs font-mono text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-800/40">
+          COFRE-CTG-2026-001
+        </div>
       </div>
     </div>
   );
@@ -515,7 +427,6 @@ function TimelineVisual() {
 /* ═══════════════════════════════════════════════════════════
    COFRE — Main Page Component
    ═══════════════════════════════════════════════════════════ */
-
 export default function COFREPage() {
   const { addCOFRELead, addInvestorLead, hydrated } = useAppStore();
 
@@ -527,8 +438,16 @@ export default function COFREPage() {
   const [leadMessage, setLeadMessage] = useState('');
   const [leadSubmitted, setLeadSubmitted] = useState(false);
 
-  // CTA state
-  const [ctaType, setCtaType] = useState<'activate' | 'support' | null>(null);
+  // Simulator state
+  const [simBuyer, setSimBuyer] = useState(SIMULATOR_DEFAULTS.buyer);
+  const [simSeller, setSimSeller] = useState(SIMULATOR_DEFAULTS.seller);
+  const [simProduct, setSimProduct] = useState(SIMULATOR_DEFAULTS.product);
+  const [simValue, setSimValue] = useState(SIMULATOR_DEFAULTS.value);
+  const [simStep, setSimStep] = useState(2); // 0-indexed, starts at "Entrega"
+  const [simSaved, setSimSaved] = useState(false);
+
+  // Active segment tab
+  const [activeSegment, setActiveSegment] = useState<string>('comprador');
 
   useEffect(() => {
     if (!hydrated) {
@@ -562,19 +481,26 @@ export default function COFREPage() {
     }
 
     setLeadSubmitted(true);
-    toast.success('¡Gracias por tu interés! Tu lead se guardó en el panel admin demo (/admin-demo).');
+    toast.success('¡Gracias por tu interés! Tu lead se guardó en el panel admin demo.');
   };
 
-  const handleCTA = (type: 'activate' | 'support') => {
-    setCtaType(type);
-    setLeadRole(type === 'activate' ? 'cofre_seller' : 'investor');
-    setLeadSubmitted(false);
-
-    // Scroll to form
-    const formEl = document.getElementById('formulario-interes');
-    if (formEl) {
-      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleSimSave = () => {
+    const simData = {
+      buyer: simBuyer,
+      seller: simSeller,
+      product: simProduct,
+      value: simValue,
+      currentStep: simStep,
+      code: `COFRE-${Date.now().toString(36).toUpperCase()}`,
+      savedAt: new Date().toISOString(),
+    };
+    // Save to localStorage
+    const saved = JSON.parse(localStorage.getItem('cofre_simulations') || '[]');
+    saved.push(simData);
+    localStorage.setItem('cofre_simulations', JSON.stringify(saved));
+    setSimSaved(true);
+    toast.success('¡Simulación guardada localmente!');
+    setTimeout(() => setSimSaved(false), 3000);
   };
 
   const roleLabels = {
@@ -584,96 +510,126 @@ export default function COFREPage() {
   };
 
   const roleDescriptions = {
-    cofre_buyer: 'Quiero usar COFRE para proteger mis compras',
+    cofre_buyer: 'Quiero usar COFRE para mis compras',
     cofre_seller: 'Quiero ofrecer COFRE en mi negocio',
     investor: 'Quiero apoyar el desarrollo de COFRE',
+  };
+
+  const getSimStepStatus = (index: number): 'done' | 'current' | 'pending' => {
+    if (index < simStep) return 'done';
+    if (index === simStep) return 'current';
+    return 'pending';
   };
 
   return (
     <div className="min-h-screen">
       {/* ═══════════════════════════════════════════════════════
-          HERO
+          1. HERO EMOCIONAL
           ═══════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 cofre-gradient opacity-[0.03]" />
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-teal-500/5 blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full bg-teal-600/5 blur-3xl" />
+        {/* Background: gradient + texture + image */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
+        <div className="absolute inset-0 opacity-[0.06]" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        }} />
+        {/* Transparent human image */}
+        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 lg:w-2/5 opacity-20 md:opacity-25">
+          <Image
+            src={IMG.hero}
+            alt=""
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
         </div>
+        {/* Glow effects */}
+        <div className="absolute top-20 left-1/4 w-64 h-64 rounded-full bg-teal-500/10 blur-[100px]" />
+        <div className="absolute bottom-10 right-1/4 w-48 h-48 rounded-full bg-amber-500/8 blur-[80px]" />
 
-        <div className="container mx-auto px-4 py-16 md:py-24 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            {/* Badge */}
-            <Badge
-              variant="secondary"
-              className="mb-6 bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800"
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Left: narrative */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
             >
-              <Shield className="h-3 w-3 mr-1" />
-              COFRE by SOCIAL FINDER
-            </Badge>
-
-            {/* Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              COFRE:{' '}
-              <span className="gradient-text-cofre">confianza</span> para compras y ventas digitales.
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto">
-              Una herramienta piloto vinculada a SOCIAL FINDER para validar flujos de protección, reputación y seguridad antes de activar pagos reales.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <Button
-                size="lg"
-                className="cofre-gradient text-white hover:opacity-90 gap-2 shadow-teal"
-                onClick={() => handleCTA('activate')}
+              <Badge
+                variant="secondary"
+                className="mb-5 bg-teal-500/20 text-teal-200 border-teal-500/30 backdrop-blur-sm"
               >
-                <Store className="h-4 w-4" />
-                Quiero activar COFRE en mi negocio
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="gap-2 border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/30"
-                onClick={() => handleCTA('support')}
-              >
-                <Heart className="h-4 w-4" />
-                Apoyar piloto COFRE
-              </Button>
-            </div>
+                <Shield className="h-3 w-3 mr-1" />
+                COFRE by SOCIAL FINDER
+              </Badge>
 
-            {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center gap-6 mt-10 text-sm text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-teal-600" />
-                <span>Flujo simulado</span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight text-white">
+                COFRE:{' '}
+                <span className="gradient-text-cofre">confianza</span> para comprarle a negocios reales en redes.
+              </h1>
+
+              <p className="text-base sm:text-lg text-teal-100/80 mb-8 leading-relaxed max-w-xl">
+                Un flujo piloto de SOCIAL FINDER para que compradores y vendedores tengan acuerdos claros, seguimiento visible y más confianza antes de cerrar una compra.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button
+                  size="lg"
+                  className="cofre-gradient text-white hover:opacity-90 gap-2 shadow-teal"
+                  onClick={() => {
+                    document.getElementById('simulador')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  Probar simulación COFRE
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="gap-2 border-teal-400/40 text-teal-100 hover:bg-teal-800/30 hover:text-white bg-transparent"
+                  onClick={() => {
+                    document.getElementById('formulario-interes')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  <Heart className="h-4 w-4" />
+                  Registrar interés
+                </Button>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Lock className="h-4 w-4 text-teal-600" />
-                <span>Datos seguros</span>
+
+              {/* Trust indicators */}
+              <div className="flex flex-wrap gap-5 mt-8 text-sm text-teal-200/70">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-teal-400" />
+                  <span>Flujo piloto</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Lock className="h-4 w-4 text-teal-400" />
+                  <span>Datos seguros</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <BadgeCheck className="h-4 w-4 text-teal-400" />
+                  <span>Validación MVP</span>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <BadgeCheck className="h-4 w-4 text-teal-600" />
-                <span>Validación piloto</span>
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* Right: Simulator visual card */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="hidden lg:block"
+            >
+              <SimulatorCard />
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 1: PROBLEMA
+          2. "COMPRAR POR REDES NO DEBERÍA SENTIRSE A CIEGAS"
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -681,40 +637,423 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200 dark:border-red-800">
+            <Badge variant="secondary" className="mb-3 bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800">
               <AlertTriangle className="h-3 w-3 mr-1" />
-              El problema
+              La realidad de comprar por redes
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              Fraude, incumplimientos y desconfianza
+              Comprar por redes no debería sentirse a ciegas
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Miles de compradores y vendedores en Colombia pierden dinero y oportunidades por la falta de mecanismos de protección en el comercio digital.
+              Miles de colombianos viven estas situaciones todos los días. No es falta de cuidado, es falta de herramientas.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {PROBLEMS.map((problem, index) => {
-              const Icon = problem.icon;
+          {/* Three scenes */}
+          <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto mb-12">
+            {BLIND_SCENES.map((scene, index) => (
+              <motion.div
+                key={scene.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.12, duration: 0.4 }}
+              >
+                <Card className="h-full border-amber-100 dark:border-amber-900/30 hover:shadow-md transition-smooth">
+                  <CardContent className="p-5 text-center">
+                    <div className="text-3xl mb-3">{scene.emoji}</div>
+                    <h3 className="font-bold text-base mb-2">{scene.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{scene.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Solution */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mx-auto"
+          >
+            <Card className="border-teal-200 dark:border-teal-800 bg-gradient-to-br from-teal-50/80 to-emerald-50/50 dark:from-teal-950/30 dark:to-emerald-950/20">
+              <CardContent className="p-6 sm:p-8 text-center">
+                <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompana y deja constancia de cada compra.
+                </p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          3. SIMULADOR COFRE INTERACTIVO
+          ═══════════════════════════════════════════════════════ */}
+      <section id="simulador" className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
+              <Sparkles className="h-3 w-3 mr-1" />
+              Simulador interactivo
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              Prueba cómo funciona COFRE
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Simula una transacción paso a paso. No mueve dinero real, pero te muestra cómo se vería el flujo de protección.
+            </p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto items-start">
+            {/* Left: Form */}
+            <motion.div
+              initial={{ opacity: 0, x: -15 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card className="border-teal-200 dark:border-teal-800 shadow-premium">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-full cofre-gradient text-white flex items-center justify-center">
+                      <CreditCard className="h-3.5 w-3.5" />
+                    </div>
+                    Datos de la simulación
+                  </CardTitle>
+                  <CardDescription>Modifica los campos y avanza los pasos para ver cómo cambia el flujo.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="simBuyer">Comprador</Label>
+                    <Input id="simBuyer" value={simBuyer} onChange={(e) => setSimBuyer(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="simSeller">Vendedor / Negocio</Label>
+                    <Input id="simSeller" value={simSeller} onChange={(e) => setSimSeller(e.target.value)} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="simProduct">Producto</Label>
+                      <Input id="simProduct" value={simProduct} onChange={(e) => setSimProduct(e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="simValue">Valor demo</Label>
+                      <Input id="simValue" value={simValue} onChange={(e) => setSimValue(e.target.value)} />
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  {/* Step control */}
+                  <div>
+                    <Label className="mb-2 block">Avanzar paso del flujo</Label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="range"
+                        min={0}
+                        max={4}
+                        value={simStep}
+                        onChange={(e) => setSimStep(Number(e.target.value))}
+                        className="flex-1 accent-teal-600"
+                      />
+                      <span className="text-sm font-bold text-teal-700 dark:text-teal-300 w-6 text-center">{simStep + 1}/5</span>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button
+                      className="flex-1 cofre-gradient text-white hover:opacity-90 gap-2"
+                      onClick={handleSimSave}
+                    >
+                      <FileText className="h-4 w-4" />
+                      {simSaved ? '¡Guardado!' : 'Guardar simulación'}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Right: Visual result */}
+            <motion.div
+              initial={{ opacity: 0, x: 15 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="space-y-4"
+            >
+              {/* Transaction card */}
+              <div className="rounded-2xl border border-teal-200/60 dark:border-teal-700/40 bg-white dark:bg-[#0f1d2e] shadow-premium overflow-hidden">
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-100 dark:border-teal-800/40 bg-teal-50/50 dark:bg-teal-950/20">
+                  <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
+                    <Shield className="h-3.5 w-3.5 text-white" />
+                  </div>
+                  <span className="text-sm font-bold text-teal-800 dark:text-teal-200">COFRE</span>
+                  <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+                    Simulación MVP
+                  </Badge>
+                </div>
+
+                <div className="p-4 sm:p-5 space-y-4">
+                  <div className="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">Comprador</p>
+                      <p className="font-semibold text-teal-800 dark:text-teal-200">{simBuyer}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">Negocio</p>
+                      <p className="font-semibold text-teal-800 dark:text-teal-200">{simSeller}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">Producto</p>
+                      <p className="font-medium">{simProduct}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">Valor</p>
+                      <p className="font-bold text-lg text-teal-700 dark:text-teal-300">{simValue}</p>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  {/* Status */}
+                  <div className="flex items-center gap-2">
+                    {simStep < 4 ? (
+                      <>
+                        <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+                        <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                          {FLOW_STEPS[simStep]?.title || 'En proceso'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <span className="text-sm font-medium text-green-700 dark:text-green-300">Caso cerrado</span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Steps */}
+                  <div className="space-y-2">
+                    {FLOW_STEPS.map((step, i) => {
+                      const status = getSimStepStatus(i);
+                      const Icon = step.icon;
+                      return (
+                        <div key={step.step} className={cn(
+                          'flex items-center gap-2.5 p-2 rounded-lg transition-smooth',
+                          status === 'current' && 'bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800',
+                          status === 'done' && 'opacity-70',
+                        )}>
+                          {status === 'done' ? (
+                            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+                          ) : status === 'current' ? (
+                            <Icon className="h-4 w-4 text-amber-500 shrink-0" />
+                          ) : (
+                            <div className="h-4 w-4 rounded-full border-2 border-muted shrink-0" />
+                          )}
+                          <span className={cn(
+                            'text-sm',
+                            status === 'done' && 'text-muted-foreground line-through',
+                            status === 'current' && 'font-semibold text-amber-700 dark:text-amber-300',
+                            status === 'pending' && 'text-muted-foreground',
+                          )}>
+                            {step.title}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Code */}
+                  <div className="bg-teal-50/80 dark:bg-teal-950/30 rounded-lg px-3 py-2 text-xs font-mono text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-800/40">
+                    COFRE-{simStep >= 4 ? 'CERRADO' : 'ACTIVO'}-{Date.now().toString(36).toUpperCase().slice(-6)}
+                  </div>
+                </div>
+              </div>
+
+              {/* Demo receipt */}
+              {simStep >= 4 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50/50 dark:bg-green-950/20 p-4"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    <span className="font-bold text-green-700 dark:text-green-300">Recibo de simulación</span>
+                  </div>
+                  <p className="text-sm text-green-700/70 dark:text-green-300/70">
+                    Esta transacción simulada se completó exitosamente. En la versión real, el pago sería liberado al vendedor y ambos recibirían un comprobante.
+                  </p>
+                </motion.div>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          4. FLUJO EN 5 PASOS
+          ═══════════════════════════════════════════════════════ */}
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
+              <Timer className="h-3 w-3 mr-1" />
+              Confianza en 5 pasos
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              Así funciona el flujo COFRE
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Un proceso claro que registra cada paso. Sin sorpresas, sin acuerdos perdidos.
+            </p>
+          </motion.div>
+
+          {/* Desktop: horizontal stepper */}
+          <div className="hidden md:block max-w-5xl mx-auto">
+            <div className="relative">
+              {/* Connection line */}
+              <div className="absolute top-10 left-[10%] right-[10%] h-0.5 bg-teal-200 dark:bg-teal-800 z-0" />
+              <div className="flex justify-between relative z-10">
+                {FLOW_STEPS.map((step, index) => {
+                  const Icon = step.icon;
+                  return (
+                    <motion.div
+                      key={step.step}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1, duration: 0.4 }}
+                      className="flex flex-col items-center text-center"
+                      style={{ width: '20%' }}
+                    >
+                      <div className={cn(
+                        'w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-teal transition-smooth',
+                        `bg-gradient-to-br ${step.color} text-white`
+                      )}>
+                        <Icon className="h-8 w-8" />
+                      </div>
+                      <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 mb-0.5">
+                        PASO {step.step}
+                      </span>
+                      <span className="font-bold text-sm mb-1">{step.title}</span>
+                      <span className="text-xs text-muted-foreground leading-relaxed px-1">{step.subtitle}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile: vertical timeline */}
+          <div className="md:hidden space-y-4 max-w-md mx-auto">
+            {FLOW_STEPS.map((step, index) => {
+              const Icon = step.icon;
               return (
                 <motion.div
-                  key={problem.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={step.step}
+                  initial={{ opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08, duration: 0.3 }}
+                  className="flex gap-3"
+                >
+                  <div className="flex flex-col items-center">
+                    <div className={cn(
+                      'w-10 h-10 rounded-full flex items-center justify-center shrink-0',
+                      `bg-gradient-to-br ${step.color} text-white`
+                    )}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    {index < FLOW_STEPS.length - 1 && (
+                      <div className="w-0.5 flex-1 bg-teal-200 dark:bg-teal-800 mt-2" />
+                    )}
+                  </div>
+                  <div className="pb-6">
+                    <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400">PASO {step.step}</span>
+                    <h3 className="font-bold text-sm">{step.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{step.description}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          5. COFRE EN LA VIDA DIARIA
+          ═══════════════════════════════════════════════════════ */}
+      <section className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
+              <MapPin className="h-3 w-3 mr-1" />
+              En la vida diaria
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              COFRE te acompana en lo que compras todos los días
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Desde el almuerzo hasta la consulta del médico. Donde hay un acuerdo de compra, COFRE puede ayudarte a que sea más claro.
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+            {VIDA_CATEGORIES.map((cat, index) => {
+              const Icon = cat.icon;
+              return (
+                <motion.div
+                  key={cat.title}
+                  initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.4 }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
                 >
-                  <Card className="h-full border-red-100 dark:border-red-900/30 hover:shadow-md transition-smooth">
-                    <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
-                        <Icon className="h-6 w-6 text-red-600 dark:text-red-400" />
+                  <Card className="h-full overflow-hidden hover:shadow-md transition-smooth group">
+                    <div className="relative h-40 overflow-hidden">
+                      <Image
+                        src={cat.image}
+                        alt=""
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                      <div className="absolute bottom-3 left-3">
+                        <div className="w-9 h-9 rounded-full bg-white/90 dark:bg-black/60 flex items-center justify-center backdrop-blur-sm">
+                          <Icon className="h-4 w-4 text-teal-700 dark:text-teal-300" />
+                        </div>
                       </div>
-                      <h3 className="font-bold text-lg mb-2">{problem.title}</h3>
-                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{problem.description}</p>
-                      <div className="bg-red-50 dark:bg-red-950/20 rounded-lg p-3 border border-red-100 dark:border-red-900/30">
-                        <div className="text-2xl font-bold text-red-600 dark:text-red-400">{problem.stat}</div>
-                        <div className="text-xs text-red-700/70 dark:text-red-300/70 leading-snug">{problem.statLabel}</div>
-                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-sm mb-1.5">{cat.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{cat.description}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -725,10 +1064,10 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 2: CÓMO FUNCIONA EL FLUJO
+          6. HISTORIAS COFRE
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -736,62 +1075,192 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
-              <Shield className="h-3 w-3 mr-1" />
-              Cómo funciona
+            <Badge variant="secondary" className="mb-3 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
+              <MessageCircle className="h-3 w-3 mr-1" />
+              Historias COFRE
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              El flujo de protección COFRE
+              Negocios reales, confianza real
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Un proceso claro y seguro que protege tanto al comprador como al vendedor en cada paso de la transacción.
+              Estos son casos de cómo COFRE ayudaría a negocios colombianos a tener acuerdos más claros.
             </p>
           </motion.div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="grid sm:grid-cols-5 gap-4">
-              {FLOW_STEPS.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <motion.div
-                    key={step.step}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.12, duration: 0.4 }}
-                    className="relative"
-                  >
-                    <Card className="h-full text-center hover:shadow-md transition-smooth">
-                      <CardContent className="p-4 sm:p-5">
-                        <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-3">
+          <div className="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto">
+            {HISTORIAS.map((hist, index) => (
+              <motion.div
+                key={hist.business}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.4 }}
+              >
+                <Card className="h-full overflow-hidden hover:shadow-md transition-smooth">
+                  <div className="relative h-44 overflow-hidden">
+                    <Image
+                      src={hist.image}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <Badge className="absolute top-3 left-3 text-[10px] bg-white/90 text-teal-800 border-0 backdrop-blur-sm">
+                      {hist.tag}
+                    </Badge>
+                    <h3 className="absolute bottom-3 left-3 text-white font-bold text-lg">{hist.business}</h3>
+                  </div>
+                  <CardContent className="p-4">
+                    <p className="text-sm italic text-muted-foreground mb-3 leading-relaxed">{hist.quote}</p>
+                    <div className="space-y-1.5">
+                      {hist.steps.map((step) => (
+                        <div key={step} className="flex items-center gap-2 text-xs">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                          <span className="text-muted-foreground">{step}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <Button variant="link" className="mt-3 p-0 h-auto text-teal-700 dark:text-teal-300 text-sm gap-1">
+                      Ver perfil <ArrowRight className="h-3 w-3" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          7. PARA COMPRADOR / VENDEDOR / INVERSIONISTA
+          ═══════════════════════════════════════════════════════ */}
+      <section className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-10"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              COFRE es para ti
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Sea cual sea tu rol, COFRE ayuda a que el comercio social sea más claro y confiable.
+            </p>
+          </motion.div>
+
+          {/* Segment tabs */}
+          <div className="flex justify-center gap-2 mb-8">
+            {SEGMENTS.map((seg) => {
+              const Icon = seg.icon;
+              return (
+                <button
+                  key={seg.id}
+                  onClick={() => setActiveSegment(seg.id)}
+                  className={cn(
+                    'flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-smooth',
+                    activeSegment === seg.id
+                      ? seg.color === 'teal'
+                        ? 'cofre-gradient text-white shadow-teal'
+                        : seg.color === 'emerald'
+                        ? 'bg-emerald-600 text-white shadow-verde'
+                        : 'bg-amber-600 text-white shadow-oro'
+                      : 'bg-white dark:bg-card border text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  {seg.title.replace('Para ', '')}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Segment content */}
+          <AnimatePresence mode="wait">
+            {SEGMENTS.filter(s => s.id === activeSegment).map((seg) => {
+              const Icon = seg.icon;
+              return (
+                <motion.div
+                  key={seg.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                  className="max-w-4xl mx-auto"
+                >
+                  <div className="grid md:grid-cols-2 gap-6 items-center">
+                    {/* Image */}
+                    <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden">
+                      <Image
+                        src={seg.image}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+                    </div>
+
+                    {/* Content */}
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className={cn(
+                          'w-10 h-10 rounded-full flex items-center justify-center',
+                          seg.color === 'teal' ? 'cofre-gradient text-white' :
+                          seg.color === 'emerald' ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
+                        )}>
                           <Icon className="h-5 w-5" />
                         </div>
-                        <div className="text-[10px] font-bold text-teal-600 dark:text-teal-400 mb-1">
-                          PASO {step.step}
+                        <div>
+                          <h3 className="font-bold text-lg">{seg.title}</h3>
+                          <p className="text-sm text-muted-foreground">{seg.subtitle}</p>
                         </div>
-                        <h3 className="font-semibold text-sm mb-2">{step.title}</h3>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{step.description}</p>
-                      </CardContent>
-                    </Card>
-                    {/* Arrow between cards */}
-                    {index < FLOW_STEPS.length - 1 && (
-                      <div className="hidden sm:flex absolute top-1/2 -right-3 -translate-y-1/2 z-10">
-                        <ChevronRight className="h-5 w-5 text-teal-400" />
                       </div>
-                    )}
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+
+                      <div className="space-y-3 mb-6">
+                        {seg.benefits.map((benefit) => (
+                          <div key={benefit} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
+                            <span className="text-sm leading-relaxed">{benefit}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <Button
+                        className={cn(
+                          'gap-2',
+                          seg.color === 'teal' ? 'cofre-gradient text-white hover:opacity-90' :
+                          seg.color === 'emerald' ? 'bg-emerald-600 text-white hover:bg-emerald-700' :
+                          'bg-amber-600 text-white hover:bg-amber-700'
+                        )}
+                        onClick={() => {
+                          setLeadRole(
+                            seg.id === 'comprador' ? 'cofre_buyer' :
+                            seg.id === 'vendedor' ? 'cofre_seller' : 'investor'
+                          );
+                          document.getElementById('formulario-interes')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                      >
+                        {seg.cta}
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 3: TIMELINE VISUAL
+          8. TRANSPARENCIA MVP
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -799,117 +1268,107 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
-              <Clock className="h-3 w-3 mr-1" />
-              Timeline detallado
+            <Badge variant="secondary" className="mb-3 bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+              <Info className="h-3 w-3 mr-1" />
+              Transparencia MVP
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              Cada paso del proceso COFRE
+              Lo que COFRE es hoy, y lo que será
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Toca cada paso para ver los detalles de cómo COFRE protege la transacción de principio a fin.
+              Preferimos ser honestos desde ahora. COFRE está en fase piloto y eso es lo que mostramos.
             </p>
           </motion.div>
 
-          <TimelineVisual />
-        </div>
-      </section>
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {/* Today */}
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4 }}
+            >
+              <Card className="h-full border-teal-200 dark:border-teal-800">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full cofre-gradient text-white flex items-center justify-center">
+                      <Shield className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Lo que COFRE es hoy</CardTitle>
+                      <CardDescription>Fase piloto MVP</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {MVP_TODAY.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.text} className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center shrink-0">
+                          <Icon className="h-4 w-4 text-teal-700 dark:text-teal-300" />
+                        </div>
+                        <span className="text-sm leading-relaxed pt-1">{item.text}</span>
+                      </div>
+                    );
+                  })}
+                  <div className="mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                    <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
+                      <strong>Importante:</strong> Esta versión simula el proceso de protección y sirve para validar confianza antes de activar integraciones financieras reales. No procesa pagos reales.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
 
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 4: BENEFICIOS COMPRADOR
-          ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-10"
-          >
-            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
-              <ShoppingBag className="h-3 w-3 mr-1" />
-              Para compradores
-            </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              Compra con confianza
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              COFRE te protege en cada compra digital para que nunca más pierdas dinero por fraude o incumplimiento.
-            </p>
-          </motion.div>
-
-          <div className="max-w-5xl mx-auto">
-            <BenefitsGrid benefits={BUYER_BENEFITS} accentColor="teal" />
+            {/* Future */}
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+            >
+              <Card className="h-full border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/10 dark:to-orange-950/10">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full gold-gradient text-white flex items-center justify-center">
+                      <Sparkles className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Lo que COFRE será</CardTitle>
+                      <CardDescription>Versión con integraciones reales</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {MVP_FUTURE.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.text} className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+                          <Icon className="h-4 w-4 text-amber-700 dark:text-amber-300" />
+                        </div>
+                        <span className="text-sm leading-relaxed pt-1 text-muted-foreground">{item.text}</span>
+                      </div>
+                    );
+                  })}
+                  <div className="mt-4 p-3 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800">
+                    <p className="text-xs text-teal-700 dark:text-teal-300 leading-relaxed">
+                      <strong>Próximo paso:</strong> Validar el interés del mercado. Mientras más personas se registren, más rápido avanzaremos hacia la versión real.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 5: BENEFICIOS VENDEDOR
+          FORMULARIO DE INTERÉS
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-10"
-          >
-            <Badge variant="secondary" className="mb-3 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800">
-              <Store className="h-3 w-3 mr-1" />
-              Para vendedores
-            </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              Vende con garantía
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              COFRE asegura tus cobros, construye tu reputación y te diferencia de la competencia.
-            </p>
-          </motion.div>
-
-          <div className="max-w-5xl mx-auto">
-            <BenefitsGrid benefits={SELLER_BENEFITS} accentColor="blue" />
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 6: BENEFICIOS INVERSIONISTA
-          ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-10"
-          >
-            <Badge variant="secondary" className="mb-3 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border-amber-200 dark:border-amber-800">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              Para inversionistas
-            </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              Invierte en confianza
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              COFRE resuelve un problema real con un modelo de negocio escalable en un mercado que crece sin parar.
-            </p>
-          </motion.div>
-
-          <div className="max-w-5xl mx-auto">
-            <BenefitsGrid benefits={INVESTOR_BENEFITS} accentColor="gold" />
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 7: FORMULARIO DE INTERÉS
-          ═══════════════════════════════════════════════════════ */}
-      <section id="formulario-interes" className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+      <section id="formulario-interes" className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -923,7 +1382,7 @@ export default function COFREPage() {
                   <Shield className="h-6 w-6" />
                 </div>
                 <CardTitle className="text-xl">
-                  {leadSubmitted ? '¡Gracias por tu interés!' : 'Regístrate en COFRE'}
+                  {leadSubmitted ? '¡Gracias por tu interés!' : 'Registra tu interés en COFRE'}
                 </CardTitle>
                 <CardDescription>
                   {leadSubmitted
@@ -963,7 +1422,6 @@ export default function COFREPage() {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-4">
-                    {/* Role Toggle */}
                     <div>
                       <Label className="mb-2 block text-sm font-medium">Tu rol</Label>
                       <div className="grid grid-cols-3 rounded-lg border overflow-hidden">
@@ -1034,12 +1492,7 @@ export default function COFREPage() {
                     </div>
                     <Button type="submit" className="w-full cofre-gradient text-white hover:opacity-90 gap-2">
                       <Send className="h-4 w-4" />
-                      {ctaType === 'activate'
-                        ? 'Quiero activar COFRE en mi negocio'
-                        : ctaType === 'support'
-                        ? 'Apoyar piloto COFRE'
-                        : `Registrarme como ${roleLabels[leadRole]}`
-                      }
+                      Registrarme como {roleLabels[leadRole]}
                     </Button>
                   </form>
                 )}
@@ -1050,10 +1503,10 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 8: FAQ HONESTA
+          9. FAQ HONESTA (COMPACTA)
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1073,7 +1526,7 @@ export default function COFREPage() {
             </p>
           </motion.div>
 
-          <div className="max-w-3xl mx-auto space-y-3">
+          <div className="max-w-3xl mx-auto space-y-2">
             {FAQ_ITEMS.map((item, index) => (
               <FAQItem key={index} item={item} index={index} />
             ))}
@@ -1084,8 +1537,16 @@ export default function COFREPage() {
       {/* ═══════════════════════════════════════════════════════
           FINAL CTA
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
+      <section className="relative py-16 md:py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
+        <div className="absolute inset-0 opacity-[0.04]" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        }} />
+        <div className="absolute bottom-0 right-0 w-1/2 h-full opacity-15">
+          <Image src={IMG.storefront} alt="" fill className="object-cover object-right" sizes="50vw" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1096,29 +1557,33 @@ export default function COFREPage() {
             <div className="w-16 h-16 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-6 shadow-teal">
               <Shield className="h-8 w-8" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              ¿Listo para construir confianza?
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-white">
+              ¿Listo para comprar con más claridad?
             </h2>
-            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              Únete al piloto de COFRE y sé parte de la solución al problema de desconfianza en el comercio digital colombiano.
+            <p className="text-teal-100/70 mb-8 max-w-xl mx-auto">
+              Únete al piloto de COFRE y sé parte de la solución para que el comercio social colombiano sea más transparente.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Button
                 size="lg"
                 className="cofre-gradient text-white hover:opacity-90 gap-2 shadow-teal"
-                onClick={() => handleCTA('activate')}
+                onClick={() => {
+                  document.getElementById('simulador')?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
-                <Store className="h-4 w-4" />
-                Quiero activar COFRE en mi negocio
+                <Sparkles className="h-4 w-4" />
+                Probar simulación COFRE
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/30"
-                onClick={() => handleCTA('support')}
+                className="gap-2 border-teal-400/40 text-teal-100 hover:bg-teal-800/30 hover:text-white bg-transparent"
+                onClick={() => {
+                  document.getElementById('formulario-interes')?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
                 <Heart className="h-4 w-4" />
-                Apoyar piloto COFRE
+                Registrar interés
               </Button>
             </div>
           </motion.div>
