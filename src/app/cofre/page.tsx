@@ -26,24 +26,38 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
 /* ═══════════════════════════════════════════════════════════
-   COFRE — Image paths (local generated)
+   COFRE — Image paths (local generated, .jpg format)
    ═══════════════════════════════════════════════════════════ */
 const IMG = {
-  hero: '/cofre/hero-entrepreneur.png',
-  buyerPhone: '/cofre/buyer-phone.png',
-  delivery: '/cofre/delivery.png',
-  packing: '/cofre/packing-orders.png',
-  receiving: '/cofre/receiving-package.png',
-  storefront: '/cofre/storefront-dusk.png',
-  seal: '/cofre/cofre-seal.png',
+  hero: '/cofre/hero-entrepreneur.jpg',
+  buyerPhone: '/cofre/buyer-phone.jpg',
+  delivery: '/cofre/delivery.jpg',
+  packing: '/cofre/packing-orders.jpg',
+  receiving: '/cofre/receiving-package.jpg',
+  storefront: '/cofre/storefront-dusk.jpg',
+  seal: '/cofre/cofre-seal.jpg',
+  heroBgMarket: '/cofre/hero-bg-market.jpg',
+  chatPhonePerson: '/cofre/chat-phone-person.jpg',
+  empresaria: '/cofre/empresaria-emprendimiento.jpg',
+  investmentNetwork: '/cofre/investment-network.jpg',
   vida: {
-    comida: '/cofre/vida-comida.png',
-    ropa: '/cofre/vida-ropa.png',
-    salud: '/cofre/vida-salud.png',
-    servicios: '/cofre/vida-servicios.png',
-    tech: '/cofre/vida-tech.png',
-    mascotas: '/cofre/vida-mascotas.png',
+    comida: '/cofre/vida-comida.jpg',
+    ropa: '/cofre/vida-ropa.jpg',
+    salud: '/cofre/vida-salud.jpg',
+    servicios: '/cofre/vida-servicios.jpg',
+    tech: '/cofre/vida-tech.jpg',
+    mascotas: '/cofre/vida-mascotas.jpg',
   },
+};
+
+/* ═══════════════════════════════════════════════════════════
+   COFRE — SVG Pattern backgrounds
+   ═══════════════════════════════════════════════════════════ */
+const PATTERNS = {
+  cross: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+  dots: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%2314b8a6' fill-opacity='0.08'/%3E%3C/svg%3E")`,
+  route: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+  chatBubbles: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='8' y='4' width='24' height='14' rx='7' fill='%2314b8a6' fill-opacity='0.05'/%3E%3Crect x='4' y='22' width='20' height='12' rx='6' fill='%230d9488' fill-opacity='0.04'/%3E%3C/svg%3E")`,
 };
 
 /* ═══════════════════════════════════════════════════════════
@@ -122,36 +136,42 @@ const VIDA_CATEGORIES = [
     description: 'Pediste almuerzo, ya pagaste, pero ¿llega? COFRE organiza el acuerdo para que sepas qué sigue.',
     icon: Utensils,
     image: IMG.vida.comida,
+    label: 'Caso cotidiano',
   },
   {
     title: 'Ropa y accesorios',
     description: 'Ese vestido que viste en historias, con COFRE tienes un registro del acuerdo y seguimiento visible.',
     icon: Shirt,
     image: IMG.vida.ropa,
+    label: 'Compra local',
   },
   {
     title: 'Salud y bienestar',
     description: 'Servicios de spa, consultas, productos naturales. COFRE deja claro qué acordaste y cómo va.',
     icon: Stethoscope,
     image: IMG.vida.salud,
+    label: 'Servicio personal',
   },
   {
     title: 'Servicios profesionales',
     description: 'Diseño, consultoría, clases. COFRE registra el alcance del servicio y confirma la entrega.',
     icon: Briefcase,
     image: IMG.vida.servicios,
+    label: 'Servicio profesional',
   },
   {
     title: 'Tecnología',
     description: 'Celulares, accesorios, gadgets. COFRE simula la protección del pago hasta que confirmes que llegó.',
     icon: Laptop,
     image: IMG.vida.tech,
+    label: 'Compra digital',
   },
   {
     title: 'Mascotas',
     description: 'Alimentos, accesorios, veterinaria. Tu mascota merece compras con seguimiento claro.',
     icon: PawPrint,
     image: IMG.vida.mascotas,
+    label: 'Compra cotidiana',
   },
 ];
 
@@ -165,6 +185,7 @@ const HISTORIAS = [
     steps: ['Acuerdo registrado', 'Entrega marcada', 'Confirmación del cliente'],
     image: IMG.vida.comida,
     tag: 'Comida a domicilio',
+    featured: true,
   },
   {
     business: 'Salud Total Cartagena',
@@ -172,6 +193,7 @@ const HISTORIAS = [
     steps: ['Servicio acordado', 'Seguimiento visible', 'Cierre con confirmación'],
     image: IMG.vida.salud,
     tag: 'Servicios de salud',
+    featured: false,
   },
   {
     business: 'Moda Playera',
@@ -179,6 +201,7 @@ const HISTORIAS = [
     steps: ['Pedido acordado', 'Entrega confirmada', 'Caso cerrado con recibo'],
     image: IMG.vida.ropa,
     tag: 'Moda y accesorios',
+    featured: false,
   },
 ];
 
@@ -212,7 +235,7 @@ const SEGMENTS = [
     ],
     cta: 'Soy vendedor',
     color: 'emerald',
-    image: IMG.packing,
+    image: IMG.empresaria,
   },
   {
     id: 'inversionista',
@@ -226,7 +249,7 @@ const SEGMENTS = [
     ],
     cta: 'Soy inversionista',
     color: 'amber',
-    image: IMG.storefront,
+    image: IMG.investmentNetwork,
   },
 ];
 
@@ -308,10 +331,11 @@ function FAQItem({ item, index }: { item: typeof FAQ_ITEMS[0]; index: number }) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05, duration: 0.3 }}
+      className="border-l-3 border-teal-400 dark:border-teal-600"
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 rounded-xl border bg-card hover:bg-accent/5 transition-smooth"
+        className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 rounded-xl bg-white/80 dark:bg-[#0a1a18]/80 hover:bg-teal-50/50 dark:hover:bg-teal-950/20 transition-smooth"
         aria-expanded={isOpen}
       >
         <div className="flex items-start gap-3 min-w-0">
@@ -529,14 +553,12 @@ export default function COFREPage() {
       <section className="relative overflow-hidden">
         {/* Background: gradient + texture + image */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
-        <div className="absolute inset-0 opacity-[0.06]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
+        <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: PATTERNS.cross }} />
         {/* Transparent human image */}
         <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 lg:w-2/5 opacity-20 md:opacity-25">
           <Image
             src={IMG.hero}
-            alt=""
+            alt="Emprendedora colombiana usando COFRE"
             fill
             className="object-cover object-top"
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -627,9 +649,25 @@ export default function COFREPage() {
 
       {/* ═══════════════════════════════════════════════════════
           2. "COMPRAR POR REDES NO DEBERÍA SENTIRSE A CIEGAS"
+          MENTA CLEAR BACKGROUND with chat bubble pattern
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
+        {/* Chat bubble pattern overlay */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.chatBubbles }} />
+        {/* Transparent image on right */}
+        <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/5 opacity-15 mix-blend-overlay">
+          <Image
+            src={IMG.chatPhonePerson}
+            alt=""
+            fill
+            className="object-cover object-center"
+            sizes="(max-width: 768px) 100vw, 40vw"
+          />
+        </div>
+        {/* Subtle glow */}
+        <div className="absolute top-10 right-1/4 w-40 h-40 rounded-full bg-teal-400/5 blur-[80px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -659,7 +697,7 @@ export default function COFREPage() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.12, duration: 0.4 }}
               >
-                <Card className="h-full border-amber-100 dark:border-amber-900/30 hover:shadow-md transition-smooth">
+                <Card className="h-full border-teal-200/60 dark:border-teal-800/40 bg-white/80 dark:bg-[#0a1a18]/80 backdrop-blur-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-smooth">
                   <CardContent className="p-5 text-center">
                     <div className="text-3xl mb-3">{scene.emoji}</div>
                     <h3 className="font-bold text-base mb-2">{scene.title}</h3>
@@ -670,34 +708,78 @@ export default function COFREPage() {
             ))}
           </div>
 
-          {/* Solution */}
+          {/* Manifiesto band — full-width solution */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto"
           >
-            <Card className="border-teal-200 dark:border-teal-800 bg-gradient-to-br from-teal-50/80 to-emerald-50/50 dark:from-teal-950/30 dark:to-emerald-950/20">
-              <CardContent className="p-6 sm:p-8 text-center">
-                <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-4">
-                  <Shield className="h-6 w-6" />
+            <div className="rounded-2xl overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-900 dark:from-teal-950 dark:via-teal-900 dark:to-emerald-950 shadow-xl">
+              <div className="relative px-6 sm:px-10 py-8 sm:py-10">
+                {/* Decorative corner seal */}
+                <div className="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full border-2 border-amber-400/30 flex items-center justify-center opacity-40">
+                  <Shield className="h-4 w-4 text-amber-400" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompana y deja constancia de cada compra.
-                </p>
-              </CardContent>
-            </Card>
+
+                <div className="text-center mb-6">
+                  <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-4 shadow-teal">
+                    <Shield className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
+                  <p className="text-teal-100/70 max-w-xl mx-auto text-sm sm:text-base">
+                    Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompaña y deja constancia de cada compra.
+                  </p>
+                </div>
+
+                {/* Three bullet solution icons */}
+                <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
+                    <div className="w-9 h-9 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
+                      <Handshake className="h-4 w-4 text-teal-200" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Acuerdo claro</p>
+                      <p className="text-xs text-teal-200/60">Todo queda registrado</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
+                    <div className="w-9 h-9 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
+                      <Eye className="h-4 w-4 text-amber-200" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Estado visible</p>
+                      <p className="text-xs text-teal-200/60">Sigues cada paso</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
+                    <div className="w-9 h-9 rounded-full bg-emerald-500/30 flex items-center justify-center shrink-0">
+                      <BadgeCheck className="h-4 w-4 text-emerald-200" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Confirmación registrada</p>
+                      <p className="text-xs text-teal-200/60">Ambos reciben recibo</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
           3. SIMULADOR COFRE INTERACTIVO
+          DEEP OPERATION TABLE BACKGROUND
           ═══════════════════════════════════════════════════════ */}
-      <section id="simulador" className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="simulador" className="relative py-16 md:py-20 overflow-hidden bg-[#071C1B] dark:bg-[#071C1B]">
+        {/* Route/line pattern overlay */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.route }} />
+        {/* Subtle glow */}
+        <div className="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-teal-600/5 blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/3 w-48 h-48 rounded-full bg-amber-500/5 blur-[100px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -705,61 +787,65 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-teal-200 dark:border-teal-800">
+            <Badge variant="secondary" className="mb-3 bg-teal-900/60 text-teal-300 border-teal-700/50">
               <Sparkles className="h-3 w-3 mr-1" />
               Simulador interactivo
             </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-white">
               Prueba cómo funciona COFRE
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-teal-100/60 max-w-2xl mx-auto">
               Simula una transacción paso a paso. No mueve dinero real, pero te muestra cómo se vería el flujo de protección.
             </p>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto items-start">
-            {/* Left: Form */}
+            {/* Left: Form — panel de operación */}
             <motion.div
               initial={{ opacity: 0, x: -15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="border-teal-200 dark:border-teal-800 shadow-premium">
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full cofre-gradient text-white flex items-center justify-center">
-                      <CreditCard className="h-3.5 w-3.5" />
-                    </div>
-                    Datos de la simulación
-                  </CardTitle>
-                  <CardDescription>Modifica los campos y avanza los pasos para ver cómo cambia el flujo.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
+              <div className="rounded-2xl border border-teal-500/30 bg-[#0d2d2b]/90 backdrop-blur-md shadow-[0_0_30px_rgba(20,184,166,0.08)] overflow-hidden">
+                <div className="px-5 py-4 border-b border-teal-700/30 bg-teal-900/20 flex items-center gap-3">
+                  <div className="w-7 h-7 rounded-full cofre-gradient text-white flex items-center justify-center">
+                    <CreditCard className="h-3.5 w-3.5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-white">Panel de operación COFRE</p>
+                    <p className="text-[10px] text-teal-300/50">Datos de la simulación</p>
+                  </div>
+                  <div className="ml-auto flex items-center gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-teal-400" />
+                    <span className="text-[10px] text-teal-400/60">ACTIVO</span>
+                  </div>
+                </div>
+                <div className="p-5 space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="simBuyer">Comprador</Label>
-                    <Input id="simBuyer" value={simBuyer} onChange={(e) => setSimBuyer(e.target.value)} />
+                    <Label htmlFor="simBuyer" className="text-teal-100/70 text-xs font-medium">Comprador</Label>
+                    <Input id="simBuyer" value={simBuyer} onChange={(e) => setSimBuyer(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="simSeller">Vendedor / Negocio</Label>
-                    <Input id="simSeller" value={simSeller} onChange={(e) => setSimSeller(e.target.value)} />
+                    <Label htmlFor="simSeller" className="text-teal-100/70 text-xs font-medium">Vendedor / Negocio</Label>
+                    <Input id="simSeller" value={simSeller} onChange={(e) => setSimSeller(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label htmlFor="simProduct">Producto</Label>
-                      <Input id="simProduct" value={simProduct} onChange={(e) => setSimProduct(e.target.value)} />
+                      <Label htmlFor="simProduct" className="text-teal-100/70 text-xs font-medium">Producto</Label>
+                      <Input id="simProduct" value={simProduct} onChange={(e) => setSimProduct(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="simValue">Valor demo</Label>
-                      <Input id="simValue" value={simValue} onChange={(e) => setSimValue(e.target.value)} />
+                      <Label htmlFor="simValue" className="text-teal-100/70 text-xs font-medium">Valor demo</Label>
+                      <Input id="simValue" value={simValue} onChange={(e) => setSimValue(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
                     </div>
                   </div>
 
-                  <Separator />
+                  <Separator className="bg-teal-700/20" />
 
                   {/* Step control */}
                   <div>
-                    <Label className="mb-2 block">Avanzar paso del flujo</Label>
+                    <Label className="mb-2 block text-teal-100/70 text-xs font-medium">Avanzar paso del flujo</Label>
                     <div className="flex items-center gap-3">
                       <input
                         type="range"
@@ -767,9 +853,9 @@ export default function COFREPage() {
                         max={4}
                         value={simStep}
                         onChange={(e) => setSimStep(Number(e.target.value))}
-                        className="flex-1 accent-teal-600"
+                        className="flex-1 accent-teal-500"
                       />
-                      <span className="text-sm font-bold text-teal-700 dark:text-teal-300 w-6 text-center">{simStep + 1}/5</span>
+                      <span className="text-sm font-bold text-teal-300 w-6 text-center">{simStep + 1}/5</span>
                     </div>
                   </div>
 
@@ -782,11 +868,11 @@ export default function COFREPage() {
                       {simSaved ? '¡Guardado!' : 'Guardar simulación'}
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Right: Visual result */}
+            {/* Right: Visual result — recibo COFRE */}
             <motion.div
               initial={{ opacity: 0, x: 15 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -794,14 +880,18 @@ export default function COFREPage() {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="space-y-4"
             >
-              {/* Transaction card */}
-              <div className="rounded-2xl border border-teal-200/60 dark:border-teal-700/40 bg-white dark:bg-[#0f1d2e] shadow-premium overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-100 dark:border-teal-800/40 bg-teal-50/50 dark:bg-teal-950/20">
+              {/* Transaction card with seal effect */}
+              <div className="relative rounded-2xl border border-teal-500/20 bg-[#0d2d2b]/90 backdrop-blur-md shadow-[0_0_25px_rgba(20,184,166,0.06)] overflow-hidden">
+                {/* Stamp/seal corner decoration */}
+                <div className="absolute -top-2 -right-2 w-20 h-20 opacity-[0.06]">
+                  <Image src={IMG.seal} alt="" fill className="object-contain" sizes="80px" />
+                </div>
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-700/20 bg-teal-900/15">
                   <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
                     <Shield className="h-3.5 w-3.5 text-white" />
                   </div>
-                  <span className="text-sm font-bold text-teal-800 dark:text-teal-200">COFRE</span>
-                  <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+                  <span className="text-sm font-bold text-teal-200">COFRE</span>
+                  <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-900/40 text-amber-300 border-amber-700/50">
                     Simulación MVP
                   </Badge>
                 </div>
@@ -809,38 +899,38 @@ export default function COFREPage() {
                 <div className="p-4 sm:p-5 space-y-4">
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-xs text-muted-foreground mb-0.5">Comprador</p>
-                      <p className="font-semibold text-teal-800 dark:text-teal-200">{simBuyer}</p>
+                      <p className="text-xs text-teal-400/50 mb-0.5">Comprador</p>
+                      <p className="font-semibold text-teal-100">{simBuyer}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground mb-0.5">Negocio</p>
-                      <p className="font-semibold text-teal-800 dark:text-teal-200">{simSeller}</p>
+                      <p className="text-xs text-teal-400/50 mb-0.5">Negocio</p>
+                      <p className="font-semibold text-teal-100">{simSeller}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground mb-0.5">Producto</p>
-                      <p className="font-medium">{simProduct}</p>
+                      <p className="text-xs text-teal-400/50 mb-0.5">Producto</p>
+                      <p className="font-medium text-teal-200">{simProduct}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground mb-0.5">Valor</p>
-                      <p className="font-bold text-lg text-teal-700 dark:text-teal-300">{simValue}</p>
+                      <p className="text-xs text-teal-400/50 mb-0.5">Valor</p>
+                      <p className="font-bold text-lg text-teal-300">{simValue}</p>
                     </div>
                   </div>
 
-                  <Separator />
+                  <Separator className="bg-teal-700/20" />
 
                   {/* Status */}
                   <div className="flex items-center gap-2">
                     {simStep < 4 ? (
                       <>
                         <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-                        <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                        <span className="text-sm font-medium text-amber-300">
                           {FLOW_STEPS[simStep]?.title || 'En proceso'}
                         </span>
                       </>
                     ) : (
                       <>
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
-                        <span className="text-sm font-medium text-green-700 dark:text-green-300">Caso cerrado</span>
+                        <CheckCircle2 className="h-4 w-4 text-green-400" />
+                        <span className="text-sm font-medium text-green-300">Caso cerrado</span>
                       </>
                     )}
                   </div>
@@ -853,21 +943,21 @@ export default function COFREPage() {
                       return (
                         <div key={step.step} className={cn(
                           'flex items-center gap-2.5 p-2 rounded-lg transition-smooth',
-                          status === 'current' && 'bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800',
-                          status === 'done' && 'opacity-70',
+                          status === 'current' && 'bg-teal-800/20 border border-teal-600/30',
+                          status === 'done' && 'opacity-50',
                         )}>
                           {status === 'done' ? (
-                            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-green-400 shrink-0" />
                           ) : status === 'current' ? (
-                            <Icon className="h-4 w-4 text-amber-500 shrink-0" />
+                            <Icon className="h-4 w-4 text-amber-400 shrink-0" />
                           ) : (
-                            <div className="h-4 w-4 rounded-full border-2 border-muted shrink-0" />
+                            <div className="h-4 w-4 rounded-full border-2 border-teal-700/40 shrink-0" />
                           )}
                           <span className={cn(
                             'text-sm',
-                            status === 'done' && 'text-muted-foreground line-through',
-                            status === 'current' && 'font-semibold text-amber-700 dark:text-amber-300',
-                            status === 'pending' && 'text-muted-foreground',
+                            status === 'done' && 'text-teal-400/50 line-through',
+                            status === 'current' && 'font-semibold text-amber-300',
+                            status === 'pending' && 'text-teal-400/30',
                           )}>
                             {step.title}
                           </span>
@@ -877,7 +967,7 @@ export default function COFREPage() {
                   </div>
 
                   {/* Code */}
-                  <div className="bg-teal-50/80 dark:bg-teal-950/30 rounded-lg px-3 py-2 text-xs font-mono text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-800/40">
+                  <div className="bg-teal-900/20 rounded-lg px-3 py-2 text-xs font-mono text-teal-400/70 border border-teal-700/20">
                     COFRE-{simStep >= 4 ? 'CERRADO' : 'ACTIVO'}-{Date.now().toString(36).toUpperCase().slice(-6)}
                   </div>
                 </div>
@@ -888,13 +978,13 @@ export default function COFREPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50/50 dark:bg-green-950/20 p-4"
+                  className="rounded-xl border border-green-600/30 bg-green-950/30 p-4"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                    <span className="font-bold text-green-700 dark:text-green-300">Recibo de simulación</span>
+                    <CheckCircle2 className="h-5 w-5 text-green-400" />
+                    <span className="font-bold text-green-300">Recibo de simulación</span>
                   </div>
-                  <p className="text-sm text-green-700/70 dark:text-green-300/70">
+                  <p className="text-sm text-green-300/60">
                     Esta transacción simulada se completó exitosamente. En la versión real, el pago sería liberado al vendedor y ambos recibirían un comprobante.
                   </p>
                 </motion.div>
@@ -906,9 +996,14 @@ export default function COFREPage() {
 
       {/* ═══════════════════════════════════════════════════════
           4. FLUJO EN 5 PASOS
+          MENTA/TEAL LIGHT with route/map texture
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#ECFDF5] dark:bg-[#0a1a18]">
+        {/* Route/map texture overlay */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-teal-400/5 blur-[100px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -928,11 +1023,21 @@ export default function COFREPage() {
             </p>
           </motion.div>
 
-          {/* Desktop: horizontal stepper */}
+          {/* Desktop: horizontal stepper with prominent route line */}
           <div className="hidden md:block max-w-5xl mx-auto">
             <div className="relative">
-              {/* Connection line */}
-              <div className="absolute top-10 left-[10%] right-[10%] h-0.5 bg-teal-200 dark:bg-teal-800 z-0" />
+              {/* Prominent connection line with gradient */}
+              <div className="absolute top-10 left-[10%] right-[10%] h-1 rounded-full bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-400 dark:from-teal-700 dark:via-teal-600 dark:to-emerald-600 z-0" />
+              {/* Direction arrows on the line */}
+              <div className="absolute top-[37px] left-[30%] z-0">
+                <ArrowRight className="h-3.5 w-3.5 text-teal-400 dark:text-teal-600" />
+              </div>
+              <div className="absolute top-[37px] left-[50%] z-0 -translate-x-1/2">
+                <ArrowRight className="h-3.5 w-3.5 text-teal-400 dark:text-teal-600" />
+              </div>
+              <div className="absolute top-[37px] right-[30%] z-0">
+                <ArrowRight className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+              </div>
               <div className="flex justify-between relative z-10">
                 {FLOW_STEPS.map((step, index) => {
                   const Icon = step.icon;
@@ -946,17 +1051,19 @@ export default function COFREPage() {
                       className="flex flex-col items-center text-center"
                       style={{ width: '20%' }}
                     >
-                      <div className={cn(
-                        'w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-teal transition-smooth',
-                        `bg-gradient-to-br ${step.color} text-white`
-                      )}>
-                        <Icon className="h-8 w-8" />
+                      <div className="bg-white dark:bg-[#0f2a28] rounded-2xl p-4 shadow-md border border-teal-100 dark:border-teal-800/40 mb-3 w-full">
+                        <div className={cn(
+                          'w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-teal transition-smooth',
+                          `bg-gradient-to-br ${step.color} text-white`
+                        )}>
+                          <Icon className="h-7 w-7" />
+                        </div>
+                        <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 mb-0.5 block">
+                          PASO {step.step}
+                        </span>
+                        <span className="font-bold text-sm mb-1 block">{step.title}</span>
+                        <span className="text-xs text-muted-foreground leading-relaxed">{step.subtitle}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 mb-0.5">
-                        PASO {step.step}
-                      </span>
-                      <span className="font-bold text-sm mb-1">{step.title}</span>
-                      <span className="text-xs text-muted-foreground leading-relaxed px-1">{step.subtitle}</span>
                     </motion.div>
                   );
                 })}
@@ -964,8 +1071,8 @@ export default function COFREPage() {
             </div>
           </div>
 
-          {/* Mobile: vertical timeline */}
-          <div className="md:hidden space-y-4 max-w-md mx-auto">
+          {/* Mobile: vertical timeline with connected card design */}
+          <div className="md:hidden max-w-md mx-auto">
             {FLOW_STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
@@ -979,19 +1086,21 @@ export default function COFREPage() {
                 >
                   <div className="flex flex-col items-center">
                     <div className={cn(
-                      'w-10 h-10 rounded-full flex items-center justify-center shrink-0',
+                      'w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm',
                       `bg-gradient-to-br ${step.color} text-white`
                     )}>
                       <Icon className="h-5 w-5" />
                     </div>
                     {index < FLOW_STEPS.length - 1 && (
-                      <div className="w-0.5 flex-1 bg-teal-200 dark:bg-teal-800 mt-2" />
+                      <div className="w-0.5 flex-1 bg-gradient-to-b from-teal-400 to-teal-200 dark:from-teal-600 dark:to-teal-800 mt-2" />
                     )}
                   </div>
-                  <div className="pb-6">
-                    <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400">PASO {step.step}</span>
-                    <h3 className="font-bold text-sm">{step.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{step.description}</p>
+                  <div className="pb-6 flex-1">
+                    <div className="bg-white dark:bg-[#0f2a28] rounded-xl p-4 shadow-sm border border-teal-100 dark:border-teal-800/40">
+                      <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400">PASO {step.step}</span>
+                      <h3 className="font-bold text-sm">{step.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{step.description}</p>
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -1002,9 +1111,13 @@ export default function COFREPage() {
 
       {/* ═══════════════════════════════════════════════════════
           5. COFRE EN LA VIDA DIARIA
+          SPLIT MENTA + WARM WHITE
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-r from-[#F0FDF9] to-[#FFFBF0] dark:from-[#0a1a18] dark:to-[#1a1408]">
+        {/* Subtle dot pattern */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1017,7 +1130,7 @@ export default function COFREPage() {
               En la vida diaria
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-              COFRE te acompana en lo que compras todos los días
+              COFRE te acompaña en lo que compras todos los días
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Desde el almuerzo hasta la consulta del médico. Donde hay un acuerdo de compra, COFRE puede ayudarte a que sea más claro.
@@ -1035,20 +1148,23 @@ export default function COFREPage() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08, duration: 0.4 }}
                 >
-                  <Card className="h-full overflow-hidden hover:shadow-md transition-smooth group">
+                  <Card className="h-full overflow-hidden hover:shadow-lg transition-smooth group bg-white/90 dark:bg-[#0f2a28]/80 backdrop-blur-sm border-white/50 dark:border-teal-800/30">
                     <div className="relative h-40 overflow-hidden">
                       <Image
                         src={cat.image}
-                        alt=""
+                        alt={cat.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                      <div className="absolute bottom-3 left-3">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                         <div className="w-9 h-9 rounded-full bg-white/90 dark:bg-black/60 flex items-center justify-center backdrop-blur-sm">
                           <Icon className="h-4 w-4 text-teal-700 dark:text-teal-300" />
                         </div>
+                        <Badge className="text-[10px] bg-white/90 text-teal-800 dark:bg-black/60 dark:text-teal-200 border-0 backdrop-blur-sm">
+                          {cat.label}
+                        </Badge>
                       </div>
                     </div>
                     <CardContent className="p-4">
@@ -1065,9 +1181,16 @@ export default function COFREPage() {
 
       {/* ═══════════════════════════════════════════════════════
           6. HISTORIAS COFRE
+          EDITORIAL WARM
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#FFF8EC] dark:bg-[#1a1408]">
+        {/* Subtle warm dot overlay */}
+        <div className="absolute inset-0 opacity-50" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23d97706' fill-opacity='0.04'/%3E%3C/svg%3E")`,
+        }} />
+        <div className="absolute top-20 right-1/4 w-48 h-48 rounded-full bg-amber-400/5 blur-[100px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1075,7 +1198,7 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
+            <Badge variant="secondary" className="mb-3 bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800">
               <MessageCircle className="h-3 w-3 mr-1" />
               Historias COFRE
             </Badge>
@@ -1095,36 +1218,81 @@ export default function COFREPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.4 }}
+                className={cn(
+                  hist.featured && 'md:col-span-2'
+                )}
               >
-                <Card className="h-full overflow-hidden hover:shadow-md transition-smooth">
-                  <div className="relative h-44 overflow-hidden">
-                    <Image
-                      src={hist.image}
-                      alt=""
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <Badge className="absolute top-3 left-3 text-[10px] bg-white/90 text-teal-800 border-0 backdrop-blur-sm">
-                      {hist.tag}
-                    </Badge>
-                    <h3 className="absolute bottom-3 left-3 text-white font-bold text-lg">{hist.business}</h3>
-                  </div>
-                  <CardContent className="p-4">
-                    <p className="text-sm italic text-muted-foreground mb-3 leading-relaxed">{hist.quote}</p>
-                    <div className="space-y-1.5">
-                      {hist.steps.map((step) => (
-                        <div key={step} className="flex items-center gap-2 text-xs">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
-                          <span className="text-muted-foreground">{step}</span>
+                <Card className={cn(
+                  'h-full overflow-hidden hover:shadow-lg transition-smooth',
+                  'bg-white/90 dark:bg-[#1a1408]/80 backdrop-blur-sm',
+                  'border-amber-100/60 dark:border-amber-900/20',
+                  'shadow-md'
+                )}>
+                  {hist.featured ? (
+                    /* Featured: horizontal layout */
+                    <div className="grid md:grid-cols-2 h-full">
+                      <div className="relative h-48 md:h-full overflow-hidden">
+                        <Image
+                          src={hist.image}
+                          alt={hist.business}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/20 md:bg-gradient-to-l md:from-transparent md:to-black/10" />
+                        <Badge className="absolute top-3 left-3 text-[10px] bg-white/90 text-teal-800 border-0 backdrop-blur-sm">
+                          {hist.tag}
+                        </Badge>
+                      </div>
+                      <CardContent className="p-5 sm:p-6 flex flex-col justify-center">
+                        <h3 className="font-bold text-xl mb-2">{hist.business}</h3>
+                        <p className="text-sm italic text-muted-foreground mb-4 leading-relaxed">{hist.quote}</p>
+                        <div className="space-y-2 mb-4">
+                          {hist.steps.map((step) => (
+                            <div key={step} className="flex items-center gap-2 text-sm">
+                              <CheckCircle2 className="h-4 w-4 text-teal-500 shrink-0" />
+                              <span className="text-muted-foreground">{step}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                        <Button variant="link" className="p-0 h-auto text-teal-700 dark:text-teal-300 text-sm gap-1 w-fit">
+                          Ver perfil <ArrowRight className="h-3 w-3" />
+                        </Button>
+                      </CardContent>
                     </div>
-                    <Button variant="link" className="mt-3 p-0 h-auto text-teal-700 dark:text-teal-300 text-sm gap-1">
-                      Ver perfil <ArrowRight className="h-3 w-3" />
-                    </Button>
-                  </CardContent>
+                  ) : (
+                    /* Secondary: vertical layout */
+                    <>
+                      <div className="relative h-44 overflow-hidden">
+                        <Image
+                          src={hist.image}
+                          alt={hist.business}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                        <Badge className="absolute top-3 left-3 text-[10px] bg-white/90 text-teal-800 border-0 backdrop-blur-sm">
+                          {hist.tag}
+                        </Badge>
+                        <h3 className="absolute bottom-3 left-3 text-white font-bold text-lg">{hist.business}</h3>
+                      </div>
+                      <CardContent className="p-4">
+                        <p className="text-sm italic text-muted-foreground mb-3 leading-relaxed">{hist.quote}</p>
+                        <div className="space-y-1.5">
+                          {hist.steps.map((step) => (
+                            <div key={step} className="flex items-center gap-2 text-xs">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                              <span className="text-muted-foreground">{step}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <Button variant="link" className="mt-3 p-0 h-auto text-teal-700 dark:text-teal-300 text-sm gap-1">
+                          Ver perfil <ArrowRight className="h-3 w-3" />
+                        </Button>
+                      </CardContent>
+                    </>
+                  )}
                 </Card>
               </motion.div>
             ))}
@@ -1133,10 +1301,13 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          7. PARA COMPRADOR / VENDEDOR / INVERSIONISTA
+          7. COFRE ES PARA TI — VISUAL TABS
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
+        {/* Dot pattern */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1178,7 +1349,7 @@ export default function COFREPage() {
             })}
           </div>
 
-          {/* Segment content */}
+          {/* Segment content with dynamic image */}
           <AnimatePresence mode="wait">
             {SEGMENTS.filter(s => s.id === activeSegment).map((seg) => {
               const Icon = seg.icon;
@@ -1192,16 +1363,31 @@ export default function COFREPage() {
                   className="max-w-4xl mx-auto"
                 >
                   <div className="grid md:grid-cols-2 gap-6 items-center">
-                    {/* Image */}
-                    <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden">
-                      <Image
-                        src={seg.image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
+                    {/* Image area — changes per tab */}
+                    <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-lg">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={seg.id}
+                          initial={{ opacity: 0, scale: 1.05 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={{ duration: 0.3 }}
+                          className="absolute inset-0"
+                        >
+                          <Image
+                            src={seg.image}
+                            alt={seg.title}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
                       <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+                      <Badge className="absolute top-3 left-3 text-[10px] bg-white/90 text-teal-800 border-0 backdrop-blur-sm">
+                        <Icon className="h-3 w-3 mr-1" />
+                        {seg.subtitle}
+                      </Badge>
                     </div>
 
                     {/* Content */}
@@ -1257,10 +1443,15 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          8. TRANSPARENCIA MVP
+          8. TRANSPARENCIA MVP — SOBRIO DARK
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#0f2a28] dark:bg-[#0a1a18]">
+        {/* Route pattern overlay */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.route }} />
+        {/* Subtle glow */}
+        <div className="absolute top-1/4 left-1/3 w-48 h-48 rounded-full bg-teal-600/5 blur-[100px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1268,107 +1459,116 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <Badge variant="secondary" className="mb-3 bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+            <Badge variant="secondary" className="mb-3 bg-amber-900/40 text-amber-300 border-amber-700/50">
               <Info className="h-3 w-3 mr-1" />
               Transparencia MVP
             </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-white">
               Lo que COFRE es hoy, y lo que será
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-teal-100/50 max-w-2xl mx-auto">
               Preferimos ser honestos desde ahora. COFRE está en fase piloto y eso es lo que mostramos.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* Today */}
+            {/* Today — teal/green tones */}
             <motion.div
               initial={{ opacity: 0, x: -10 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
             >
-              <Card className="h-full border-teal-200 dark:border-teal-800">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full cofre-gradient text-white flex items-center justify-center">
-                      <Shield className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Lo que COFRE es hoy</CardTitle>
-                      <CardDescription>Fase piloto MVP</CardDescription>
-                    </div>
+              <div className="h-full rounded-2xl border border-teal-600/30 bg-[#0d2d2b]/80 backdrop-blur-sm overflow-hidden shadow-lg">
+                <div className="px-5 py-4 border-b border-teal-700/20 bg-teal-900/20 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full cofre-gradient text-white flex items-center justify-center">
+                    <Shield className="h-4 w-4" />
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
+                  <div>
+                    <p className="font-bold text-white">Lo que COFRE es hoy</p>
+                    <p className="text-[10px] text-teal-300/50">Fase piloto MVP</p>
+                  </div>
+                  <div className="ml-auto flex items-center gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-teal-400" />
+                    <span className="text-[10px] text-teal-400/60">ACTIVO</span>
+                  </div>
+                </div>
+                <div className="p-5 space-y-3">
                   {MVP_TODAY.map((item) => {
                     const Icon = item.icon;
                     return (
                       <div key={item.text} className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center shrink-0">
-                          <Icon className="h-4 w-4 text-teal-700 dark:text-teal-300" />
+                        <div className="w-8 h-8 rounded-lg bg-teal-800/40 flex items-center justify-center shrink-0">
+                          <Icon className="h-4 w-4 text-teal-300" />
                         </div>
-                        <span className="text-sm leading-relaxed pt-1">{item.text}</span>
+                        <span className="text-sm leading-relaxed pt-1 text-teal-100/70">{item.text}</span>
                       </div>
                     );
                   })}
-                  <div className="mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
-                    <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
-                      <strong>Importante:</strong> Esta versión simula el proceso de protección y sirve para validar confianza antes de activar integraciones financieras reales. No procesa pagos reales.
+                  <div className="mt-4 p-3 rounded-lg bg-amber-900/20 border border-amber-700/30">
+                    <p className="text-xs text-amber-300/70 leading-relaxed">
+                      <strong className="text-amber-300">Importante:</strong> Esta versión simula el proceso de protección y sirve para validar confianza antes de activar integraciones financieras reales. No procesa pagos reales.
                     </p>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Future */}
+            {/* Future — amber/gold tones */}
             <motion.div
               initial={{ opacity: 0, x: 10 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 }}
             >
-              <Card className="h-full border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/10 dark:to-orange-950/10">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full gold-gradient text-white flex items-center justify-center">
-                      <Sparkles className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Lo que COFRE será</CardTitle>
-                      <CardDescription>Versión con integraciones reales</CardDescription>
-                    </div>
+              <div className="h-full rounded-2xl border border-amber-600/20 bg-[#1a2008]/60 backdrop-blur-sm overflow-hidden shadow-lg">
+                <div className="px-5 py-4 border-b border-amber-700/15 bg-amber-900/10 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full gold-gradient text-white flex items-center justify-center">
+                    <Sparkles className="h-4 w-4" />
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
+                  <div>
+                    <p className="font-bold text-white">Lo que COFRE será</p>
+                    <p className="text-[10px] text-amber-300/40">Versión con integraciones reales</p>
+                  </div>
+                  <div className="ml-auto flex items-center gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-amber-400" />
+                    <span className="text-[10px] text-amber-400/60">PRÓXIMO</span>
+                  </div>
+                </div>
+                <div className="p-5 space-y-3">
                   {MVP_FUTURE.map((item) => {
                     const Icon = item.icon;
                     return (
                       <div key={item.text} className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
-                          <Icon className="h-4 w-4 text-amber-700 dark:text-amber-300" />
+                        <div className="w-8 h-8 rounded-lg bg-amber-800/30 flex items-center justify-center shrink-0">
+                          <Icon className="h-4 w-4 text-amber-300" />
                         </div>
-                        <span className="text-sm leading-relaxed pt-1 text-muted-foreground">{item.text}</span>
+                        <span className="text-sm leading-relaxed pt-1 text-teal-100/50">{item.text}</span>
                       </div>
                     );
                   })}
-                  <div className="mt-4 p-3 rounded-lg bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800">
-                    <p className="text-xs text-teal-700 dark:text-teal-300 leading-relaxed">
-                      <strong>Próximo paso:</strong> Validar el interés del mercado. Mientras más personas se registren, más rápido avanzaremos hacia la versión real.
+                  <div className="mt-4 p-3 rounded-lg bg-teal-900/20 border border-teal-700/30">
+                    <p className="text-xs text-teal-300/70 leading-relaxed">
+                      <strong className="text-teal-300">Próximo paso:</strong> Validar el interés del mercado. Mientras más personas se registren, más rápido avanzaremos hacia la versión real.
                     </p>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          FORMULARIO DE INTERÉS
+          FORMULARIO DE INTERÉS — DEEP OPERATION TABLE
           ═══════════════════════════════════════════════════════ */}
-      <section id="formulario-interes" className="py-16 md:py-20 bg-muted/30 dark:bg-[#0d1525]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="formulario-interes" className="relative py-16 md:py-20 overflow-hidden bg-[#071C1B] dark:bg-[#071C1B]">
+        {/* Route pattern overlay */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.route }} />
+        {/* Glow around card area */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[400px] rounded-full bg-teal-600/5 blur-[120px]" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1376,7 +1576,7 @@ export default function COFREPage() {
             transition={{ duration: 0.5 }}
             className="max-w-lg mx-auto"
           >
-            <Card className="border-teal-200 dark:border-teal-800 shadow-premium">
+            <Card className="border-teal-500/20 shadow-[0_0_40px_rgba(20,184,166,0.08)] bg-white dark:bg-[#0f2a28]/90">
               <CardHeader className="text-center">
                 <div className="w-14 h-14 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-2 shadow-teal">
                   <Shield className="h-6 w-6" />
@@ -1503,10 +1703,13 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          9. FAQ HONESTA (COMPACTA)
+          9. FAQ HONESTA — SOFT MENTA
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0B1120]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
+        {/* Dot pattern */}
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1535,16 +1738,22 @@ export default function COFREPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          FINAL CTA
+          10. CTA FINAL — DARK EMOTIONAL
           ═══════════════════════════════════════════════════════ */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
-        <div className="absolute inset-0 opacity-[0.04]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: PATTERNS.cross }} />
         <div className="absolute bottom-0 right-0 w-1/2 h-full opacity-15">
-          <Image src={IMG.storefront} alt="" fill className="object-cover object-right" sizes="50vw" />
+          <Image
+            src={IMG.storefront}
+            alt="Negocio local colombiano al anochecer"
+            fill
+            className="object-cover object-right"
+            sizes="50vw"
+          />
         </div>
+        {/* Warm glow */}
+        <div className="absolute top-1/3 left-1/3 w-48 h-48 rounded-full bg-amber-500/5 blur-[100px]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -1561,7 +1770,7 @@ export default function COFREPage() {
               ¿Listo para comprar con más claridad?
             </h2>
             <p className="text-teal-100/70 mb-8 max-w-xl mx-auto">
-              Únete al piloto de COFRE y sé parte de la solución para que el comercio social colombiano sea más transparente.
+              Haz parte del piloto COFRE. Sé de los primeros en construir un comercio social más transparente para Colombia.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Button

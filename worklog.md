@@ -69,3 +69,42 @@ Stage Summary:
 - COFRE hero now has layered visual depth: gradient base → marketplace bg image (transparent) → cross texture → entrepreneur silhouette → glow effects → bottom fade
 - Hero background feels alive and Colombian, not flat/corporate
 - 14 total images now in /public/cofre/ directory
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Visual overhaul of /cofre page — ambient backgrounds, fix broken images, Colombian identity across all sections
+
+Work Log:
+- Diagnosed root cause of broken images: ALL images in /public/cofre/ were JPEG data saved with .png extensions, causing Next.js Image optimization to fail (naturalWidth: 0)
+- Renamed all 14 .png files to .jpg in /public/cofre/
+- Generated 17 premium AI images with Colombian context using z-ai CLI:
+  - Re-generated all vida-*.jpg (comida, ropa, salud, servicios, tech, mascotas) with Colombian themes
+  - Re-generated buyer-phone.jpg, storefront-dusk.jpg, hero-entrepreneur.jpg, cofre-seal.jpg
+  - New images: chat-phone-person.jpg (person looking at phone for section 2), empresaria-emprendimiento.jpg (entrepreneur for vendedor tab), investment-network.jpg (network visualization for investor tab)
+  - Re-generated hero-bg-market.jpg, delivery.jpg, packing-orders.jpg, receiving-package.jpg
+- Completely rewrote /cofre/page.tsx (1804 lines) with band-based background system:
+  1. Hero: dark teal gradient + transparent entrepreneur (KEPT as-is)
+  2. "Comprar a ciegas": bg-[#F0FDF9] menta claro + chat bubble SVG pattern + transparent chat-phone-person.jpg overlay + dark manifiesto band with 3 bullet icons
+  3. Simulador: bg-[#071C1B] deep operation table + route line pattern + teal glow form + recibo COFRE result card
+  4. Flujo 5 pasos: bg-[#ECFDF5] menta/teal claro + dot pattern + prominent gradient route line + white step cards
+  5. Vida diaria: bg-gradient-to-r from-[#F0FDF9] to-[#FFFBF0] split menta+warm + category labels on cards
+  6. Historias: bg-[#FFF8EC] warm editorial + featured story (md:col-span-2) horizontal layout + warm shadows
+  7. COFRE es para ti: bg-[#F0FDF9] + dynamic tab images (buyer-phone, empresaria, investment-network)
+  8. Transparencia MVP: bg-[#0f2a28] dark teal + premium cards + ACTIVO/PRÓXIMO indicators
+  9. Formulario: bg-[#071C1B] deep matching simulator + route pattern + teal glow card
+  10. FAQ: bg-[#F0FDF9] menta + teal left border on items
+  11. CTA Final: dark gradient + storefront-dusk.jpg + "Haz parte del piloto COFRE" copy
+- Added PATTERNS constant with 4 SVG patterns (cross, dots, route, chatBubbles) for reuse
+- Fixed storefront-dusk.jpg encoding issue (re-encoded with ffmpeg)
+- Validated: all 17 images return HTTP 200 from Next.js image optimization
+- No lint errors, no TypeScript errors, no horizontal scroll
+- Legal-safe copy maintained throughout (no absolute protection promises)
+
+Stage Summary:
+- /cofre page now has visual atmosphere and depth across ALL sections, not just the hero
+- Every section has a distinct background color/pattern (alternating menta, deep dark, warm editorial, split gradients)
+- All 17 images load correctly (zero broken images)
+- Zero horizontal scroll on desktop (1280px) and mobile (390px)
+- Colombian identity throughout: everyday contexts, WhatsApp/Nequi references, warm tones
+- Page compiles cleanly with no lint errors
