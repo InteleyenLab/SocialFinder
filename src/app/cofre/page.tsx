@@ -55,9 +55,10 @@ const IMG = {
    ═══════════════════════════════════════════════════════════ */
 const PATTERNS = {
   cross: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-  dots: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%2314b8a6' fill-opacity='0.08'/%3E%3C/svg%3E")`,
-  route: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-  chatBubbles: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='8' y='4' width='24' height='14' rx='7' fill='%2314b8a6' fill-opacity='0.05'/%3E%3Crect x='4' y='22' width='20' height='12' rx='6' fill='%230d9488' fill-opacity='0.04'/%3E%3C/svg%3E")`,
+  dots: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='3' cy='3' r='1.5' fill='%2314b8a6' fill-opacity='0.12'/%3E%3C/svg%3E")`,
+  route: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+  chatBubbles: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='8' y='4' width='24' height='14' rx='7' fill='%2314b8a6' fill-opacity='0.08'/%3E%3Crect x='4' y='22' width='20' height='12' rx='6' fill='%230d9488' fill-opacity='0.06'/%3E%3C/svg%3E")`,
+  seal: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='%2314b8a6' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='%23d97706' stroke-opacity='0.04' stroke-width='0.5'/%3E%3C/svg%3E")`,
 };
 
 /* ═══════════════════════════════════════════════════════════
@@ -658,9 +659,10 @@ export default function COFREPage() {
         <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/5 opacity-15 mix-blend-overlay">
           <Image
             src={IMG.chatPhonePerson}
-            alt=""
+            alt="Persona usando celular con chat de compra"
             fill
             className="object-cover object-center"
+            priority
             sizes="(max-width: 768px) 100vw, 40vw"
           />
         </div>
@@ -717,48 +719,101 @@ export default function COFREPage() {
           >
             <div className="rounded-2xl overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-900 dark:from-teal-950 dark:via-teal-900 dark:to-emerald-950 shadow-xl">
               <div className="relative px-6 sm:px-10 py-8 sm:py-10">
+                {/* Seal pattern overlay */}
+                <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.seal }} />
                 {/* Decorative corner seal */}
-                <div className="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full border-2 border-amber-400/30 flex items-center justify-center opacity-40">
-                  <Shield className="h-4 w-4 text-amber-400" />
+                <div className="absolute top-3 right-3 sm:top-5 sm:right-5 w-12 h-12 rounded-full border-2 border-amber-400/30 flex items-center justify-center opacity-50">
+                  <Shield className="h-5 w-5 text-amber-400" />
                 </div>
 
-                <div className="text-center mb-6">
-                  <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mx-auto mb-4 shadow-teal">
-                    <Shield className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
-                  <p className="text-teal-100/70 max-w-xl mx-auto text-sm sm:text-base">
-                    Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompaña y deja constancia de cada compra.
-                  </p>
-                </div>
+                <div className="grid md:grid-cols-5 gap-6 items-center relative">
+                  {/* Left: text + bullets (3 cols) */}
+                  <div className="md:col-span-3">
+                    <div className="mb-5">
+                      <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mb-4 shadow-teal">
+                        <Shield className="h-6 w-6" />
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
+                      <p className="text-teal-100/70 text-sm sm:text-base">
+                        Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompaña y deja constancia de cada compra.
+                      </p>
+                    </div>
 
-                {/* Three bullet solution icons */}
-                <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
-                    <div className="w-9 h-9 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
-                      <Handshake className="h-4 w-4 text-teal-200" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">Acuerdo claro</p>
-                      <p className="text-xs text-teal-200/60">Todo queda registrado</p>
+                    {/* Three bullet solution icons */}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+                        <div className="w-9 h-9 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
+                          <Handshake className="h-4 w-4 text-teal-200" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-white">Acuerdo claro</p>
+                          <p className="text-xs text-teal-200/60">Todo queda registrado</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+                        <div className="w-9 h-9 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
+                          <Eye className="h-4 w-4 text-amber-200" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-white">Estado visible</p>
+                          <p className="text-xs text-teal-200/60">Sigues cada paso</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+                        <div className="w-9 h-9 rounded-full bg-emerald-500/30 flex items-center justify-center shrink-0">
+                          <BadgeCheck className="h-4 w-4 text-emerald-200" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-white">Confirmación registrada</p>
+                          <p className="text-xs text-teal-200/60">Ambos reciben recibo</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
-                    <div className="w-9 h-9 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
-                      <Eye className="h-4 w-4 text-amber-200" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">Estado visible</p>
-                      <p className="text-xs text-teal-200/60">Sigues cada paso</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-teal-500/20">
-                    <div className="w-9 h-9 rounded-full bg-emerald-500/30 flex items-center justify-center shrink-0">
-                      <BadgeCheck className="h-4 w-4 text-emerald-200" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">Confirmación registrada</p>
-                      <p className="text-xs text-teal-200/60">Ambos reciben recibo</p>
+
+                  {/* Right: Chat/acuerdo mockup (2 cols) */}
+                  <div className="md:col-span-2 hidden md:block">
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-teal-500/20 overflow-hidden shadow-lg">
+                      {/* Chat header */}
+                      <div className="flex items-center gap-2 px-4 py-2.5 bg-white/5 border-b border-teal-500/10">
+                        <div className="w-6 h-6 rounded-full cofre-gradient flex items-center justify-center">
+                          <Shield className="h-3 w-3 text-white" />
+                        </div>
+                        <span className="text-xs font-bold text-teal-200">Acuerdo COFRE</span>
+                        <Badge className="ml-auto text-[9px] px-1.5 py-0 bg-green-500/20 text-green-300 border-green-500/30">Activo</Badge>
+                      </div>
+                      {/* Chat messages mockup */}
+                      <div className="p-3 space-y-2.5">
+                        {/* Seller message */}
+                        <div className="flex gap-2">
+                          <div className="w-6 h-6 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
+                            <Store className="h-3 w-3 text-amber-200" />
+                          </div>
+                          <div className="bg-white/10 rounded-lg rounded-tl-none px-3 py-2 max-w-[80%]">
+                            <p className="text-[11px] text-teal-100/80">Almuerzo ejecutivo x5 — $85.000. Entrega hoy 12pm 🍱</p>
+                          </div>
+                        </div>
+                        {/* Buyer message */}
+                        <div className="flex gap-2 justify-end">
+                          <div className="bg-teal-600/30 rounded-lg rounded-tr-none px-3 py-2 max-w-[80%]">
+                            <p className="text-[11px] text-teal-100/80">Listo, pago por Nequi ✅</p>
+                          </div>
+                          <div className="w-6 h-6 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
+                            <User className="h-3 w-3 text-teal-200" />
+                          </div>
+                        </div>
+                        {/* COFRE confirmation */}
+                        <div className="flex gap-2">
+                          <div className="w-6 h-6 rounded-full cofre-gradient flex items-center justify-center shrink-0">
+                            <Shield className="h-3 w-3 text-white" />
+                          </div>
+                          <div className="bg-teal-800/40 rounded-lg rounded-tl-none px-3 py-2 border border-teal-500/20 max-w-[85%]">
+                            <p className="text-[10px] font-bold text-amber-300 mb-0.5">COFRE confirma</p>
+                            <p className="text-[11px] text-teal-100/70">Acuerdo registrado. Pago simulado. Esperando entrega.</p>
+                            <p className="text-[9px] text-teal-300/40 mt-1 font-mono">COFRE-CTG-2026-001</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -884,7 +939,7 @@ export default function COFREPage() {
               <div className="relative rounded-2xl border border-teal-500/20 bg-[#0d2d2b]/90 backdrop-blur-md shadow-[0_0_25px_rgba(20,184,166,0.06)] overflow-hidden">
                 {/* Stamp/seal corner decoration */}
                 <div className="absolute -top-2 -right-2 w-20 h-20 opacity-[0.06]">
-                  <Image src={IMG.seal} alt="" fill className="object-contain" sizes="80px" />
+                  <Image src={IMG.seal} alt="Sello COFRE" fill className="object-contain" sizes="80px" />
                 </div>
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-700/20 bg-teal-900/15">
                   <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
@@ -966,9 +1021,24 @@ export default function COFREPage() {
                     })}
                   </div>
 
-                  {/* Code */}
-                  <div className="bg-teal-900/20 rounded-lg px-3 py-2 text-xs font-mono text-teal-400/70 border border-teal-700/20">
-                    COFRE-{simStep >= 4 ? 'CERRADO' : 'ACTIVO'}-{Date.now().toString(36).toUpperCase().slice(-6)}
+                  {/* Code — prominent receipt */}
+                  <div className="bg-teal-800/30 rounded-xl px-4 py-3 border border-teal-600/30 text-center">
+                    <p className="text-[9px] text-teal-400/50 mb-1 uppercase tracking-wider">Código de seguimiento</p>
+                    <p className="text-base font-mono font-bold text-teal-200 tracking-wider">
+                      COFRE-{simStep >= 4 ? 'CERRADO' : 'ACTIVO'}-{Date.now().toString(36).toUpperCase().slice(-6)}
+                    </p>
+                    <div className="flex items-center justify-center gap-2 mt-2">
+                      <div className={cn(
+                        'w-2 h-2 rounded-full',
+                        simStep >= 4 ? 'bg-green-400' : 'bg-amber-400 animate-pulse'
+                      )} />
+                      <span className={cn(
+                        'text-[10px] font-medium',
+                        simStep >= 4 ? 'text-green-400' : 'text-amber-400'
+                      )}>
+                        {simStep >= 4 ? 'Completado' : `Paso ${simStep + 1} de 5`}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1304,8 +1374,9 @@ export default function COFREPage() {
           7. COFRE ES PARA TI — VISUAL TABS
           ═══════════════════════════════════════════════════════ */}
       <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
-        {/* Dot pattern */}
+        {/* Dot + seal pattern */}
         <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.seal }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -1706,8 +1777,9 @@ export default function COFREPage() {
           9. FAQ HONESTA — SOFT MENTA
           ═══════════════════════════════════════════════════════ */}
       <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
-        {/* Dot pattern */}
+        {/* Dot + seal pattern */}
         <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.dots }} />
+        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.seal }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
