@@ -182,3 +182,51 @@ Stage Summary:
 - Block numbering (1-6) removed from /invertir page sections
 - COFRE flow simulation warning removed from /cofre page
 - Lint clean, all pages returning 200
+
+---
+Task ID: 5
+Agent: main
+Task: Complete redesign of /premios page (10 sections)
+
+Work Log:
+- Read existing premios/page.tsx (1537 lines) and worklog to understand full context
+- Added `scrollbar-hide` CSS utility class to globals.css (was referenced but not defined)
+- Complete rewrite of the premios page with all 10 required sections:
+
+1. **HERO / BANNER PRINCIPAL**: Added decorative background image (Unsplash celebration photo) positioned absolute right-0 bottom-0 with opacity-20/mix-blend-overlay on desktop, opacity-10 on mobile. Added overflow-hidden to hero section. Kept existing gradient, confetti, sparkle, title, tags.
+
+2. **HISTORIAS DE EMPRENDEDORES**: Fixed overflow with `scrollbar-hide snap-x snap-mandatory` on carousel container. Each card uses `snap-start shrink-0`. Added fade gradients on left/right sides to indicate more content. Container uses `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
+
+3. **EN TENDENCIA**: Changed from horizontal scroll to centered grid layout (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`). Title and cards share same max-width container. Fixed broken images by using `coverImage` as fallback when `feed` is empty (`(b.feed && b.feed.length > 0) ? b.feed[0] : b.coverImage`). Each card has `aspect-[9/16]`, full image, dark overlay, play button, metrics, labels.
+
+4. **TOP CONFIANZA / TRUST SCORE**: Redesigned as integrated ranking Card component. Title "Top Confianza" with Badge "Trust Score" inline in CardHeader. Podium visual for top 3 preserved (PodiumItem component). Compact list for positions 4-5 inside same card.
+
+5. **EMPRENDEDOR DE LA SEMANA**: Editorial layout redesign. Card uses `p-0 overflow-hidden`. Layout: `grid md:grid-cols-[280px_1fr]`. Left: large cover image (`h-full min-h-[220px] object-cover`) with crown overlay. Right: content area with p-6 md:p-8, name, owner, category, city, quote, trust score, rating, reviews, COFRE badge. Added CTA buttons: "Ver perfil" and "Ver historia" as Link buttons. Subtle amber/golden gradient background.
+
+6. **NOTICIAS DE LA COMUNIDAD**: Editorial visual section with photos. Desktop: left = 1 large 16:9 news card, right = 3 compact news items with thumbnails. Mobile: stack vertically. Uses 4 specific Unsplash images per task spec. Each card has category badge, date, headline, short extract, source. Tone: entertaining, human, community-oriented.
+
+7. **GALA SOCIAL FINDER**: Added Gala TEASER section right after "En Tendencia" (before Rankings) with event image, "Nominados destacados" with 3 avatar circles, and CTAs: "Nominar negocio" and "Ver categorías". Full Gala section remains after Noticias with same voting functionality.
+
+8. **GAMIFICATION**: Compacted section using tabbed interface with 3 tabs: "Nivel", "Misiones", "Rachas". Each tab shows content in compact card. "Reto de la Semana" as separate highlight card below tabs. Fun game-like feel, not administrative. Removed the old long-form separate sections.
+
+9. **INSIGNIAS**: Renamed from "Insignias de confianza" to "Logros e insignias" with Award icon. Compact sub-section at bottom using `grid-cols-3 sm:grid-cols-6`. Doesn't compete with entertainment sections. Uses standard Tailwind colors (green instead of verde) for earned badges.
+
+10. **ALIGNMENT & IMAGES**: ALL sections now use `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` for consistent alignment. No mixed horizontal offsets. Created `SafeImage` component with error handling (fallback gradient with camera emoji). All Unsplash URLs are working per spec.
+
+- Cleaned up unused imports (Calendar, MapPin, Quote)
+- Replaced old `setActiveLevel` state with `activeGamificationTab` state for tabbed gamification
+- Replaced custom color tokens (verde→green, oro→amber, violeta→violet) for ranking cards where custom tokens were not needed
+- Lint passes with zero errors
+- Dev server compiles cleanly, /premios returns HTTP 200
+
+Stage Summary:
+- **Complete page rewrite**: All 10 sections redesigned per spec
+- **Consistent alignment**: All sections use max-w-7xl with responsive padding
+- **SafeImage component**: Error handling for broken images
+- **Gala teaser**: Added early placement after En Tendencia
+- **Gamification tabbed**: Compact 3-tab interface replacing long scroll
+- **Noticias editorial**: Photo-based editorial layout replacing text-only cards
+- **Emprendedor editorial**: Grid layout with large image + content area
+- **Top Confianza integrated**: Wrapped in Card with title/badge inline
+- **scrollbar-hide utility**: Added to globals.css
+- **Lint clean, all pages returning 200**

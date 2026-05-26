@@ -1125,17 +1125,6 @@ export default function COFREPage() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          BOTTOM PILOT NOTE
-          ═══════════════════════════════════════════════════════ */}
-      <section className="pb-10">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
-            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · El flujo COFRE es una simulación funcional para validación</p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

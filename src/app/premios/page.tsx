@@ -7,7 +7,8 @@ import {
   BadgeCheck, Star, ChevronRight,
   CheckCircle2, Target, Crown, Store,
   Eye, Play, Heart, Flame, Gem,
-  Medal, Sparkles, Rocket, Newspaper, Users, Timer
+  Medal, Sparkles, Rocket, Newspaper, Users, Timer,
+  Award
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -139,6 +140,49 @@ const GALA_CATEGORIES = [
 ];
 
 /* ═══════════════════════════════════════════════════════════
+   PREMIOS — News Data (with Unsplash images)
+   ═══════════════════════════════════════════════════════════ */
+
+const NEWS_DATA = [
+  {
+    headline: 'Sabor Cartagena prendió el piloto: 100 clientes atendidos con COFRE',
+    category: 'COFRE',
+    categoryColor: 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300',
+    description: 'El restaurante cartagenero alcanzó un hito histórico al completar más de 100 transacciones seguras con el sistema COFRE, demostrando la confianza del modelo.',
+    date: '4 Mar 2026',
+    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80',
+    source: 'SOCIAL FINDER News',
+  },
+  {
+    headline: 'La historia de Dra. Angela: consultas a domicilio que conquistaron Cartagena',
+    category: 'Historia',
+    categoryColor: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
+    description: 'Desde su consultorio hasta los hogares cartageneros, la doctora Angela demuestra que la confianza se construye puerta a puerta.',
+    date: '2 Mar 2026',
+    image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80',
+    source: 'Equipo Comunidad',
+  },
+  {
+    headline: 'Belleza Tropical lanza reto de transformación para emprendedoras',
+    category: 'Comunidad',
+    categoryColor: 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300',
+    description: 'Las emprendedoras del sector belleza inician un ciclo de mentorías y retos gratuitos para nuevas emprendedoras en la plataforma.',
+    date: '28 Feb 2026',
+    image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80',
+    source: 'SOCIAL FINDER News',
+  },
+  {
+    headline: 'Gala SOCIAL FINDER 2026: abiertas las nominaciones',
+    category: 'Evento',
+    categoryColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+    description: 'Se confirman 5 categorías para la primera gala anual que celebrará a los emprendedores más confiables de la ciudad.',
+    date: '25 Feb 2026',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80',
+    source: 'Equipo Comunidad',
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════
    PREMIOS — Confetti Particle
    ═══════════════════════════════════════════════════════════ */
 
@@ -242,11 +286,8 @@ function PodiumItem({
     'ring-amber-500',
   ];
 
-  const podiumOrder = [1, 0, 2]; // 2nd, 1st, 3rd display order
-
   if (rank > 2) return null;
 
-  const displayIndex = podiumOrder[rank];
   const isCenter = rank === 0;
 
   return (
@@ -322,6 +363,58 @@ function PodiumItem({
 }
 
 /* ═══════════════════════════════════════════════════════════
+   PREMIOS — Fallback Image Component
+   ═══════════════════════════════════════════════════════════ */
+
+function SafeImage({
+  src,
+  alt,
+  fill,
+  className,
+  sizes,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  fill?: boolean;
+  className?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+}) {
+  const [error, setError] = useState(false);
+
+  if (error) {
+    return (
+      <div className={cn('bg-gradient-to-br from-teal-400/30 to-amber-400/30 flex items-center justify-center', className)}>
+        <span className="text-2xl opacity-40">📷</span>
+      </div>
+    );
+  }
+
+  return fill ? (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      className={className}
+      sizes={sizes}
+      onError={() => setError(true)}
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      width={width || 400}
+      height={height || 300}
+      className={className}
+      onError={() => setError(true)}
+    />
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
    PREMIOS — Main Page Component
    ═══════════════════════════════════════════════════════════ */
 
@@ -334,7 +427,7 @@ export default function PremiosPage() {
       return stored ? JSON.parse(stored) : {};
     } catch { return {}; }
   });
-  const [, setActiveLevel] = useState(0);
+  const [activeGamificationTab, setActiveGamificationTab] = useState<'nivel' | 'misiones' | 'rachas'>('nivel');
 
   useEffect(() => {
     if (!hydrated) {
@@ -400,7 +493,7 @@ export default function PremiosPage() {
     ? ((USER_POINTS - currentLevel.minPoints) / (nextLevel.minPoints - currentLevel.minPoints)) * 100
     : 100;
 
-  // Reel data — use businesses with feed images (deterministic views/likes)
+  // Reel data — use coverImage as fallback when feed is empty
   const REEL_CAPTIONS = [
     'Mira cómo preparamos nuestro producto estrella 🌟',
     'Detrás de escena del emprendimiento 💪',
@@ -411,11 +504,10 @@ export default function PremiosPage() {
   ];
 
   const reelData = businesses
-    .filter(b => b.feed && b.feed.length > 0)
-    .slice(0, 8)
+    .slice(0, 6)
     .map((b, i) => ({
       id: b.id,
-      image: b.feed[0],
+      image: (b.feed && b.feed.length > 0) ? b.feed[0] : b.coverImage,
       business: b.name,
       views: b.reviewCount * 23 + 500,
       likes: Math.round(b.trustScore * 3 + 20),
@@ -432,22 +524,48 @@ export default function PremiosPage() {
   // Demo earned badges
   const DEMO_EARNED = ['verificado', 'cofre-piloto'];
 
+  // Gala teaser nominees — pick top 3 by trust
+  const galaTeaserNominees = [...businesses]
+    .sort((a, b) => b.trustScore - a.trustScore)
+    .slice(0, 3);
+
   return (
     <div className="min-h-screen">
 
       {/* ═══════════════════════════════════════════════════════
-          1. HERO EDITORIAL
+          1. HERO / BANNER PRINCIPAL
           ═══════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden py-20 md:py-28">
         {/* Gradient background */}
         <div className="absolute inset-0 hero-gradient opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
+        {/* Decorative background image */}
+        <div className="absolute right-0 bottom-0 h-full max-w-[45%] object-contain opacity-20 mix-blend-overlay pointer-events-none md:block hidden">
+          <SafeImage
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80"
+            alt="Celebration"
+            fill
+            className="object-contain object-right-bottom"
+            sizes="45vw"
+          />
+        </div>
+        {/* Mobile: lower opacity */}
+        <div className="absolute right-0 bottom-0 h-full max-w-[45%] object-contain opacity-10 mix-blend-overlay pointer-events-none md:hidden">
+          <SafeImage
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80"
+            alt="Celebration"
+            fill
+            className="object-contain object-right-bottom"
+            sizes="80vw"
+          />
+        </div>
+
         {/* Confetti */}
         <ConfettiRain />
         <SparkleEffect />
 
-        <div className="container mx-auto px-4 text-center relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -488,87 +606,96 @@ export default function PremiosPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          2. STORIES FEED
+          2. HISTORIAS DE EMPRENDEDORES
           ═══════════════════════════════════════════════════════ */}
       <section className="py-8">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 mb-4">
             <Flame className="h-5 w-5 text-orange-500" />
             <h2 className="text-lg font-bold">Historias de emprendedores</h2>
             <Badge variant="secondary" className="text-xs ml-1">EN VIVO</Badge>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
-            {storySubjects.map((biz, i) => (
-              <motion.div
-                key={biz.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="snap-start shrink-0 w-28 sm:w-32"
-              >
-                <div className="relative aspect-[9/16] rounded-2xl overflow-hidden group cursor-pointer shadow-md">
-                  {biz.coverImage ? (
-                    <Image
-                      src={biz.coverImage}
-                      alt={biz.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="128px"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-azul-500 to-violeta-600" />
-                  )}
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          {/* Scrollable carousel with fade indicators */}
+          <div className="relative">
+            {/* Left fade */}
+            <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+            {/* Right fade */}
+            <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-                  {/* Ring indicator */}
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-violeta-600 p-0.5">
-                      <Avatar className="w-full h-full border-2 border-black/50">
-                        <AvatarFallback className="bg-teal-600 text-white text-[10px] font-bold">
-                          {biz.logo || biz.name.substring(0, 2).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
+            <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-2">
+              {storySubjects.map((biz, i) => (
+                <motion.div
+                  key={biz.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className="snap-start shrink-0 w-28 sm:w-32"
+                >
+                  <div className="relative aspect-[9/16] rounded-2xl overflow-hidden group cursor-pointer shadow-md">
+                    {biz.coverImage ? (
+                      <SafeImage
+                        src={biz.coverImage}
+                        alt={biz.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        sizes="128px"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-teal-500 to-amber-500" />
+                    )}
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                    {/* Ring indicator */}
+                    <div className="absolute top-2 left-1/2 -translate-x-1/2">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-pink-500 to-teal-600 p-0.5">
+                        <Avatar className="w-full h-full border-2 border-black/50">
+                          <AvatarFallback className="bg-teal-600 text-white text-[10px] font-bold">
+                            {biz.logo || biz.name.substring(0, 2).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                      </div>
+                    </div>
+
+                    {/* Bottom info */}
+                    <div className="absolute bottom-0 left-0 right-0 p-2">
+                      <p className="text-white text-[11px] font-bold truncate">{biz.owner.split(' ').slice(0, 2).join(' ')}</p>
+                      <p className="text-white/70 text-[9px] truncate">{biz.category}</p>
+                      <div className="mt-1.5 w-full py-1 rounded-full bg-white/20 backdrop-blur-sm text-center text-white text-[10px] font-medium group-hover:bg-white/30 transition-colors">
+                        Ver historia
+                      </div>
                     </div>
                   </div>
-
-                  {/* Bottom info */}
-                  <div className="absolute bottom-0 left-0 right-0 p-2">
-                    <p className="text-white text-[11px] font-bold truncate">{biz.owner.split(' ').slice(0, 2).join(' ')}</p>
-                    <p className="text-white/70 text-[9px] truncate">{biz.category}</p>
-                    <div className="mt-1.5 w-full py-1 rounded-full bg-white/20 backdrop-blur-sm text-center text-white text-[10px] font-medium group-hover:bg-white/30 transition-colors">
-                      Ver historia
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          2B. EN TENDENCIA — Reels Horizontal Scroll
+          3. EN TENDENCIA — Reels Grid
           ═══════════════════════════════════════════════════════ */}
       <section className="py-8 bg-muted/20">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-2 mb-4"
+            className="flex items-center gap-2 mb-6"
           >
             <Flame className="h-6 w-6 text-red-500" />
-            <h2 className="text-xl font-black">En tendencia en SOCIAL FINDER</h2>
+            <h2 className="text-xl font-black">En tendencia</h2>
             <Badge className="bg-red-500 text-white border-0 text-xs gap-1">
               <Flame className="h-2.5 w-2.5" />
               HOT
             </Badge>
           </motion.div>
 
-          <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
+          {/* Desktop: centered grid of 6 cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {reelData.slice(0, 6).map((reel, i) => (
               <motion.div
                 key={reel.id}
@@ -576,15 +703,14 @@ export default function PremiosPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="snap-start shrink-0 w-40 sm:w-44"
               >
                 <div className="relative aspect-[9/16] rounded-2xl overflow-hidden group cursor-pointer shadow-lg hover:shadow-xl transition-shadow">
-                  <Image
+                  <SafeImage
                     src={reel.image}
                     alt={reel.business}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    sizes="176px"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                   />
                   {/* Dark gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -601,7 +727,7 @@ export default function PremiosPage() {
 
                   {/* Reel badge top-right */}
                   <div className="absolute top-2 right-2">
-                    <Badge className="bg-violeta-600/80 text-white border-0 text-[9px] backdrop-blur-sm">
+                    <Badge className="bg-teal-600/80 text-white border-0 text-[9px] backdrop-blur-sm">
                       Reel
                     </Badge>
                   </div>
@@ -650,13 +776,98 @@ export default function PremiosPage() {
         </div>
       </section>
 
-      <Separator className="container mx-auto" />
+      {/* ═══════════════════════════════════════════════════════
+          3B. GALA TEASER (after En Tendencia, before Rankings)
+          ═══════════════════════════════════════════════════════ */}
+      <section className="py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <Card className="overflow-hidden border-amber-300/50 dark:border-amber-700/30 shadow-lg">
+              <div className="grid md:grid-cols-[1fr_1.5fr]">
+                {/* Left: Event image */}
+                <div className="relative min-h-[200px] md:min-h-[240px]">
+                  <SafeImage
+                    src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80"
+                    alt="Gala SOCIAL FINDER"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <Badge className="bg-amber-500/90 text-white border-0 text-xs mb-2">
+                      <Crown className="h-3 w-3 mr-1" />
+                      Evento exclusivo
+                    </Badge>
+                    <h3 className="text-white text-lg font-black">Gala Cartagena 2026</h3>
+                  </div>
+                </div>
+                {/* Right: Content */}
+                <div className="p-6 md:p-8 flex flex-col justify-center bg-gradient-to-br from-amber-50/50 to-orange-50/50 dark:from-amber-950/20 dark:to-orange-950/20">
+                  <h3 className="text-xl font-black mb-2">
+                    Nominados destacados
+                  </h3>
+                  {/* 3 avatar circles */}
+                  <div className="flex items-center gap-3 mb-4">
+                    {galaTeaserNominees.map((nom, i) => (
+                      <div key={nom.id} className="flex flex-col items-center gap-1">
+                        <div className="relative">
+                          <Avatar className={cn(
+                            'ring-2',
+                            i === 0 ? 'w-12 h-12 ring-amber-400' :
+                            i === 1 ? 'w-10 h-10 ring-slate-400' :
+                            'w-9 h-9 ring-orange-400'
+                          )}>
+                            <AvatarFallback className={cn(
+                              'font-bold text-xs',
+                              i === 0 ? 'bg-gradient-to-br from-yellow-400 to-amber-500 text-white' :
+                              i === 1 ? 'bg-gradient-to-br from-slate-300 to-slate-400 text-white' :
+                              'bg-gradient-to-br from-amber-600 to-orange-700 text-white'
+                            )}>
+                              {nom.logo || nom.name.substring(0, 2).toUpperCase()}
+                            </AvatarFallback>
+                          </Avatar>
+                          {i === 0 && <span className="absolute -top-1 -right-1 text-sm">👑</span>}
+                        </div>
+                        <span className="text-[10px] font-semibold truncate max-w-[64px]">{nom.name.split(' ')[0]}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    La noche donde los emprendedores más confiables brillan. ¡Vota por tus favoritos! 🎭✨
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link href="#gala-section">
+                      <Button size="sm" className="bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:opacity-90 gap-1.5">
+                        <Crown className="h-3.5 w-3.5" />
+                        Nominar negocio
+                      </Button>
+                    </Link>
+                    <Link href="#gala-section">
+                      <Button variant="outline" size="sm" className="gap-1.5 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300">
+                        Ver categorías
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      <Separator className="max-w-7xl mx-auto" />
 
       {/* ═══════════════════════════════════════════════════════
-          3. RANKINGS
+          4. RANKINGS — TOP CONFIANZA / TRUST SCORE (Integrated Card)
           ═══════════════════════════════════════════════════════ */}
       <section className="py-12">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -669,58 +880,66 @@ export default function PremiosPage() {
             <p className="text-muted-foreground">Los mejores emprendedores, por mérito propio</p>
           </motion.div>
 
-          {/* ── Top Confianza ── */}
-          <div className="mb-12">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-azul-500 to-violeta-600 flex items-center justify-center">
-                <ShieldCheck className="h-4 w-4 text-white" />
-              </div>
-              <h3 className="text-xl font-bold">Top Confianza</h3>
-              <Badge variant="secondary" className="text-xs">Trust Score</Badge>
-            </div>
+          {/* Top Confianza — Integrated ranking card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <Card className="overflow-hidden border-teal-200 dark:border-teal-800/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center">
+                    <ShieldCheck className="h-4 w-4 text-white" />
+                  </div>
+                  Top Confianza
+                  <Badge variant="secondary" className="text-xs">Trust Score</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {/* Podium for top 3 */}
+                <div className="flex items-end justify-center gap-3 mb-6">
+                  {topConfianza.slice(0, 3).map((biz, rank) => (
+                    <PodiumItem
+                      key={biz.id}
+                      business={biz}
+                      rank={rank}
+                      metric={`${biz.trustScore}%`}
+                      metricLabel="trust score"
+                    />
+                  ))}
+                </div>
 
-            {/* Podium for top 3 */}
-            <div className="flex items-end justify-center gap-3 mb-6">
-              {topConfianza.slice(0, 3).map((biz, rank) => (
-                <PodiumItem
-                  key={biz.id}
-                  business={biz}
-                  rank={rank}
-                  metric={`${biz.trustScore}%`}
-                  metricLabel="trust score"
-                />
-              ))}
-            </div>
-
-            {/* 4th and 5th */}
-            <div className="max-w-md mx-auto space-y-2">
-              {topConfianza.slice(3, 5).map((biz, i) => (
-                <motion.div
-                  key={biz.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Card className="hover:shadow-sm transition-smooth">
-                    <CardContent className="p-3 flex items-center gap-3">
-                      <span className="text-sm font-bold text-muted-foreground w-6 text-center">{i + 4}</span>
-                      <Avatar className="h-8 w-8">
-                        <AvatarFallback className="bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold text-xs">
-                          {biz.logo || biz.name.substring(0, 2).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold truncate">{biz.name}</p>
-                        <p className="text-xs text-muted-foreground">{biz.category} · {biz.city}</p>
+                {/* 4th and 5th — compact list */}
+                <div className="max-w-md mx-auto space-y-2">
+                  {topConfianza.slice(3, 5).map((biz, i) => (
+                    <motion.div
+                      key={biz.id}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.1 }}
+                    >
+                      <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                        <span className="text-sm font-bold text-muted-foreground w-6 text-center">{i + 4}</span>
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback className="bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold text-xs">
+                            {biz.logo || biz.name.substring(0, 2).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold truncate">{biz.name}</p>
+                          <p className="text-xs text-muted-foreground">{biz.category} · {biz.city}</p>
+                        </div>
+                        <span className="text-sm font-bold text-teal-600 dark:text-teal-400">{biz.trustScore}%</span>
                       </div>
-                      <span className="text-sm font-bold text-teal-600 dark:text-teal-400">{biz.trustScore}%</span>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
 
           {/* ── Other Rankings (grid) ── */}
           <div className="grid md:grid-cols-3 gap-6">
@@ -733,7 +952,7 @@ export default function PremiosPage() {
               <Card className="h-full border-green-200 dark:border-green-900/30">
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-verde-500 to-verde-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
                       <TrendingUp className="h-3.5 w-3.5 text-white" />
                     </div>
                     Top Ventas Demo
@@ -753,12 +972,12 @@ export default function PremiosPage() {
                         {i + 1}
                       </span>
                       <Avatar className="h-6 w-6">
-                        <AvatarFallback className="text-[9px] font-bold bg-verde-50 text-verde-700 dark:bg-verde-900/30 dark:text-verde-300">
+                        <AvatarFallback className="text-[9px] font-bold bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300">
                           {biz.logo || biz.name.substring(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <span className="text-xs truncate flex-1">{biz.name}</span>
-                      <span className="text-xs font-bold text-verde-600 dark:text-verde-400">{biz.reviewCount}</span>
+                      <span className="text-xs font-bold text-green-600 dark:text-green-400">{biz.reviewCount}</span>
                     </div>
                   ))}
                 </CardContent>
@@ -775,7 +994,7 @@ export default function PremiosPage() {
               <Card className="h-full border-amber-200 dark:border-amber-900/30">
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-oro-500 to-oro-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
                       <Zap className="h-3.5 w-3.5 text-white" />
                     </div>
                     Mejor Respuesta
@@ -795,7 +1014,7 @@ export default function PremiosPage() {
                         {i + 1}
                       </span>
                       <Avatar className="h-6 w-6">
-                        <AvatarFallback className="text-[9px] font-bold bg-oro-50 text-oro-600 dark:bg-oro-900/30 dark:text-oro-400">
+                        <AvatarFallback className="text-[9px] font-bold bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
                           {biz.logo || biz.name.substring(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
@@ -814,10 +1033,10 @@ export default function PremiosPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="h-full border-violet-200 dark:border-violeta-700/30">
+              <Card className="h-full border-violet-200 dark:border-violet-700/30">
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violeta-500 to-violeta-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-violet-600 flex items-center justify-center">
                       <Rocket className="h-3.5 w-3.5 text-white" />
                     </div>
                     Negocio Revelación
@@ -837,12 +1056,12 @@ export default function PremiosPage() {
                         {i + 1}
                       </span>
                       <Avatar className="h-6 w-6">
-                        <AvatarFallback className="text-[9px] font-bold bg-violeta-50 text-violeta-600 dark:bg-violeta-900/30 dark:text-violeta-300">
+                        <AvatarFallback className="text-[9px] font-bold bg-violet-50 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300">
                           {biz.logo || biz.name.substring(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <span className="text-xs truncate flex-1">{biz.name}</span>
-                      <span className="text-xs font-bold text-violeta-600 dark:text-violeta-400">{biz.trustScore}%</span>
+                      <span className="text-xs font-bold text-violet-600 dark:text-violet-400">{biz.trustScore}%</span>
                     </div>
                   ))}
                 </CardContent>
@@ -850,7 +1069,7 @@ export default function PremiosPage() {
             </motion.div>
           </div>
 
-          {/* ── Emprendedor de la Semana ── */}
+          {/* ── Emprendedor de la Semana ── (Editorial layout) */}
           {emprendedorSemana && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -858,63 +1077,72 @@ export default function PremiosPage() {
               viewport={{ once: true }}
               className="mt-10"
             >
-              <Card className="overflow-hidden border-amber-300 dark:border-amber-700/50 shadow-oro">
-                <div className="relative">
-                  <div className="absolute inset-0 gold-gradient opacity-10" />
-                  <CardContent className="p-6 relative">
-                    <div className="flex items-center gap-2 mb-4">
-                      <Crown className="h-5 w-5 text-amber-500" />
-                      <h3 className="text-lg font-bold">Emprendedor de la Semana</h3>
-                      <Badge className="bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border-0 text-xs">
-                        ⭐ Destacado
+              <Card className="overflow-hidden border-amber-300 dark:border-amber-700/50 p-0">
+                <div className="grid md:grid-cols-[280px_1fr]">
+                  {/* Left: large image */}
+                  <div className="relative min-h-[220px] md:min-h-full">
+                    {emprendedorSemana.coverImage ? (
+                      <SafeImage
+                        src={emprendedorSemana.coverImage}
+                        alt={emprendedorSemana.name}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 280px"
+                      />
+                    ) : (
+                      <div className="w-full h-full min-h-[220px] bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <span className="text-white font-bold text-4xl">
+                          {emprendedorSemana.logo}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    {/* Crown overlay */}
+                    <div className="absolute top-3 left-3 text-3xl">👑</div>
+                    <div className="absolute bottom-3 left-3">
+                      <Badge className="bg-amber-500/90 text-white border-0 text-xs">
+                        <Crown className="h-3 w-3 mr-1" />
+                        Emprendedor de la Semana
                       </Badge>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-center gap-6">
-                      <div className="relative">
-                        <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-amber-300/50 shadow-lg">
-                          {emprendedorSemana.coverImage ? (
-                            <Image
-                              src={emprendedorSemana.coverImage}
-                              alt={emprendedorSemana.name}
-                              width={96}
-                              height={96}
-                              className="object-cover w-full h-full"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
-                              <span className="text-white font-bold text-2xl">
-                                {emprendedorSemana.logo}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        <div className="absolute -top-2 -right-2 text-2xl">👑</div>
-                      </div>
-                      <div className="flex-1 text-center sm:text-left">
-                        <h4 className="text-xl font-black">{emprendedorSemana.name}</h4>
-                        <p className="text-muted-foreground text-sm">
-                          {emprendedorSemana.owner} · {emprendedorSemana.category} · {emprendedorSemana.city}
-                        </p>
-                        <p className="text-sm mt-2 text-muted-foreground italic">
-                          &quot;{emprendedorSemana.shortDescription}&quot;
-                        </p>
-                        <div className="flex flex-wrap gap-3 mt-3 justify-center sm:justify-start">
-                          <span className="text-sm font-bold text-teal-600 dark:text-teal-400">
-                            🛡️ {emprendedorSemana.trustScore}% confianza
-                          </span>
-                          <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
-                            ⭐ {emprendedorSemana.rating} rating
-                          </span>
-                          <span className="text-sm font-bold text-verde-600 dark:text-verde-400">
-                            📊 {emprendedorSemana.reviewCount} reseñas
-                          </span>
-                          <Badge className="bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-0 text-xs">
-                            COFRE Activo
-                          </Badge>
-                        </div>
-                      </div>
+                  </div>
+                  {/* Right: content */}
+                  <div className="p-6 md:p-8 bg-gradient-to-br from-amber-50/50 to-orange-50/50 dark:from-amber-950/20 dark:to-orange-950/20">
+                    <h4 className="text-2xl font-black mb-1">{emprendedorSemana.name}</h4>
+                    <p className="text-muted-foreground text-sm mb-3">
+                      {emprendedorSemana.owner} · {emprendedorSemana.category} · {emprendedorSemana.city}
+                    </p>
+                    <p className="text-sm text-muted-foreground italic mb-4 border-l-2 border-amber-400 pl-3">
+                      &quot;{emprendedorSemana.shortDescription}&quot;
+                    </p>
+                    <div className="flex flex-wrap gap-3 mb-5">
+                      <span className="text-sm font-bold text-teal-600 dark:text-teal-400">
+                        🛡️ {emprendedorSemana.trustScore}% confianza
+                      </span>
+                      <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
+                        ⭐ {emprendedorSemana.rating} rating
+                      </span>
+                      <span className="text-sm font-bold text-green-600 dark:text-green-400">
+                        📊 {emprendedorSemana.reviewCount} reseñas
+                      </span>
+                      <Badge className="bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-0 text-xs">
+                        COFRE Activo
+                      </Badge>
                     </div>
-                  </CardContent>
+                    <div className="flex flex-wrap gap-3">
+                      <Link href={`/negocio/${emprendedorSemana.slug || emprendedorSemana.id}`}>
+                        <Button size="sm" className="bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:opacity-90 gap-1.5">
+                          <ChevronRight className="h-3.5 w-3.5" />
+                          Ver perfil
+                        </Button>
+                      </Link>
+                      <Link href={`/negocio/${emprendedorSemana.slug || emprendedorSemana.id}`}>
+                        <Button variant="outline" size="sm" className="gap-1.5 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300">
+                          Ver historia
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </Card>
             </motion.div>
@@ -923,95 +1151,117 @@ export default function PremiosPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          3B. NOTICIAS DE LA COMUNIDAD
+          5. NOTICIAS DE LA COMUNIDAD (Editorial with photos)
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
+      <section className="py-12 bg-muted/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-8"
+            className="flex items-center gap-2 mb-8"
           >
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Newspaper className="h-6 w-6 text-azul-600 dark:text-azul-400" />
-              <h2 className="text-2xl sm:text-3xl font-black">Noticias de la comunidad</h2>
-            </div>
-            <p className="text-muted-foreground">Lo último en el ecosistema emprendedor de SOCIAL FINDER</p>
+            <Newspaper className="h-6 w-6 text-teal-600 dark:text-teal-400" />
+            <h2 className="text-2xl sm:text-3xl font-black">Noticias de la comunidad</h2>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
-            {[
-              {
-                headline: 'Sabor Cartagena supera 100 clientes en COFRE piloto',
-                category: 'COFRE',
-                categoryColor: 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300',
-                description: 'El restaurante cartagenero alcanzó un hito histórico al completar más de 100 transacciones seguras con el sistema COFRE, demostrando la confianza del modelo.',
-                date: '4 Mar 2026',
-              },
-              {
-                headline: 'Crecimiento del 45% en nuevos negocios registrados',
-                category: 'Crecimiento',
-                categoryColor: 'bg-verde-100 text-verde-700 dark:bg-verde-900/30 dark:text-verde-300',
-                description: 'Durante febrero, la plataforma registró un incremento significativo de emprendedores que se suman a la comunidad de confianza en Cartagena.',
-                date: '2 Mar 2026',
-              },
-              {
-                headline: 'Comunidad SUPERADORAS lanza programa de mentoría',
-                category: 'Comunidad',
-                categoryColor: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
-                description: 'Las emprendedoras del sector belleza inician un ciclo de mentorías gratuitas para nuevas emprendedoras en la plataforma SOCIAL FINDER.',
-                date: '28 Feb 2026',
-              },
-              {
-                headline: 'Gala SOCIAL FINDER anuncia categorías 2026',
-                category: 'Evento',
-                categoryColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
-                description: 'Se confirman 5 categorías para la primera gala anual que celebrará a los emprendedores más confiables de la ciudad.',
-                date: '25 Feb 2026',
-              },
-            ].map((news, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer group">
-                  <CardContent className="p-4 flex flex-col h-full">
+          <div className="grid lg:grid-cols-[1.2fr_1fr] gap-4">
+            {/* Left: Main news (large card with 16:9 image) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <Card className="overflow-hidden h-full group cursor-pointer hover:shadow-lg transition-shadow">
+                <div className="relative aspect-[16/9]">
+                  <SafeImage
+                    src={NEWS_DATA[0].image}
+                    alt={NEWS_DATA[0].headline}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
                     <div className="flex items-center gap-2 mb-2">
-                      <Badge className={cn('border-0 text-[10px]', news.categoryColor)}>
-                        {news.category}
+                      <Badge className={cn('border-0 text-[10px]', NEWS_DATA[0].categoryColor)}>
+                        {NEWS_DATA[0].category}
                       </Badge>
-                      <span className="text-[10px] text-muted-foreground">{news.date}</span>
+                      <span className="text-[10px] text-white/70">{NEWS_DATA[0].date}</span>
                     </div>
-                    <h3 className="text-sm font-bold leading-snug mb-2 group-hover:text-azul-600 dark:group-hover:text-azul-400 transition-colors line-clamp-2">
-                      {news.headline}
+                    <h3 className="text-white text-lg font-bold leading-snug line-clamp-2 mb-2">
+                      {NEWS_DATA[0].headline}
                     </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed flex-1 line-clamp-3">
-                      {news.description}
+                    <p className="text-white/80 text-xs line-clamp-2 mb-2">
+                      {NEWS_DATA[0].description}
                     </p>
-                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-border/50">
-                      <div className="w-4 h-4 rounded-full bg-gradient-to-br from-azul-500 to-violeta-600 flex items-center justify-center">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-4 h-4 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center">
                         <Newspaper className="h-2.5 w-2.5 text-white" />
                       </div>
-                      <span className="text-[10px] text-muted-foreground font-medium">SOCIAL FINDER News</span>
+                      <span className="text-[10px] text-white/70 font-medium">{NEWS_DATA[0].source}</span>
                     </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+
+            {/* Right: 3 compact news with thumbnails */}
+            <div className="flex flex-col gap-3">
+              {NEWS_DATA.slice(1).map((news, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  <Card className="overflow-hidden cursor-pointer group hover:shadow-md transition-shadow h-full">
+                    <div className="flex">
+                      {/* Thumbnail */}
+                      <div className="relative w-28 sm:w-36 shrink-0">
+                        <SafeImage
+                          src={news.image}
+                          alt={news.headline}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          sizes="144px"
+                        />
+                      </div>
+                      {/* Content */}
+                      <CardContent className="p-3 flex flex-col justify-center flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <Badge className={cn('border-0 text-[9px] px-1.5 py-0', news.categoryColor)}>
+                            {news.category}
+                          </Badge>
+                          <span className="text-[9px] text-muted-foreground">{news.date}</span>
+                        </div>
+                        <h3 className="text-xs font-bold leading-snug line-clamp-2 mb-1">
+                          {news.headline}
+                        </h3>
+                        <p className="text-[10px] text-muted-foreground line-clamp-2">
+                          {news.description}
+                        </p>
+                        <div className="flex items-center gap-1 mt-1.5">
+                          <div className="w-3 h-3 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center">
+                            <Newspaper className="h-1.5 w-1.5 text-white" />
+                          </div>
+                          <span className="text-[9px] text-muted-foreground font-medium">{news.source}</span>
+                        </div>
+                      </CardContent>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <Separator className="container mx-auto" />
-
       {/* ═══════════════════════════════════════════════════════
-          4. GALA SECTION
+          6. GALA SOCIAL FINDER (Full Section)
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 relative overflow-hidden">
+      <section id="gala-section" className="py-16 relative overflow-hidden">
         {/* Dark elegant background */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120] via-[#131c31] to-[#0B1120]" />
         <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -1019,7 +1269,7 @@ export default function PremiosPage() {
           backgroundSize: '60px 60px',
         }} />
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1063,7 +1313,7 @@ export default function PremiosPage() {
                           className={cn(
                             'cursor-pointer transition-all duration-200',
                             isVoted
-                              ? 'border-amber-400 bg-amber-500/10 shadow-oro'
+                              ? 'border-amber-400 bg-amber-500/10 shadow-lg'
                               : 'border-slate-700 bg-slate-800/50 hover:border-amber-500/50 hover:bg-slate-800'
                           )}
                           onClick={() => handleGalaVote(cat.id, nom.id)}
@@ -1126,329 +1376,251 @@ export default function PremiosPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          5. GAMIFICATION
+          7. GAMIFICATION (Compact tabbed interface)
           ═══════════════════════════════════════════════════════ */}
       <section className="py-12 bg-muted/30">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-10"
+            className="text-center mb-8"
           >
-            <h2 className="text-3xl sm:text-4xl font-black mb-2">
+            <h2 className="text-2xl sm:text-3xl font-black mb-2">
               Tu nivel de <span className="gradient-text-cofre">emprendedor</span> 🎮
             </h2>
-            <p className="text-muted-foreground">Completa misiones, gana puntos y sube de nivel</p>
+            <p className="text-muted-foreground text-sm">Completa misiones, gana puntos y sube de nivel</p>
           </motion.div>
 
-          {/* Level Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-lg mx-auto mb-8"
-          >
-            <Card className="border-teal-200 dark:border-teal-800 overflow-hidden">
-              <div className="h-2 bg-gradient-to-r from-amber-400 via-slate-400 to-cyan-400" />
-              <CardContent className="p-6">
-                {/* Current Level */}
-                <div className="flex items-center gap-4 mb-4">
-                  <motion.div
-                    className={cn('w-16 h-16 rounded-2xl flex items-center justify-center', currentLevel.bg)}
-                    animate={{ rotate: [0, 5, -5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                  >
-                    <span className="text-3xl">{currentLevel.emoji}</span>
-                  </motion.div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-2xl font-black">{currentLevel.name}</h3>
-                      <Badge className="bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-0">
-                        Nivel {LEVELS.indexOf(currentLevel) + 1}
-                      </Badge>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      {USER_POINTS} pts
-                      {nextLevel && ` → ${nextLevel.name} en ${nextLevel.minPoints - USER_POINTS} pts`}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Progress bar */}
-                {nextLevel && (
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs">
-                      <span className="text-muted-foreground">{currentLevel.name} ({currentLevel.minPoints})</span>
-                      <span className="font-bold text-teal-600 dark:text-teal-400">{Math.round(levelProgress)}%</span>
-                      <span className="text-muted-foreground">{nextLevel.name} ({nextLevel.minPoints})</span>
-                    </div>
-                    <Progress value={levelProgress} className="h-3" />
-                  </div>
-                )}
-                {!nextLevel && (
-                  <div className="text-center text-sm font-bold text-cyan-500 mt-2">
-                    💎 ¡Nivel máximo alcanzado!
-                  </div>
-                )}
-
-                {/* Level roadmap */}
-                <div className="flex gap-2 mt-4">
-                  {LEVELS.map((lvl, i) => (
-                    <button
-                      key={lvl.name}
-                      onClick={() => setActiveLevel(i)}
-                      className={cn(
-                        'flex-1 py-2 rounded-lg text-xs font-bold transition-all text-center',
-                        i <= LEVELS.indexOf(currentLevel)
-                          ? 'bg-gradient-to-br from-teal-500 to-verde-500 text-white shadow-teal'
-                          : 'bg-muted text-muted-foreground'
-                      )}
-                    >
-                      {lvl.emoji} {lvl.name}
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          {/* Missions */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto mb-8"
-          >
-            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Target className="h-5 w-5 text-verde-600" />
-              Misiones activas
-            </h3>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {MISSIONS.map((mission, i) => (
-                <motion.div
-                  key={mission.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <Card className={cn(
-                    'transition-all cursor-pointer hover:shadow-md',
-                    mission.done && 'border-verde-200 dark:border-verde-800/50 bg-verde-50/50 dark:bg-verde-900/10'
-                  )}>
-                    <CardContent className="p-3 flex items-center gap-3">
-                      <span className="text-xl">{mission.emoji}</span>
-                      <div className="flex-1 min-w-0">
-                        <p className={cn(
-                          'text-sm font-medium',
-                          mission.done && 'line-through text-muted-foreground'
-                        )}>
-                          {mission.label}
-                        </p>
-                        <p className="text-xs text-verde-600 dark:text-verde-400 font-bold">
-                          +{mission.points} pts
-                        </p>
-                      </div>
-                      {mission.done ? (
-                        <CheckCircle2 className="h-5 w-5 text-verde-500" />
-                      ) : (
-                        <div className="w-5 h-5 rounded-full border-2 border-muted-foreground/30" />
-                      )}
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Streaks */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-lg mx-auto"
-          >
-            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Flame className="h-5 w-5 text-orange-500" />
-              Rachas activas
-            </h3>
-            <div className="flex gap-3">
-              {STREAKS.map((streak, i) => (
-                <motion.div
-                  key={streak.days}
-                  initial={{ scale: 0.9 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+          <div className="max-w-2xl mx-auto">
+            {/* Tab buttons */}
+            <div className="flex gap-1 mb-4 bg-muted rounded-lg p-1">
+              {([
+                { key: 'nivel' as const, label: 'Nivel', emoji: '🥉' },
+                { key: 'misiones' as const, label: 'Misiones', emoji: '🎯' },
+                { key: 'rachas' as const, label: 'Rachas', emoji: '🔥' },
+              ]).map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveGamificationTab(tab.key)}
                   className={cn(
-                    'flex-1 p-3 rounded-xl text-center border transition-all',
-                    i === 0
-                      ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800/50 shadow-oro'
-                      : 'bg-card border-border'
+                    'flex-1 py-2 rounded-md text-sm font-bold transition-all text-center',
+                    activeGamificationTab === tab.key
+                      ? 'bg-white dark:bg-slate-800 shadow-sm text-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
-                  <div className="text-2xl">{streak.emoji}</div>
-                  <div className="text-xs font-bold mt-1">{streak.label}</div>
-                  {i === 0 && (
-                    <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 border-0 text-[10px] mt-1">
-                      Activa
-                    </Badge>
-                  )}
-                </motion.div>
+                  {tab.emoji} {tab.label}
+                </button>
               ))}
             </div>
-          </motion.div>
 
-          {/* Reto de la Semana */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto mt-8"
-          >
-            <Card className="border-amber-300 dark:border-amber-700/50 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-amber-400 via-red-500 to-amber-400" />
-              <CardContent className="p-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-red-500 flex items-center justify-center">
-                    <Trophy className="h-4 w-4 text-white" />
+            {/* Tab content */}
+            <Card className="overflow-hidden">
+              {/* Nivel tab */}
+              {activeGamificationTab === 'nivel' && (
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <motion.div
+                      className={cn('w-16 h-16 rounded-2xl flex items-center justify-center', currentLevel.bg)}
+                      animate={{ rotate: [0, 5, -5, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    >
+                      <span className="text-3xl">{currentLevel.emoji}</span>
+                    </motion.div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-2xl font-black">{currentLevel.name}</h3>
+                        <Badge className="bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300 border-0">
+                          Nivel {LEVELS.indexOf(currentLevel) + 1}
+                        </Badge>
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {USER_POINTS} pts
+                        {nextLevel && ` → ${nextLevel.name} en ${nextLevel.minPoints - USER_POINTS} pts`}
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-lg font-black">Reto de la Semana</h3>
-                  <Badge className="bg-red-500 text-white border-0 text-[10px]">ACTIVO</Badge>
-                </div>
 
-                <p className="text-sm font-semibold mb-1">
-                  Sube una foto de tu producto y etiqueta a @socialfinder
-                </p>
-                <p className="text-xs text-muted-foreground mb-4">
-                  Comparte en tus redes y muestra de lo que eres capaz. ¡La comunidad votará por el mejor contenido!
-                </p>
+                  {/* Progress bar */}
+                  {nextLevel && (
+                    <div className="space-y-1.5 mb-4">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">{currentLevel.name} ({currentLevel.minPoints})</span>
+                        <span className="font-bold text-teal-600 dark:text-teal-400">{Math.round(levelProgress)}%</span>
+                        <span className="text-muted-foreground">{nextLevel.name} ({nextLevel.minPoints})</span>
+                      </div>
+                      <Progress value={levelProgress} className="h-3" />
+                    </div>
+                  )}
+                  {!nextLevel && (
+                    <div className="text-center text-sm font-bold text-cyan-500 mt-2">
+                      💎 ¡Nivel máximo alcanzado!
+                    </div>
+                  )}
 
-                <div className="flex flex-wrap items-center gap-4 mb-4 text-xs">
-                  <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold">
-                    <Trophy className="h-3.5 w-3.5" />
-                    50 puntos + Badge exclusiva
+                  {/* Level roadmap */}
+                  <div className="flex gap-2">
+                    {LEVELS.map((lvl) => (
+                      <div
+                        key={lvl.name}
+                        className={cn(
+                          'flex-1 py-2 rounded-lg text-xs font-bold text-center',
+                          LEVELS.indexOf(lvl) <= LEVELS.indexOf(currentLevel)
+                            ? 'bg-gradient-to-br from-teal-500 to-green-500 text-white'
+                            : 'bg-muted text-muted-foreground'
+                        )}
+                      >
+                        {lvl.emoji} {lvl.name}
+                      </div>
+                    ))}
                   </div>
-                  <div className="flex items-center gap-1.5 text-muted-foreground">
-                    <Users className="h-3.5 w-3.5" />
-                    128 participantes
-                  </div>
-                  <div className="flex items-center gap-1.5 text-red-500 font-medium">
-                    <Timer className="h-3.5 w-3.5" />
-                    3 días restantes
-                  </div>
-                </div>
+                </CardContent>
+              )}
 
-                <Button
-                  onClick={() => toast.success('🎯 ¡Te inscribiste al reto!', {
-                    description: 'Sube tu foto antes de que termine la semana',
-                  })}
-                  className="w-full bg-gradient-to-r from-amber-500 to-red-500 text-white hover:opacity-90 gap-2 font-bold"
-                >
-                  <Trophy className="h-4 w-4" />
-                  Participar
-                </Button>
-              </CardContent>
+              {/* Misiones tab */}
+              {activeGamificationTab === 'misiones' && (
+                <CardContent className="p-4">
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {MISSIONS.map((mission) => (
+                      <div
+                        key={mission.id}
+                        className={cn(
+                          'flex items-center gap-3 p-3 rounded-lg transition-all',
+                          mission.done && 'bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800/50'
+                        )}
+                      >
+                        <span className="text-lg">{mission.emoji}</span>
+                        <div className="flex-1 min-w-0">
+                          <p className={cn(
+                            'text-sm font-medium',
+                            mission.done && 'line-through text-muted-foreground'
+                          )}>
+                            {mission.label}
+                          </p>
+                          <p className="text-xs text-green-600 dark:text-green-400 font-bold">
+                            +{mission.points} pts
+                          </p>
+                        </div>
+                        {mission.done ? (
+                          <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" />
+                        ) : (
+                          <div className="w-5 h-5 rounded-full border-2 border-muted-foreground/30 shrink-0" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              )}
+
+              {/* Rachas tab */}
+              {activeGamificationTab === 'rachas' && (
+                <CardContent className="p-4">
+                  <div className="flex gap-3">
+                    {STREAKS.map((streak, i) => (
+                      <motion.div
+                        key={streak.days}
+                        initial={{ scale: 0.9 }}
+                        whileInView={{ scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.1 }}
+                        className={cn(
+                          'flex-1 p-3 rounded-xl text-center border transition-all',
+                          i === 0
+                            ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800/50 shadow-sm'
+                            : 'bg-card border-border'
+                        )}
+                      >
+                        <div className="text-2xl">{streak.emoji}</div>
+                        <div className="text-xs font-bold mt-1">{streak.label}</div>
+                        {i === 0 && (
+                          <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 border-0 text-[10px] mt-1">
+                            Activa
+                          </Badge>
+                        )}
+                      </motion.div>
+                    ))}
+                  </div>
+                </CardContent>
+              )}
             </Card>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          6. REELS / TIKTOK MODULE
-          ═══════════════════════════════════════════════════════ */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-between mb-6"
-          >
-            <div className="flex items-center gap-2">
-              <Play className="h-5 w-5 text-violeta-600 dark:text-violeta-400" />
-              <h2 className="text-xl font-bold">Reels</h2>
-              <Badge variant="secondary" className="text-xs">Tendencia</Badge>
-            </div>
-          </motion.div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {reelData.map((reel, i) => (
-              <motion.div
-                key={reel.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="relative aspect-[9/16] rounded-2xl overflow-hidden group cursor-pointer shadow-md"
-              >
-                <Image
-                  src={reel.image}
-                  alt={reel.business}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-                {/* Trending badge */}
-                {reel.trending && (
-                  <div className="absolute top-2 left-2">
-                    <Badge className="bg-red-500 text-white border-0 text-[10px] gap-1">
-                      <Flame className="h-2.5 w-2.5" />
-                      Tendencia
-                    </Badge>
+            {/* Reto de la Semana — separate highlight card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mt-4"
+            >
+              <Card className="border-amber-300 dark:border-amber-700/50 overflow-hidden">
+                <div className="h-1.5 bg-gradient-to-r from-amber-400 via-red-500 to-amber-400" />
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-red-500 flex items-center justify-center">
+                      <Trophy className="h-3.5 w-3.5 text-white" />
+                    </div>
+                    <h3 className="text-sm font-black">Reto de la Semana</h3>
+                    <Badge className="bg-red-500 text-white border-0 text-[9px]">ACTIVO</Badge>
                   </div>
-                )}
 
-                {/* Play button */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/30 transition-colors"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
+                  <p className="text-xs font-semibold mb-1">
+                    Sube una foto de tu producto y etiqueta a @socialfinder
+                  </p>
+                  <p className="text-[11px] text-muted-foreground mb-3">
+                    Comparte en tus redes y muestra de lo que eres capaz. ¡La comunidad votará!
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 mb-3 text-[11px]">
+                    <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold">
+                      <Trophy className="h-3 w-3" />
+                      50 pts + Badge exclusiva
+                    </span>
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      <Users className="h-3 w-3" />
+                      128 participantes
+                    </span>
+                    <span className="flex items-center gap-1 text-red-500 font-medium">
+                      <Timer className="h-3 w-3" />
+                      3 días restantes
+                    </span>
+                  </div>
+
+                  <Button
+                    onClick={() => toast.success('🎯 ¡Te inscribiste al reto!', {
+                      description: 'Sube tu foto antes de que termine la semana',
+                    })}
+                    size="sm"
+                    className="w-full bg-gradient-to-r from-amber-500 to-red-500 text-white hover:opacity-90 gap-1.5 font-bold"
                   >
-                    <Play className="h-5 w-5 text-white fill-white" />
-                  </motion.div>
-                </div>
-
-                {/* Bottom info */}
-                <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <p className="text-white text-xs font-bold truncate">{reel.business}</p>
-                  <div className="flex items-center gap-3 mt-1">
-                    <span className="text-white/80 text-[10px] flex items-center gap-1">
-                      <Eye className="h-3 w-3" />
-                      {reel.views >= 1000 ? `${(reel.views / 1000).toFixed(1)}K` : reel.views}
-                    </span>
-                    <span className="text-white/80 text-[10px] flex items-center gap-1">
-                      <Heart className="h-3 w-3" />
-                      {reel.likes}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                    <Trophy className="h-3.5 w-3.5" />
+                    Participar
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          7. INSIGNIAS (Compact sub-section)
+          8. LOGROS E INSIGNIAS (compact sub-section)
           ═══════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-muted/30">
-        <div className="container mx-auto px-4">
+      <section className="py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-6"
           >
-            <h2 className="text-xl font-bold mb-1">Insignias de confianza 🏅</h2>
+            <h2 className="text-xl font-bold mb-1 flex items-center justify-center gap-2">
+              <Award className="h-5 w-5 text-amber-500" />
+              Logros e insignias
+            </h2>
             <p className="text-sm text-muted-foreground">Cada insignia suma puntos a tu trust score</p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 max-w-4xl mx-auto">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 max-w-3xl mx-auto">
             {BADGES.map((badge, i) => {
               const Icon = badge.icon;
               const isEarned = DEMO_EARNED.includes(badge.id);
@@ -1462,7 +1634,7 @@ export default function PremiosPage() {
                 >
                   <Card className={cn(
                     'text-center transition-all hover:shadow-md',
-                    isEarned && 'border-verde-200 dark:border-verde-800/50'
+                    isEarned && 'border-green-200 dark:border-green-800/50'
                   )}>
                     <CardContent className="p-3">
                       <div className={cn(
@@ -1471,15 +1643,15 @@ export default function PremiosPage() {
                       )}>
                         <Icon className={cn('h-5 w-5', badge.color)} />
                         {isEarned && (
-                          <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-verde-500 text-white flex items-center justify-center">
+                          <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-green-500 text-white flex items-center justify-center">
                             <CheckCircle2 className="h-2.5 w-2.5" />
                           </div>
                         )}
                       </div>
-                      <p className={cn('text-xs font-bold', badge.color)}>{badge.name}</p>
-                      <p className="text-[10px] text-muted-foreground mt-0.5">+{badge.trustImpact}% trust</p>
+                      <p className={cn('text-[10px] font-bold', badge.color)}>{badge.name}</p>
+                      <p className="text-[9px] text-muted-foreground mt-0.5">+{badge.trustImpact}% trust</p>
                       {isEarned && (
-                        <Badge className="bg-verde-100 text-verde-700 dark:bg-verde-900/30 dark:text-verde-300 border-0 text-[9px] mt-1">
+                        <Badge className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 border-0 text-[8px] mt-1">
                           Obtenida
                         </Badge>
                       )}
@@ -1493,10 +1665,10 @@ export default function PremiosPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════
-          8. CTA
+          9. CTA
           ═══════════════════════════════════════════════════════ */}
       <section className="py-16">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1516,7 +1688,7 @@ export default function PremiosPage() {
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <Link href="/registro">
-                <Button size="lg" className="hero-gradient text-white hover:opacity-90 gap-2 shadow-azul">
+                <Button size="lg" className="hero-gradient text-white hover:opacity-90 gap-2">
                   <Store className="h-4 w-4" />
                   Registrar mi negocio
                 </Button>
