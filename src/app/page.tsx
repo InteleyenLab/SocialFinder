@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   Search, Shield, TrendingUp, Users, ArrowRight, Star, MapPin,
@@ -100,6 +101,17 @@ export default function HomePage() {
           HERO
           ═══════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
+        {/* Transparent decorative background image */}
+        <div className="absolute inset-0 opacity-[0.12] mix-blend-overlay">
+          <Image
+            src="/hero-bg-social.png"
+            alt=""
+            fill
+            className="object-cover object-center"
+            sizes="100vw"
+            priority
+          />
+        </div>
         <div className="absolute inset-0 hero-gradient opacity-[0.06]" />
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-sf-violet/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-sf-teal/5 blur-3xl translate-y-1/2 -translate-x-1/3" />

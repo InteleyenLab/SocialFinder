@@ -30,7 +30,6 @@ import { cn } from '@/lib/utils';
    ═══════════════════════════════════════════════════════════ */
 const IMG = {
   hero: '/cofre/hero-entrepreneur.png',
-  heroBg: '/cofre/hero-bg-market.png',
   buyerPhone: '/cofre/buyer-phone.png',
   delivery: '/cofre/delivery.png',
   packing: '/cofre/packing-orders.png',
@@ -528,25 +527,13 @@ export default function COFREPage() {
           1. HERO EMOCIONAL
           ═══════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
-        {/* Background: gradient base */}
+        {/* Background: gradient + texture + image */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
-        {/* Decorative transparent marketplace background image */}
-        <div className="absolute inset-0 opacity-20 mix-blend-overlay">
-          <Image
-            src={IMG.heroBg}
-            alt=""
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-            priority
-          />
-        </div>
-        {/* Subtle cross texture overlay */}
-        <div className="absolute inset-0 opacity-[0.05]" style={{
+        <div className="absolute inset-0 opacity-[0.06]" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }} />
-        {/* Transparent entrepreneur image (right side) */}
-        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 lg:w-2/5 opacity-15 md:opacity-20">
+        {/* Transparent human image */}
+        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 lg:w-2/5 opacity-20 md:opacity-25">
           <Image
             src={IMG.hero}
             alt=""
@@ -558,8 +545,6 @@ export default function COFREPage() {
         {/* Glow effects */}
         <div className="absolute top-20 left-1/4 w-64 h-64 rounded-full bg-teal-500/10 blur-[100px]" />
         <div className="absolute bottom-10 right-1/4 w-48 h-48 rounded-full bg-amber-500/8 blur-[80px]" />
-        {/* Gradient fade at bottom for seamless transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white dark:from-[#0B1120] to-transparent" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
