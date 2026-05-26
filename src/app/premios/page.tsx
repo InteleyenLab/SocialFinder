@@ -374,6 +374,7 @@ function SafeImage({
   sizes,
   width,
   height,
+  priority,
 }: {
   src: string;
   alt: string;
@@ -382,13 +383,22 @@ function SafeImage({
   sizes?: string;
   width?: number;
   height?: number;
+  priority?: boolean;
 }) {
   const [error, setError] = useState(false);
 
+  // Extract initials from alt text for fallback
+  const initials = alt
+    .split(/\s+/)
+    .filter(w => w.length > 0)
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join('');
+
   if (error) {
     return (
-      <div className={cn('bg-gradient-to-br from-teal-400/30 to-amber-400/30 flex items-center justify-center', className)}>
-        <span className="text-2xl opacity-40">📷</span>
+      <div className={cn('bg-gradient-to-br from-teal-500/40 to-amber-500/40 flex items-center justify-center', className)}>
+        <span className="text-xl font-bold text-white/70 select-none">{initials || '?'}</span>
       </div>
     );
   }
@@ -400,6 +410,7 @@ function SafeImage({
       fill
       className={className}
       sizes={sizes}
+      priority={priority}
       onError={() => setError(true)}
     />
   ) : (
@@ -409,6 +420,7 @@ function SafeImage({
       width={width || 400}
       height={height || 300}
       className={className}
+      priority={priority}
       onError={() => setError(true)}
     />
   );
@@ -641,6 +653,7 @@ export default function PremiosPage() {
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                         sizes="128px"
+                        priority={i === 0}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-teal-500 to-amber-500" />
@@ -711,6 +724,7 @@ export default function PremiosPage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                    priority={i === 0}
                   />
                   {/* Dark gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -861,7 +875,9 @@ export default function PremiosPage() {
         </div>
       </section>
 
-      <Separator className="max-w-7xl mx-auto" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Separator />
+      </div>
 
       {/* ═══════════════════════════════════════════════════════
           4. RANKINGS — TOP CONFIANZA / TRUST SCORE (Integrated Card)

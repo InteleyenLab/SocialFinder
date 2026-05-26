@@ -107,7 +107,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; 2025-2026 SOCIAL FINDER. Todos los derechos reservados. Piloto Colombia.
+            &copy; 2025-2026 SOCIAL FINDER. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-4">
             <a

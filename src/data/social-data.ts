@@ -52,10 +52,10 @@ const CATEGORY_IMAGES: Record<string, string[]> = {
     'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80',
   ],
   hogar: [
-    'https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=800&q=80',
-    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80',
-    'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600&q=80',
-    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80',
+    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',
+    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80',
+    'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80',
+    'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80',
   ],
   salud: [
     'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80',
