@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import {
@@ -51,15 +52,15 @@ export function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-9 h-9 rounded-xl hero-gradient flex items-center justify-center shadow-md shadow-sf-blue/20 group-hover:shadow-lg group-hover:shadow-sf-blue/30 transition-shadow duration-300">
-              <span className="text-white font-extrabold text-sm tracking-tight">SF</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg leading-tight tracking-tight">
-                SOCIAL <span className="text-sf-blue">FINDER</span>
-              </span>
-            </div>
+          <Link href="/" className="flex items-center shrink-0 group">
+            <Image
+              src="/logo.png"
+              alt="Social Finder"
+              width={160}
+              height={40}
+              className="h-8 sm:h-9 w-auto rounded-md group-hover:scale-105 transition-transform duration-300"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}

@@ -2,6 +2,11 @@ import { create } from 'zustand';
 import type { Business, Review, User, COFRETransaction, Lead, Favorite } from '@/lib/types';
 import { BUSINESSES, REVIEWS, DEMO_USERS } from '@/data/mock-data';
 
+// Bump this version when making breaking changes to stored data format
+// to force localStorage invalidation and re-hydration from fresh defaults
+const STORE_VERSION = 3;
+const STORE_KEY = `sf_app_state_v${STORE_VERSION}`;
+
 interface AppState {
   // Data
   businesses: Business[];
@@ -51,7 +56,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   hydrate: () => {
     if (typeof window === 'undefined') return;
     try {
-      const stored = localStorage.getItem('sf_app_state');
+      const stored = localStorage.getItem(STORE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
         // Merge stored businesses with enriched defaults so new fields are always present
@@ -59,9 +64,15 @@ export const useAppStore = create<AppState>((set, get) => ({
         const businesses = BUSINESSES.map(enriched => {
           const stored = storedBiz.find((s: Business) => s.id === enriched.id);
           if (!stored) return enriched;
-          // Merge: stored values take priority, but always use enriched coverImage
-          // (stored coverImage may point to a missing local file like /images/b006-cover.png)
-          const { coverImage: _storedCover, ...rest } = stored as Business & { coverImage?: string };
+          // Merge: stored values take priority, but always use enriched image arrays
+          // (stored images may point to missing local files like /images/b006-cover.png)
+          const {
+            coverImage: _storedCover,
+            feed: _storedFeed,
+            posts: _storedPosts,
+            stories: _storedStories,
+            ...rest
+          } = stored as Business & { coverImage?: string; feed?: string[]; posts?: unknown[]; stories?: unknown[] };
           return { ...enriched, ...rest };
         });
         set({
@@ -194,7 +205,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 function persistState(state: AppState) {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem('sf_app_state', JSON.stringify({
+    localStorage.setItem(STORE_KEY, JSON.stringify({
       favorites: state.favorites,
       cofreTransactions: state.cofreTransactions,
       cofreLeads: state.cofreLeads,

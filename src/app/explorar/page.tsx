@@ -126,22 +126,22 @@ function CompactCard({ business }: { business: Business }) {
   return (
     <Card className="group overflow-hidden hover:shadow-lg transition-all duration-200 border-border/50 hover:-translate-y-0.5 rounded-lg !py-0 !gap-0">
       {/* Cover Image — flush with top edge, no padding */}
-      <div className="relative h-32 overflow-hidden bg-muted rounded-t-lg">
+      <div className="relative h-32 overflow-visible bg-muted rounded-t-lg">
         <Image
           src={business.coverImage}
           alt={business.name}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-t-lg"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
         {/* Dark overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-t-lg" />
 
         {/* Avatar overlay bottom-left */}
         <div className="absolute -bottom-4 left-2.5 z-10">
           <div className="h-9 w-9 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center">
             {business.avatarImage ? (
-              <Image src={business.avatarImage} alt={business.name} width={36} height={36} className="object-cover" />
+              <Image src={business.avatarImage} alt={business.name} width={36} height={36} className="object-cover h-full w-full" />
             ) : (
               <span className="text-xs font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
             )}
@@ -250,15 +250,15 @@ function PromotedCard({ business }: { business: Business }) {
   return (
     <Link href={`/negocio/${business.slug}`} className="shrink-0 w-56 sm:w-64 group">
       <Card className="overflow-hidden hover:shadow-xl transition-all duration-200 border-sf-blue/20 hover:border-sf-blue/40 !py-0 !gap-0 rounded-lg">
-        <div className="relative h-32 overflow-hidden bg-muted rounded-t-lg">
+        <div className="relative h-32 overflow-visible bg-muted rounded-t-lg">
           <Image
             src={business.coverImage}
             alt={business.name}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-t-lg"
             sizes="256px"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-t-lg" />
 
           {/* Promoted badge */}
           <Badge className="absolute top-1.5 left-1.5 bg-sf-blue/90 text-white text-[9px] gap-0.5 border-0 px-1.5 py-0 h-4.5 shadow-sm">
@@ -281,7 +281,7 @@ function PromotedCard({ business }: { business: Business }) {
           <div className="absolute -bottom-4 left-2.5 z-10">
             <div className="h-10 w-10 rounded-full border-2 border-white dark:border-card bg-muted overflow-hidden shadow-md flex items-center justify-center">
               {business.avatarImage ? (
-                <Image src={business.avatarImage} alt={business.name} width={40} height={40} className="object-cover" />
+                <Image src={business.avatarImage} alt={business.name} width={40} height={40} className="object-cover h-full w-full" />
               ) : (
                 <span className="text-xs font-bold text-muted-foreground">{business.logo.slice(0, 2)}</span>
               )}

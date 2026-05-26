@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAppStore } from '@/stores/app-store';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -124,13 +125,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6 animate-fade-in">
         {/* ── Brand Header ── */}
         <div className="text-center space-y-3">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl hero-gradient flex items-center justify-center shadow-azul transition-smooth group-hover:scale-105">
-              <span className="text-white font-bold text-lg tracking-tight">SF</span>
-            </div>
-            <span className="font-bold text-2xl tracking-tight">
-              SOCIAL <span className="text-sf-blue">FINDER</span>
-            </span>
+          <Link href="/" className="inline-flex items-center group">
+            <Image
+              src="/logo.png"
+              alt="Social Finder"
+              width={220}
+              height={56}
+              className="h-12 w-auto rounded-lg group-hover:scale-105 transition-transform duration-300"
+              priority
+            />
           </Link>
           <p className="text-muted-foreground text-sm">
             Ingresa a tu cuenta para continuar

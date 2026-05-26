@@ -114,3 +114,28 @@ Stage Summary:
 - **Card padding fixed**: Images now flush with card top edge (no white gap)
 - **Local image 404s fixed**: Removed 6 missing COVER_MAP entries, always use enriched coverImage
 - **All cards updated**: CompactCard, PromotedCard, AdCard, negocio related-business cards
+---
+Task ID: 1
+Agent: main
+Task: Integrate new logo and fix profile photo cutoff on business cards
+
+Work Log:
+- Copied uploaded logo "Logo comercial para Social Finder.png" to /public/logo.png
+- Updated header.tsx to use Next.js Image component with the new logo
+- Updated footer.tsx to use the new logo image
+- Updated login/page.tsx to use the new logo image
+- Updated registro/page.tsx to use the new logo image
+- Updated layout.tsx favicon from /logo.svg to /logo.png
+- Fixed circular profile photos being cut off in CompactCard and PromotedCard on explorar page by changing overflow-hidden to overflow-visible on the cover image container
+- Added rounded-t-lg to Image components to maintain rounded corners when overflow is visible
+- Added h-full w-full to avatar Image components for proper full-circle rendering
+- Fixed stale localStorage data causing 404s for /images/b00X-cover.png by:
+  1. Discarding feed/posts/stories arrays from stored data in addition to coverImage
+  2. Adding store version number (v3) to force localStorage invalidation
+- VLM verification confirmed: circular profile photos are now fully visible, logo is properly displayed, no broken images
+
+Stage Summary:
+- New logo integrated across header, footer, login, registration pages
+- Circular profile photos now fully visible (not cut off) on business cards
+- Store version bumped to v3 to invalidate stale localStorage data with broken image paths
+- Lint clean, all pages returning 200
