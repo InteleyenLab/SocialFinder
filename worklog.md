@@ -44,3 +44,28 @@ Stage Summary:
 - All legal copy issues fixed (no absolute protection promises)
 - Interactive COFRE simulator with localStorage persistence
 - Page compiles cleanly with no TypeScript/lint errors
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Add transparent background image to COFRE hero section per user request
+
+Work Log:
+- User uploaded a reference image (pasted_image_1779760351177.png) showing the SOCIAL FINDER landing page
+- Analyzed the uploaded image with VLM to understand the context
+- Generated a Colombian marketplace background image (hero-bg-market.png, 1344x768) with warm golden hour, teal/amber palette, atmospheric bokeh
+- Saved to /public/cofre/hero-bg-market.png
+- Added heroBg path to IMG constant in cofre/page.tsx
+- Integrated the marketplace image as a full-bleed transparent background in the hero:
+  - opacity-20 for subtlety
+  - mix-blend-overlay to blend with the gradient underneath
+  - priority loading for above-the-fold image
+  - Kept the entrepreneur image on the right side at reduced opacity (15-20%)
+  - Kept the cross texture overlay at reduced opacity (5%)
+  - Added bottom gradient fade for seamless transition to next section
+- No lint errors, compiles and renders successfully
+
+Stage Summary:
+- COFRE hero now has layered visual depth: gradient base → marketplace bg image (transparent) → cross texture → entrepreneur silhouette → glow effects → bottom fade
+- Hero background feels alive and Colombian, not flat/corporate
+- 14 total images now in /public/cofre/ directory
