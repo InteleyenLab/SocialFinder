@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useAppStore } from '@/stores/app-store';
 import { CITIES, CATEGORIES } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
@@ -913,15 +912,13 @@ export default function RegistroPage() {
       <div className="w-full max-w-lg space-y-6">
         {/* Brand Logo */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center">
-            <Image
-              src="/logo.png"
-              alt="Social Finder"
-              width={200}
-              height={52}
-              className="h-10 w-auto rounded-lg"
-              priority
-            />
+          <Link href="/" className="inline-flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg hero-gradient flex items-center justify-center">
+              <span className="text-white font-bold text-sm">SF</span>
+            </div>
+            <span className="font-bold text-2xl tracking-tight">
+              SOCIAL <span className="text-sf-blue">FINDER</span>
+            </span>
           </Link>
           {currentStep < 5 && (
             <p className="text-muted-foreground text-sm">

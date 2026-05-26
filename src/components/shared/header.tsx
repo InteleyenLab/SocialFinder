@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import {
   Search, Menu, X, Sun, Moon, LogOut, LayoutDashboard, Shield,
   ChevronDown, Home, CreditCard, Trophy, TrendingUp, Gem
@@ -32,7 +32,9 @@ const emptySubscribe = () => () => {};
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [headerSearch, setHeaderSearch] = useState('');
   // Track client-side mounting without useEffect
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -52,15 +54,15 @@ export function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0 group">
-            <Image
-              src="/logo.png"
-              alt="Social Finder"
-              width={160}
-              height={40}
-              className="h-8 sm:h-9 w-auto rounded-md group-hover:scale-105 transition-transform duration-300"
-              priority
-            />
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="w-9 h-9 rounded-xl hero-gradient flex items-center justify-center shadow-md shadow-sf-blue/20 group-hover:shadow-lg group-hover:shadow-sf-blue/30 transition-shadow duration-300">
+              <span className="text-white font-extrabold text-sm tracking-tight">SF</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-lg leading-tight tracking-tight">
+                SOCIAL <span className="text-sf-blue">FINDER</span>
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
@@ -102,20 +104,33 @@ export function Header() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            {/* Quick Search */}
-            <Link href="/explorar" className="hidden sm:flex">
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2 text-muted-foreground hover:text-foreground hover:border-sf-blue/30 transition-all duration-200"
+            {/* Functional Search Bar */}
+            <div className="hidden sm:flex items-center relative">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const q = headerSearch.trim();
+                  if (q) {
+                    router.push(`/explorar?q=${encodeURIComponent(q)}`);
+                  } else {
+                    router.push('/explorar');
+                  }
+                  setHeaderSearch('');
+                }}
+                className="flex items-center"
               >
-                <Search className="h-4 w-4" />
-                <span className="hidden md:inline">Explorar negocios</span>
-                <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-                  ⌘K
-                </kbd>
-              </Button>
-            </Link>
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Buscar negocios..."
+                    value={headerSearch}
+                    onChange={(e) => setHeaderSearch(e.target.value)}
+                    className="h-9 w-48 md:w-64 rounded-lg border border-input bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sf-blue/30 focus:border-sf-blue/50 transition-all duration-200"
+                  />
+                </div>
+              </form>
+            </div>
 
             {/* Theme Toggle */}
             {mounted && (

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, MapPin, Instagram } from "lucide-react";
 
 const FOOTER_LINKS = {
@@ -33,14 +32,13 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center mb-4 group">
-              <Image
-                src="/logo.png"
-                alt="Social Finder"
-                width={160}
-                height={40}
-                className="h-8 w-auto rounded-md group-hover:scale-105 transition-transform duration-300"
-              />
+            <Link href="/" className="flex items-center gap-2.5 mb-4 group">
+              <div className="w-9 h-9 rounded-xl hero-gradient flex items-center justify-center shadow-md shadow-sf-blue/20 group-hover:shadow-lg group-hover:shadow-sf-blue/30 transition-shadow duration-300">
+                <span className="text-white font-extrabold text-sm tracking-tight">SF</span>
+              </div>
+              <span className="font-bold text-lg tracking-tight">
+                SOCIAL <span className="text-sf-blue">FINDER</span>
+              </span>
             </Link>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed max-w-xs">
               Organizamos negocios que venden por redes sociales para que los encuentres, compares y contactes con más seguridad.

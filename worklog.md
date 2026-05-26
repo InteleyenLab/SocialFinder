@@ -139,3 +139,26 @@ Stage Summary:
 - Circular profile photos now fully visible (not cut off) on business cards
 - Store version bumped to v3 to invalidate stale localStorage data with broken image paths
 - Lint clean, all pages returning 200
+---
+Task ID: 2
+Agent: main
+Task: Revert logo and fix non-functional search bar
+
+Work Log:
+- Reverted logo in header.tsx back to original "SF" + "SOCIAL FINDER" text logo
+- Reverted logo in footer.tsx back to original text logo
+- Reverted logo in login/page.tsx back to original text logo
+- Reverted logo in registro/page.tsx back to original text logo
+- Reverted favicon in layout.tsx back to /logo.svg
+- Removed the Image import from header, footer, login, registro (no longer needed)
+- Replaced the fake search bar (Link to /explorar with ⌘K keyboard icon) with a real functional search input
+- New search bar: actual text input with Search icon, placeholder "Buscar negocios...", submits to /explorar?q=...
+- Removed ⌘K Mac keyboard icon completely
+- Added useRouter and headerSearch state to Header component
+- VLM verification confirmed: text logo restored, functional search input present, no ⌘K icons
+
+Stage Summary:
+- Logo fully reverted to original "SF" + "SOCIAL FINDER" text across all pages
+- Search bar is now a functional input field where users can type and search
+- ⌘K Mac keyboard icon removed
+- Lint clean, all pages returning 200

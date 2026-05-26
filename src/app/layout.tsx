@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "confianza",
   ],
   icons: {
-    icon: "/logo.png",
+    icon: "/logo.svg",
   },
 };
 
