@@ -327,7 +327,7 @@ export default function InvertirPage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/60 text-white hover:bg-white/20 hover:border-white/80 font-semibold text-base px-8 h-12 backdrop-blur-sm"
+                className="bg-transparent border-white/60 text-white hover:bg-white/20 hover:text-white hover:border-white/80 font-semibold text-base px-8 h-12 backdrop-blur-sm"
                 onClick={() =>
                   document.getElementById('roadmap-90')?.scrollIntoView({ behavior: 'smooth' })
                 }
@@ -353,11 +353,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-12"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                1
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Invertir en infraestructura comercial social
             </motion.h2>
@@ -444,11 +439,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-12"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                2
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Primer piloto: Colombia
             </motion.h2>
@@ -605,11 +595,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-12"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                3
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Dónde entra un inversionista
             </motion.h2>
@@ -724,11 +709,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-12"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                4
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Uso de recursos
             </motion.h2>
@@ -804,11 +784,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-12"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                5
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Roadmap 90 días
             </motion.h2>
@@ -879,11 +854,6 @@ export default function InvertirPage() {
             variants={staggerContainer}
             className="text-center mb-10"
           >
-            <motion.div variants={fadeInUp}>
-              <Badge variant="outline" className="mb-4 text-sf-blue border-sf-blue/30">
-                6
-              </Badge>
-            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-2xl sm:text-3xl font-bold mb-4">
               Agenda una conversación
             </motion.h2>

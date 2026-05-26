@@ -162,3 +162,23 @@ Stage Summary:
 - Search bar is now a functional input field where users can type and search
 - ⌘K Mac keyboard icon removed
 - Lint clean, all pages returning 200
+---
+Task ID: 4
+Agent: main
+Task: Remove price references, fix white button, remove numbering, remove COFRE warning
+
+Work Log:
+- Analyzed 4 uploaded screenshots with VLM to understand each issue
+- Issue 1: "Piloto MVP · Precios referenciales · Durante esta etapa no se realizan cobros" banner on /planes page — removed entire section and cleaned up unused Info import
+- Issue 2: "Ver roadmap 90 días" button on /invertir page was invisible — root cause: `variant="outline"` sets `bg-background` (white) while className adds `text-white`, creating white-on-white invisible text. Fixed by adding `bg-transparent hover:text-white` to the className
+- Issue 3: Numbered badges (1-6) on /invertir page blocks — removed all 6 Badge elements with numbers from section headers
+- Issue 4: "Piloto MVP · El flujo COFRE es una simulación funcional para validación" banner on /cofre page — removed entire section
+- Lint passes with zero errors
+- All pages compile and serve correctly (verified dev.log)
+
+Stage Summary:
+- Price references banner removed from /planes page
+- Button visibility fixed on /invertir hero (bg-transparent override for outline variant)
+- Block numbering (1-6) removed from /invertir page sections
+- COFRE flow simulation warning removed from /cofre page
+- Lint clean, all pages returning 200

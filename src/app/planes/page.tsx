@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   Check, X, Shield, Star, Zap, Crown, ArrowRight, Lock,
   MessageSquare, Store, Users, AlertTriangle, Sparkles,
-  BadgeCheck, TrendingUp, BarChart3, Headphones, Eye, Info
+  BadgeCheck, TrendingUp, BarChart3, Headphones, Eye
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -207,22 +207,6 @@ export default function PlanesPage() {
             </div>
           </motion.div>
         </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          MVP NO-COBRO NOTICE
-          ═══════════════════════════════════════════════════════ */}
-      <section className="container mx-auto px-4 -mt-2 mb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.4 }}
-        >
-          <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">
-            <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-            <p className="text-[11px] leading-relaxed text-muted-foreground">Piloto MVP · Precios referenciales · Durante esta etapa no se realizan cobros</p>
-          </div>
-        </motion.div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════
