@@ -167,3 +167,30 @@ Stage Summary:
 - amber/gold accent → fuchsia/magenta; emerald/green decorative → violet
 - Verified working in compiled CSS and visually via VLM on desktop + mobile
 - Dev server running on port 3000, HTTP 200, no errors
+
+---
+Task ID: 6
+Agent: Main Agent
+Task: Revert ALL palette changes from Task ID 5 — restore original teal/green/amber COFRE palette
+
+Work Log:
+- User requested full revert of the magenta→pink→purple→violet→indigo palette change
+- Checked git history: last commit ea57d5d contained the palette change (200 lines in page.tsx, 45 in globals.css); parent commit 832ba28 had the original teal palette
+- Verified parent commit 832ba28 had original teal: 15 occurrences of original-teal hexes (#0B1120, #071C1B, #0f2a28, #F0FDF9, #ECFDF5, #FFF8EC) in page.tsx; --color-teal-seguridad: #0F766E and --color-teal-800: #115e59 in globals.css
+- Restored both files cleanly via `git checkout 832ba28 -- src/app/cofre/page.tsx src/app/globals.css` (perfect revert, avoids manual replace_all collision issues with violet/emerald/green mappings)
+- Verified page.tsx: 0 occurrences of new-palette hexes (#1A0B3D, #160B40, #2A1A5C, #FDF4FF, #FAF5FF, #F5EEFF, #241450, #1A0F38, #10082E, #1A1145, #181A4A, #FFF4FD); 18 occurrences of original-teal hexes restored
+- Verified no new-palette class artifacts: violet-=0, fuchsia=0, %23A855F7/%239333EA/%23E051E9=0, from-indigo-600 to-violet-600=0
+- Verified original classes restored: emerald=12, amber=42, green-=17, gold-gradient=1
+- globals.css confirmed: --color-teal-seguridad: #0F766E, .cofre-gradient uses teal (#0F766E → #14b8a6), .shadow-teal/oro/verde back to original rgba values
+- Lint passed clean (no errors)
+- Cleared .next cache and restarted dev server for clean rebuild
+- Browser-verified: page loads HTTP 200, no page errors, no console errors
+- Compiled CSS verification: original teal #115e59 = 12 occurrences (restored), new violet #5b21b6 = 0 (gone); original teal #14b8a6 = 25 occurrences (restored), new fuchsia #e879f9 = 0 (gone)
+- VLM visual verification: confirmed "teal/green/dark-cyan ORIGINAL palette" — deep teal background, teal/seafoam accents, amber/orange for pending states, NO purple/magenta/violet/indigo tones
+
+Stage Summary:
+- ALL palette changes from Task ID 5 fully reverted
+- COFRE brand restored to original teal/green/amber palette across globals.css (@theme tokens, brand vars, gradients, shadows) and /cofre/page.tsx (hardcoded backgrounds, rgba glows, utility classes, SVG pattern fills)
+- Revert done via git checkout for perfect fidelity (no manual edit collisions)
+- Verified in compiled CSS and visually via VLM
+- Dev server running on port 3000, HTTP 200, no errors

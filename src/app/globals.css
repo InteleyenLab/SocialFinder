@@ -54,18 +54,18 @@
   --color-sf-fondo: #F8FAFC;
   --color-sf-texto: #0F172A;
 
-  /* ── COFRE brand palette (rebranded: magenta → purple → indigo) ── */
-  --color-teal-seguridad: #6D28D9;
-  --color-oro: #E051E9;
-  --color-oscuro-premium: #1A0B3D;
-  --color-verde-confianza: #8B5CF6;
+  /* ── COFRE brand palette ── */
+  --color-teal-seguridad: #0F766E;
+  --color-oro: #F59E0B;
+  --color-oscuro-premium: #0B1120;
+  --color-verde-confianza: #22C55E;
 
   /* ── Legacy aliases (backwards compat) ── */
   --color-sf-blue: #2563EB;
   --color-sf-violet: #7C3AED;
   --color-sf-green: #10B981;
-  --color-sf-teal: #6D28D9;
-  --color-sf-gold: #E051E9;
+  --color-sf-teal: #0F766E;
+  --color-sf-gold: #F59E0B;
 
   /* ── Extended palette shades ── */
   --color-azul-50: #eff6ff;
@@ -88,18 +88,13 @@
   --color-verde-600: #10B981;
   --color-verde-700: #059669;
 
-  /* COFRE palette remap: fuchsia(50-400) → purple(500-600) → violet(700-800) → indigo(900-950) */
-  --color-teal-50: #FDF4FF;
-  --color-teal-100: #FAE8FF;
-  --color-teal-200: #F5D0FE;
-  --color-teal-300: #F0ABFC;
-  --color-teal-400: #E879F9;
-  --color-teal-500: #A855F7;
-  --color-teal-600: #9333EA;
-  --color-teal-700: #6D28D9;
-  --color-teal-800: #5B21B6;
-  --color-teal-900: #312E81;
-  --color-teal-950: #1E1B4B;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0F766E;
+  --color-teal-800: #115e59;
 
   --color-oro-50: #fffbeb;
   --color-oro-100: #fef3c7;
@@ -230,9 +225,9 @@
   background: linear-gradient(135deg, #2563EB 0%, #7C3AED 40%, #0F766E 100%);
 }
 
-/* COFRE: purple → magenta */
+/* COFRE: teal */
 .cofre-gradient {
-  background: linear-gradient(135deg, #A149CF 0%, #E051E9 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #14b8a6 100%);
 }
 
 /* Trust: blue */
@@ -287,7 +282,7 @@
 }
 
 .gradient-text-cofre {
-  background: linear-gradient(135deg, #A149CF 0%, #E051E9 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #14b8a6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -372,13 +367,13 @@
   box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
 }
 .shadow-verde {
-  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
 }
 .shadow-teal {
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.25);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
 }
 .shadow-oro {
-  box-shadow: 0 4px 14px rgba(224, 81, 233, 0.25);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
 }
 
 /* ═══════════════════════════════════════════════════════════
