@@ -139,3 +139,31 @@ Stage Summary:
 - Light sections have visible subtle patterns (dots, seals, chat bubbles)
 - Historias section uses featured (md:col-span-2) + 2 secondary layout
 - Page passes all critical validation checks on desktop and mobile
+
+---
+Task ID: 5
+Agent: Main Agent
+Task: Change the COFRE page color palette from teal/green to a new magenta→pink→purple→violet→indigo palette (user-provided 5 colors: #E051E9, #EC4DBD, #A149CF, #5F38D4, #2733B0)
+
+Work Log:
+- Analyzed existing color system: teal palette (--color-teal-* tokens in globals.css @theme inline) is the COFRE brand color used across 19 files; /cofre/page.tsx also uses amber/gold (accent), emerald/green (decorative), plus hardcoded dark-teal/light-menta hex backgrounds and rgba glows
+- Mapped the 5 new colors to a full shade scale: fuchsia(50-400) → purple(500-600) → violet(700-800) → indigo(900-950)
+- globals.css @theme inline: redefined --color-teal-50..950 to new palette values (added missing 200/300/900/950 shades); updated COFRE brand vars (--color-teal-seguridad→#6D28D9, --color-oscuro-premium→#1A0B3D, --color-oro→#E051E9, --color-verde-confianza→#8B5CF6, --color-sf-teal, --color-sf-gold)
+- globals.css utilities: updated .cofre-gradient and .gradient-text-cofre to purple→magenta (#A149CF→#E051E9); .shadow-teal→violet glow; .shadow-oro→magenta glow; .shadow-verde→violet glow
+- /cofre/page.tsx hardcoded hex: dark backgrounds (#0B1120→#1A0B3D, #071C1B→#160B40, #0f2a28→#2A1A5C, #0d2d2b→#241450, #0a2422→#1A0F38, #0a1a18→#10082E, #0f1d2e→#1A1145) and light menta backgrounds (#F0FDF9→#FDF4FF, #ECFDF5→#FAF5FF, #FFFBF0→#FFF4FD, #FFF8EC→#F5EEFF, #1a1408→#1A0F38, #1a2008→#181A4A)
+- /cofre/page.tsx rgba glows: rgba(20,184,166,0.08)→rgba(161,73,207,0.12), rgba(20,184,166,0.06)→rgba(161,73,207,0.10)
+- /cofre/page.tsx class replacements (replace_all): emerald→violet, amber→fuchsia, green-→violet- (covers classes + data values + comparisons consistently)
+- /cofre/page.tsx SVG pattern fills: %2314b8a6→%23A855F7 (purple), %230d9488→%239333EA (purple), %23d97706→%23E051E9 (magenta)
+- /cofre/page.tsx gold-gradient class on "próximo/future" card icon → inline bg-gradient-to-br from-indigo-600 to-violet-600 (distinct from active card's cofre-gradient purple→magenta)
+- Lint passed clean (no errors)
+- Hit a Tailwind v4 @theme inline incremental-compilation cache issue: modified existing teal tokens (teal-400/500/800) initially rendered stale OLD values while newly-added tokens (teal-900) worked. Fixed by clearing .next cache AND fully restarting the dev server for a clean rebuild
+- Verified compiled CSS after clean rebuild: old #115e59 (teal-800)=0 occurrences, new #5b21b6 (violet-800)=12; old #2dd4bf (teal-400)=0, new #e879f9 (fuchsia-400)=12; new #a855f7 (purple-500)=19. Only lingering #14b8a6 is --chart-5 (data-viz color, not brand) — left intentionally
+- Browser-verified with VLM across 4 screenshots (desktop hero, desktop mid, desktop lower, mobile): ALL confirm new palette — dark indigo/violet backgrounds with magenta-pink and purple accents, NO teal/green remaining, no broken images, no layout overflow on desktop 1280x720 or mobile 390x844
+
+Stage Summary:
+- COFRE brand palette fully rebranded from teal/green to magenta→pink→purple→violet→indigo (user's 5 colors)
+- Change is brand-wide via @theme token redefinition (updates COFRE elements across all 19 files consistently: header badge, business cards, cofre-badge, all COFRE sections on home page, etc.)
+- /cofre page hardcoded backgrounds/glows/SVG patterns all updated to match
+- amber/gold accent → fuchsia/magenta; emerald/green decorative → violet
+- Verified working in compiled CSS and visually via VLM on desktop + mobile
+- Dev server running on port 3000, HTTP 200, no errors

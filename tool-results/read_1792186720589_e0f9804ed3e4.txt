@@ -1,0 +1,952 @@
+     1→'use client';
+     2→
+     3→import { useState, useEffect } from 'react';
+     4→import { motion, AnimatePresence } from 'framer-motion';
+     5→import Image from 'next/image';
+     6→import {
+     7→  Shield, ShieldCheck, Lock, AlertTriangle, AlertCircle,
+     8→  Handshake, CreditCard, PackageCheck, CheckCircle2, Unlock,
+     9→  MessageSquareWarning, ChevronDown, ChevronRight, ArrowRight,
+    10→  User, ShoppingBag, Store, TrendingUp, Coins, Eye, Send,
+    11→  FileText, Clock, Heart, Scale, Users, Zap,
+    12→  BadgeCheck, Globe, Smartphone, Banknote, Info,
+    13→  MapPin, MessageCircle, Truck, Utensils, Shirt, Stethoscope,
+    14→  Briefcase, Laptop, PawPrint, Sparkles, CheckCheck, Timer,
+    15→  Fingerprint, ArrowDownRight, CircleDot
+    16→} from 'lucide-react';
+    17→import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+    18→import { Badge } from '@/components/ui/badge';
+    19→import { Button } from '@/components/ui/button';
+    20→import { Input } from '@/components/ui/input';
+    21→import { Label } from '@/components/ui/label';
+    22→import { Textarea } from '@/components/ui/textarea';
+    23→import { Separator } from '@/components/ui/separator';
+    24→import { useAppStore } from '@/stores/app-store';
+    25→import { toast } from 'sonner';
+    26→import { cn } from '@/lib/utils';
+    27→
+    28→/* ═══════════════════════════════════════════════════════════
+    29→   COFRE — Image paths (local generated, .jpg format)
+    30→   ═══════════════════════════════════════════════════════════ */
+    31→const IMG = {
+    32→  hero: '/cofre/hero-entrepreneur.jpg',
+    33→  buyerPhone: '/cofre/buyer-phone.jpg',
+    34→  delivery: '/cofre/delivery.jpg',
+    35→  packing: '/cofre/packing-orders.jpg',
+    36→  receiving: '/cofre/receiving-package.jpg',
+    37→  storefront: '/cofre/storefront-dusk.jpg',
+    38→  seal: '/cofre/cofre-seal.jpg',
+    39→  heroBgMarket: '/cofre/hero-bg-market.jpg',
+    40→  chatPhonePerson: '/cofre/chat-phone-person.jpg',
+    41→  empresaria: '/cofre/empresaria-emprendimiento.jpg',
+    42→  investmentNetwork: '/cofre/investment-network.jpg',
+    43→  vida: {
+    44→    comida: '/cofre/vida-comida.jpg',
+    45→    ropa: '/cofre/vida-ropa.jpg',
+    46→    salud: '/cofre/vida-salud.jpg',
+    47→    servicios: '/cofre/vida-servicios.jpg',
+    48→    tech: '/cofre/vida-tech.jpg',
+    49→    mascotas: '/cofre/vida-mascotas.jpg',
+    50→  },
+    51→};
+    52→
+    53→/* ═══════════════════════════════════════════════════════════
+    54→   COFRE — SVG Pattern backgrounds
+    55→   ═══════════════════════════════════════════════════════════ */
+    56→const PATTERNS = {
+    57→  cross: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+    58→  dots: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='3' cy='3' r='1.5' fill='%2314b8a6' fill-opacity='0.12'/%3E%3C/svg%3E")`,
+    59→  route: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+    60→  chatBubbles: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='8' y='4' width='24' height='14' rx='7' fill='%2314b8a6' fill-opacity='0.08'/%3E%3Crect x='4' y='22' width='20' height='12' rx='6' fill='%230d9488' fill-opacity='0.06'/%3E%3C/svg%3E")`,
+    61→  seal: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='%2314b8a6' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='%23d97706' stroke-opacity='0.04' stroke-width='0.5'/%3E%3C/svg%3E")`,
+    62→};
+    63→
+    64→/* ═══════════════════════════════════════════════════════════
+    65→   COFRE — Flow 5 Steps Data
+    66→   ═══════════════════════════════════════════════════════════ */
+    67→const FLOW_STEPS = [
+    68→  {
+    69→    step: 1,
+    70→    title: 'Acuerdo',
+    71→    subtitle: 'Comprador y vendedor definen todo',
+    72→    description: 'Producto, precio y condiciones quedan registrados. Nada se pierde en un chat.',
+    73→    icon: Handshake,
+    74→    color: 'from-teal-600 to-teal-500',
+    75→  },
+    76→  {
+    77→    step: 2,
+    78→    title: 'Simulación de pago',
+    79→    subtitle: 'El pago se representa como protegido',
+    80→    description: 'COFRE simula que el pago queda resguardado hasta confirmar la entrega. En la versión real, los fondos estarían retenidos.',
+    81→    icon: CreditCard,
+    82→    color: 'from-teal-700 to-teal-500',
+    83→  },
+    84→  {
+    85→    step: 3,
+    86→    title: 'Entrega',
+    87→    subtitle: 'El vendedor envía o entrega',
+    88→    description: 'El vendedor registra la entrega con fecha y evidencia. Ambos pueden hacer seguimiento.',
+    89→    icon: PackageCheck,
+    90→    color: 'from-emerald-600 to-emerald-400',
+    91→  },
+    92→  {
+    93→    step: 4,
+    94→    title: 'Confirmación',
+    95→    subtitle: 'El comprador verifica',
+    96→    description: '¿Llegó bien? El comprador confirma y se avanza al cierre. Si no, se abre mediación.',
+    97→    icon: CheckCircle2,
+    98→    color: 'from-emerald-500 to-green-400',
+    99→  },
+   100→  {
+   101→    step: 5,
+   102→    title: 'Cierre del caso',
+   103→    subtitle: 'Todo queda registrado',
+   104→    description: 'Se simula la liberación del pago al vendedor. Ambos reciben su recibo y la transacción queda en el historial.',
+   105→    icon: Unlock,
+   106→    color: 'from-green-500 to-green-400',
+   107→  },
+   108→];
+   109→
+   110→/* ═══════════════════════════════════════════════════════════
+   111→   COFRE — "Comprar a ciegas" scenes
+   112→   ═══════════════════════════════════════════════════════════ */
+   113→const BLIND_SCENES = [
+   114→  {
+   115→    emoji: '😵',
+   116→    title: 'Pagué y no me respondieron',
+   117→    description: 'Transferiste por Nequi y el vendedor desapareció del chat.',
+   118→  },
+   119→  {
+   120→    emoji: '🤔',
+   121→    title: 'No sé si el negocio es real',
+   122→    description: 'Viste una publicación en Instagram pero no hay forma de verificar quién está al otro lado.',
+   123→  },
+   124→  {
+   125→    emoji: '📱',
+   126→    title: 'El acuerdo se perdió en WhatsApp',
+   127→    description: 'Los mensajes se borraron, no hay registro de lo acordado y nadie se hace responsable.',
+   128→  },
+   129→];
+   130→
+   131→/* ═══════════════════════════════════════════════════════════
+   132→   COFRE — Vida Diaria categories
+   133→   ═══════════════════════════════════════════════════════════ */
+   134→const VIDA_CATEGORIES = [
+   135→  {
+   136→    title: 'Comida a domicilio',
+   137→    description: 'Pediste almuerzo, ya pagaste, pero ¿llega? COFRE organiza el acuerdo para que sepas qué sigue.',
+   138→    icon: Utensils,
+   139→    image: IMG.vida.comida,
+   140→    label: 'Caso cotidiano',
+   141→  },
+   142→  {
+   143→    title: 'Ropa y accesorios',
+   144→    description: 'Ese vestido que viste en historias, con COFRE tienes un registro del acuerdo y seguimiento visible.',
+   145→    icon: Shirt,
+   146→    image: IMG.vida.ropa,
+   147→    label: 'Compra local',
+   148→  },
+   149→  {
+   150→    title: 'Salud y bienestar',
+   151→    description: 'Servicios de spa, consultas, productos naturales. COFRE deja claro qué acordaste y cómo va.',
+   152→    icon: Stethoscope,
+   153→    image: IMG.vida.salud,
+   154→    label: 'Servicio personal',
+   155→  },
+   156→  {
+   157→    title: 'Servicios profesionales',
+   158→    description: 'Diseño, consultoría, clases. COFRE registra el alcance del servicio y confirma la entrega.',
+   159→    icon: Briefcase,
+   160→    image: IMG.vida.servicios,
+   161→    label: 'Servicio profesional',
+   162→  },
+   163→  {
+   164→    title: 'Tecnología',
+   165→    description: 'Celulares, accesorios, gadgets. COFRE simula la protección del pago hasta que confirmes que llegó.',
+   166→    icon: Laptop,
+   167→    image: IMG.vida.tech,
+   168→    label: 'Compra digital',
+   169→  },
+   170→  {
+   171→    title: 'Mascotas',
+   172→    description: 'Alimentos, accesorios, veterinaria. Tu mascota merece compras con seguimiento claro.',
+   173→    icon: PawPrint,
+   174→    image: IMG.vida.mascotas,
+   175→    label: 'Compra cotidiana',
+   176→  },
+   177→];
+   178→
+   179→/* ═══════════════════════════════════════════════════════════
+   180→   COFRE — Historias
+   181→   ═══════════════════════════════════════════════════════════ */
+   182→const HISTORIAS = [
+   183→  {
+   184→    business: 'Sabor Cartagena',
+   185→    quote: '"Antes los pedidos se perdían en WhatsApp. Ahora cada acuerdo tiene pasos claros."',
+   186→    steps: ['Acuerdo registrado', 'Entrega marcada', 'Confirmación del cliente'],
+   187→    image: IMG.vida.comida,
+   188→    tag: 'Comida a domicilio',
+   189→    featured: true,
+   190→  },
+   191→  {
+   192→    business: 'Salud Total Cartagena',
+   193→    quote: '"Mis clientes pueden ver el seguimiento de su servicio. Eso genera tranquilidad."',
+   194→    steps: ['Servicio acordado', 'Seguimiento visible', 'Cierre con confirmación'],
+   195→    image: IMG.vida.salud,
+   196→    tag: 'Servicios de salud',
+   197→    featured: false,
+   198→  },
+   199→  {
+   200→    business: 'Moda Playera',
+   201→    quote: '"El registro de la entrega me protege a mí y al comprador. Ambos ganamos."',
+   202→    steps: ['Pedido acordado', 'Entrega confirmada', 'Caso cerrado con recibo'],
+   203→    image: IMG.vida.ropa,
+   204→    tag: 'Moda y accesorios',
+   205→    featured: false,
+   206→  },
+   207→];
+   208→
+   209→/* ═══════════════════════════════════════════════════════════
+   210→   COFRE — Segment benefits (compact)
+   211→   ═══════════════════════════════════════════════════════════ */
+   212→const SEGMENTS = [
+   213→  {
+   214→    id: 'comprador',
+   215→    icon: ShoppingBag,
+   216→    title: 'Para compradores',
+   217→    subtitle: 'Claridad y seguimiento',
+   218→    benefits: [
+   219→      'Ves cada paso de tu compra en un solo lugar',
+   220→      'El acuerdo queda registrado, no se pierde en un chat',
+   221→      'Si algo no coincide, puedes abrir una disputa en el flujo piloto',
+   222→    ],
+   223→    cta: 'Soy comprador',
+   224→    color: 'teal',
+   225→    image: IMG.buyerPhone,
+   226→  },
+   227→  {
+   228→    id: 'vendedor',
+   229→    icon: Store,
+   230→    title: 'Para vendedores',
+   231→    subtitle: 'Confianza y reputación',
+   232→    benefits: [
+   233→      'Cada transacción exitosa mejora tu Trust Score',
+   234→      'El sello COFRE Activo en tu perfil genera confianza',
+   235→      'El registro protege contra reclamos injustos',
+   236→    ],
+   237→    cta: 'Soy vendedor',
+   238→    color: 'emerald',
+   239→    image: IMG.empresaria,
+   240→  },
+   241→  {
+   242→    id: 'inversionista',
+   243→    icon: TrendingUp,
+   244→    title: 'Para inversionistas',
+   245→    subtitle: 'Infraestructura de confianza',
+   246→    benefits: [
+   247→      'El comercio digital en Colombia crece +30% anual',
+   248→      'Modelo escalable a toda Latinoamérica',
+   249→      'Comisión por transacción + suscripción premium',
+   250→    ],
+   251→    cta: 'Soy inversionista',
+   252→    color: 'amber',
+   253→    image: IMG.investmentNetwork,
+   254→  },
+   255→];
+   256→
+   257→/* ═══════════════════════════════════════════════════════════
+   258→   COFRE — MVP Transparency Data
+   259→   ═══════════════════════════════════════════════════════════ */
+   260→const MVP_TODAY = [
+   261→  { icon: Fingerprint, text: 'Simulación funcional del flujo de protección' },
+   262→  { icon: Users, text: 'Captura de interés de compradores y vendedores' },
+   263→  { icon: CheckCheck, text: 'Validación de la experiencia de usuario' },
+   264→  { icon: BadgeCheck, text: 'Reputación y Trust Score en perfiles' },
+   265→];
+   266→
+   267→const MVP_FUTURE = [
+   268→  { icon: CreditCard, text: 'Integraciones financieras reales (Nequi, Daviplata, PSE)' },
+   269→  { icon: MessageCircle, text: 'Soporte y mediación con equipo dedicado' },
+   270→  { icon: FileText, text: 'Términos legales y condiciones de servicio' },
+   271→  { icon: Zap, text: 'Automatización de liberación y reembolso' },
+   272→];
+   273→
+   274→/* ═══════════════════════════════════════════════════════════
+   275→   COFRE — FAQ Data (compact, honest)
+   276→   ═══════════════════════════════════════════════════════════ */
+   277→const FAQ_ITEMS = [
+   278→  {
+   279→    question: '¿COFRE ya procesa pagos reales?',
+   280→    answer: 'No. Esta versión MVP simula el flujo completo de una transacción protegida para validar el modelo, la experiencia y el interés del mercado. La activación de pagos reales requiere integración financiera, términos legales y operación de soporte.',
+   281→  },
+   282→  {
+   283→    question: '¿Mis datos están seguros?',
+   284→    answer: 'Sí. Solo pedimos la información necesaria para contactarte cuando COFRE esté listo. No compartimos tus datos con terceros. Puedes solicitar la eliminación de tu información en cualquier momento.',
+   285→  },
+   286→  {
+   287→    question: '¿Cuándo estará listo COFRE con pagos reales?',
+   288→    answer: 'No tenemos una fecha exacta. Depende de la validación del piloto, integraciones financieras, marco legal y volumen de interés. Nuestro compromiso es ser transparentes: lo activaremos cuando esté listo, no antes.',
+   289→  },
+   290→  {
+   291→    question: '¿COFRE es solo para SOCIAL FINDER?',
+   292→    answer: 'COFRE nace dentro de SOCIAL FINDER como capa de confianza, pero está diseñado para poder operar como herramienta independiente en el futuro.',
+   293→  },
+   294→  {
+   295→    question: '¿Cómo funciona la simulación?',
+   296→    answer: 'La simulación te permite recorrer paso a paso cómo funcionará una transacción protegida con COFRE. Es funcional e interactiva, pero no mueve dinero real.',
+   297→  },
+   298→  {
+   299→    question: '¿Por qué registrar mi interés ahora?',
+   300→    answer: 'Nos ayuda a medir la demanda real y priorizar el desarrollo. Los primeros registrados tendrán acceso anticipado, condiciones preferenciales y la oportunidad de dar feedback.',
+   301→  },
+   302→];
+   303→
+   304→/* ═══════════════════════════════════════════════════════════
+   305→   COFRE — Simulator demo data
+   306→   ═══════════════════════════════════════════════════════════ */
+   307→const SIMULATOR_DEFAULTS = {
+   308→  buyer: 'Laura Martínez',
+   309→  seller: 'Sabor Cartagena',
+   310→  product: 'Almuerzo ejecutivo x5',
+   311→  value: '$85.000',
+   312→  method: 'Nequi',
+   313→};
+   314→
+   315→const SIMULATOR_STEPS = [
+   316→  { label: 'Acuerdo', status: 'done' as const },
+   317→  { label: 'Pago simulado', status: 'done' as const },
+   318→  { label: 'Entrega', status: 'current' as const },
+   319→  { label: 'Confirmación', status: 'pending' as const },
+   320→  { label: 'Cierre', status: 'pending' as const },
+   321→];
+   322→
+   323→/* ═══════════════════════════════════════════════════════════
+   324→   COFRE — FAQ Accordion Item
+   325→   ═══════════════════════════════════════════════════════════ */
+   326→function FAQItem({ item, index }: { item: typeof FAQ_ITEMS[0]; index: number }) {
+   327→  const [isOpen, setIsOpen] = useState(false);
+   328→
+   329→  return (
+   330→    <motion.div
+   331→      initial={{ opacity: 0, y: 10 }}
+   332→      whileInView={{ opacity: 1, y: 0 }}
+   333→      viewport={{ once: true }}
+   334→      transition={{ delay: index * 0.05, duration: 0.3 }}
+   335→      className="border-l-3 border-teal-400 dark:border-teal-600"
+   336→    >
+   337→      <button
+   338→        onClick={() => setIsOpen(!isOpen)}
+   339→        className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 rounded-xl bg-white/80 dark:bg-[#0a1a18]/80 hover:bg-teal-50/50 dark:hover:bg-teal-950/20 transition-smooth"
+   340→        aria-expanded={isOpen}
+   341→      >
+   342→        <div className="flex items-start gap-3 min-w-0">
+   343→          <div className="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center shrink-0 mt-0.5">
+   344→            <span className="text-xs font-bold text-teal-700 dark:text-teal-300">{index + 1}</span>
+   345→          </div>
+   346→          <span className="font-medium text-sm sm:text-base leading-snug">{item.question}</span>
+   347→        </div>
+   348→        <ChevronDown
+   349→          className={cn(
+   350→            'h-5 w-5 text-muted-foreground shrink-0 transition-transform duration-200',
+   351→            isOpen && 'rotate-180'
+   352→          )}
+   353→        />
+   354→      </button>
+   355→      <AnimatePresence>
+   356→        {isOpen && (
+   357→          <motion.div
+   358→            initial={{ height: 0, opacity: 0 }}
+   359→            animate={{ height: 'auto', opacity: 1 }}
+   360→            exit={{ height: 0, opacity: 0 }}
+   361→            transition={{ duration: 0.2 }}
+   362→          >
+   363→            <div className="px-4 sm:px-5 pb-4 pl-13 sm:pl-14">
+   364→              <Separator className="mb-3" />
+   365→              <p className="text-sm text-muted-foreground leading-relaxed">{item.answer}</p>
+   366→            </div>
+   367→          </motion.div>
+   368→        )}
+   369→      </AnimatePresence>
+   370→    </motion.div>
+   371→  );
+   372→}
+   373→
+   374→/* ═══════════════════════════════════════════════════════════
+   375→   COFRE — Simulator Card Component
+   376→   ═══════════════════════════════════════════════════════════ */
+   377→function SimulatorCard() {
+   378→  return (
+   379→    <div className="relative rounded-2xl border border-teal-200/60 dark:border-teal-700/40 bg-white/90 dark:bg-[#0f1d2e]/90 backdrop-blur-md shadow-premium-lg overflow-hidden">
+   380→      {/* Top bar */}
+   381→      <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-100 dark:border-teal-800/40 bg-teal-50/50 dark:bg-teal-950/20">
+   382→        <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
+   383→          <Shield className="h-3.5 w-3.5 text-white" />
+   384→        </div>
+   385→        <span className="text-sm font-bold text-teal-800 dark:text-teal-200">COFRE</span>
+   386→        <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+   387→          Simulación MVP
+   388→        </Badge>
+   389→      </div>
+   390→
+   391→      <div className="p-4 sm:p-5 space-y-4">
+   392→        {/* Transaction info */}
+   393→        <div className="grid grid-cols-2 gap-3 text-sm">
+   394→          <div>
+   395→            <p className="text-xs text-muted-foreground mb-0.5">Compradora</p>
+   396→            <p className="font-semibold text-teal-800 dark:text-teal-200">{SIMULATOR_DEFAULTS.buyer}</p>
+   397→          </div>
+   398→          <div>
+   399→            <p className="text-xs text-muted-foreground mb-0.5">Negocio</p>
+   400→            <p className="font-semibold text-teal-800 dark:text-teal-200">{SIMULATOR_DEFAULTS.seller}</p>
+   401→          </div>
+   402→          <div>
+   403→            <p className="text-xs text-muted-foreground mb-0.5">Producto</p>
+   404→            <p className="font-medium">{SIMULATOR_DEFAULTS.product}</p>
+   405→          </div>
+   406→          <div>
+   407→            <p className="text-xs text-muted-foreground mb-0.5">Valor demo</p>
+   408→            <p className="font-bold text-lg text-teal-700 dark:text-teal-300">{SIMULATOR_DEFAULTS.value}</p>
+   409→          </div>
+   410→        </div>
+   411→
+   412→        <Separator />
+   413→
+   414→        {/* Status */}
+   415→        <div className="flex items-center gap-2">
+   416→          <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+   417→          <span className="text-sm font-medium text-amber-700 dark:text-amber-300">Entrega pendiente de confirmación</span>
+   418→        </div>
+   419→
+   420→        {/* Steps progress */}
+   421→        <div className="space-y-2">
+   422→          {SIMULATOR_STEPS.map((step, i) => (
+   423→            <div key={step.label} className="flex items-center gap-2.5">
+   424→              {step.status === 'done' ? (
+   425→                <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
+   426→              ) : step.status === 'current' ? (
+   427→                <CircleDot className="h-4 w-4 text-amber-500 shrink-0" />
+   428→              ) : (
+   429→                <div className="h-4 w-4 rounded-full border-2 border-muted shrink-0" />
+   430→              )}
+   431→              <span className={cn(
+   432→                'text-sm',
+   433→                step.status === 'done' && 'text-muted-foreground line-through',
+   434→                step.status === 'current' && 'font-semibold text-amber-700 dark:text-amber-300',
+   435→                step.status === 'pending' && 'text-muted-foreground',
+   436→              )}>
+   437→                {step.label}
+   438→              </span>
+   439→            </div>
+   440→          ))}
+   441→        </div>
+   442→
+   443→        {/* Code */}
+   444→        <div className="bg-teal-50/80 dark:bg-teal-950/30 rounded-lg px-3 py-2 text-xs font-mono text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-800/40">
+   445→          COFRE-CTG-2026-001
+   446→        </div>
+   447→      </div>
+   448→    </div>
+   449→  );
+   450→}
+   451→
+   452→/* ═══════════════════════════════════════════════════════════
+   453→   COFRE — Main Page Component
+   454→   ═══════════════════════════════════════════════════════════ */
+   455→export default function COFREPage() {
+   456→  const { addCOFRELead, addInvestorLead, hydrated } = useAppStore();
+   457→
+   458→  // Lead form state
+   459→  const [leadName, setLeadName] = useState('');
+   460→  const [leadEmail, setLeadEmail] = useState('');
+   461→  const [leadPhone, setLeadPhone] = useState('');
+   462→  const [leadRole, setLeadRole] = useState<'cofre_buyer' | 'cofre_seller' | 'investor'>('cofre_seller');
+   463→  const [leadMessage, setLeadMessage] = useState('');
+   464→  const [leadSubmitted, setLeadSubmitted] = useState(false);
+   465→
+   466→  // Simulator state
+   467→  const [simBuyer, setSimBuyer] = useState(SIMULATOR_DEFAULTS.buyer);
+   468→  const [simSeller, setSimSeller] = useState(SIMULATOR_DEFAULTS.seller);
+   469→  const [simProduct, setSimProduct] = useState(SIMULATOR_DEFAULTS.product);
+   470→  const [simValue, setSimValue] = useState(SIMULATOR_DEFAULTS.value);
+   471→  const [simStep, setSimStep] = useState(2); // 0-indexed, starts at "Entrega"
+   472→  const [simSaved, setSimSaved] = useState(false);
+   473→
+   474→  // Active segment tab
+   475→  const [activeSegment, setActiveSegment] = useState<string>('comprador');
+   476→
+   477→  useEffect(() => {
+   478→    if (!hydrated) {
+   479→      useAppStore.getState().hydrate();
+   480→    }
+   481→  }, [hydrated]);
+   482→
+   483→  const handleLeadSubmit = (e: React.FormEvent) => {
+   484→    e.preventDefault();
+   485→    if (!leadName || !leadEmail) {
+   486→      toast.error('Por favor completa nombre y email');
+   487→      return;
+   488→    }
+   489→
+   490→    if (leadRole === 'investor') {
+   491→      addInvestorLead({
+   492→        type: 'investor',
+   493→        name: leadName,
+   494→        email: leadEmail,
+   495→        phone: leadPhone || undefined,
+   496→        message: leadMessage || 'Me interesa apoyar el piloto COFRE como inversionista',
+   497→      });
+   498→    } else {
+   499→      addCOFRELead({
+   500→        type: leadRole,
+   501→        name: leadName,
+   502→        email: leadEmail,
+   503→        phone: leadPhone || undefined,
+   504→        message: leadMessage || undefined,
+   505→      });
+   506→    }
+   507→
+   508→    setLeadSubmitted(true);
+   509→    toast.success('¡Gracias por tu interés! Tu lead se guardó en el panel admin demo.');
+   510→  };
+   511→
+   512→  const handleSimSave = () => {
+   513→    const simData = {
+   514→      buyer: simBuyer,
+   515→      seller: simSeller,
+   516→      product: simProduct,
+   517→      value: simValue,
+   518→      currentStep: simStep,
+   519→      code: `COFRE-${Date.now().toString(36).toUpperCase()}`,
+   520→      savedAt: new Date().toISOString(),
+   521→    };
+   522→    // Save to localStorage
+   523→    const saved = JSON.parse(localStorage.getItem('cofre_simulations') || '[]');
+   524→    saved.push(simData);
+   525→    localStorage.setItem('cofre_simulations', JSON.stringify(saved));
+   526→    setSimSaved(true);
+   527→    toast.success('¡Simulación guardada localmente!');
+   528→    setTimeout(() => setSimSaved(false), 3000);
+   529→  };
+   530→
+   531→  const roleLabels = {
+   532→    cofre_buyer: 'Comprador',
+   533→    cofre_seller: 'Vendedor / Negocio',
+   534→    investor: 'Inversionista',
+   535→  };
+   536→
+   537→  const roleDescriptions = {
+   538→    cofre_buyer: 'Quiero usar COFRE para mis compras',
+   539→    cofre_seller: 'Quiero ofrecer COFRE en mi negocio',
+   540→    investor: 'Quiero apoyar el desarrollo de COFRE',
+   541→  };
+   542→
+   543→  const getSimStepStatus = (index: number): 'done' | 'current' | 'pending' => {
+   544→    if (index < simStep) return 'done';
+   545→    if (index === simStep) return 'current';
+   546→    return 'pending';
+   547→  };
+   548→
+   549→  return (
+   550→    <div className="min-h-screen">
+   551→      {/* ═══════════════════════════════════════════════════════
+   552→          1. HERO EMOCIONAL
+   553→          ═══════════════════════════════════════════════════════ */}
+   554→      <section className="relative overflow-hidden">
+   555→        {/* Background: gradient + texture + image */}
+   556→        <div className="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-teal-900 to-teal-800" />
+   557→        <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: PATTERNS.cross }} />
+   558→        {/* Transparent human image */}
+   559→        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 lg:w-2/5 opacity-20 md:opacity-25">
+   560→          <Image
+   561→            src={IMG.hero}
+   562→            alt="Emprendedora colombiana usando COFRE"
+   563→            fill
+   564→            className="object-cover object-top"
+   565→            sizes="(max-width: 768px) 100vw, 50vw"
+   566→          />
+   567→        </div>
+   568→        {/* Glow effects */}
+   569→        <div className="absolute top-20 left-1/4 w-64 h-64 rounded-full bg-teal-500/10 blur-[100px]" />
+   570→        <div className="absolute bottom-10 right-1/4 w-48 h-48 rounded-full bg-amber-500/8 blur-[80px]" />
+   571→
+   572→        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+   573→          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+   574→            {/* Left: narrative */}
+   575→            <motion.div
+   576→              initial={{ opacity: 0, y: 20 }}
+   577→              animate={{ opacity: 1, y: 0 }}
+   578→              transition={{ duration: 0.6 }}
+   579→            >
+   580→              <Badge
+   581→                variant="secondary"
+   582→                className="mb-5 bg-teal-500/20 text-teal-200 border-teal-500/30 backdrop-blur-sm"
+   583→              >
+   584→                <Shield className="h-3 w-3 mr-1" />
+   585→                COFRE by SOCIAL FINDER
+   586→              </Badge>
+   587→
+   588→              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight text-white">
+   589→                COFRE:{' '}
+   590→                <span className="gradient-text-cofre">confianza</span> para comprarle a negocios reales en redes.
+   591→              </h1>
+   592→
+   593→              <p className="text-base sm:text-lg text-teal-100/80 mb-8 leading-relaxed max-w-xl">
+   594→                Un flujo piloto de SOCIAL FINDER para que compradores y vendedores tengan acuerdos claros, seguimiento visible y más confianza antes de cerrar una compra.
+   595→              </p>
+   596→
+   597→              <div className="flex flex-col sm:flex-row gap-3">
+   598→                <Button
+   599→                  size="lg"
+   600→                  className="cofre-gradient text-white hover:opacity-90 gap-2 shadow-teal"
+   601→                  onClick={() => {
+   602→                    document.getElementById('simulador')?.scrollIntoView({ behavior: 'smooth' });
+   603→                  }}
+   604→                >
+   605→                  <Sparkles className="h-4 w-4" />
+   606→                  Probar simulación COFRE
+   607→                </Button>
+   608→                <Button
+   609→                  variant="outline"
+   610→                  size="lg"
+   611→                  className="gap-2 border-teal-400/40 text-teal-100 hover:bg-teal-800/30 hover:text-white bg-transparent"
+   612→                  onClick={() => {
+   613→                    document.getElementById('formulario-interes')?.scrollIntoView({ behavior: 'smooth' });
+   614→                  }}
+   615→                >
+   616→                  <Heart className="h-4 w-4" />
+   617→                  Registrar interés
+   618→                </Button>
+   619→              </div>
+   620→
+   621→              {/* Trust indicators */}
+   622→              <div className="flex flex-wrap gap-5 mt-8 text-sm text-teal-200/70">
+   623→                <div className="flex items-center gap-1.5">
+   624→                  <ShieldCheck className="h-4 w-4 text-teal-400" />
+   625→                  <span>Flujo piloto</span>
+   626→                </div>
+   627→                <div className="flex items-center gap-1.5">
+   628→                  <Lock className="h-4 w-4 text-teal-400" />
+   629→                  <span>Datos seguros</span>
+   630→                </div>
+   631→                <div className="flex items-center gap-1.5">
+   632→                  <BadgeCheck className="h-4 w-4 text-teal-400" />
+   633→                  <span>Validación MVP</span>
+   634→                </div>
+   635→              </div>
+   636→            </motion.div>
+   637→
+   638→            {/* Right: Simulator visual card */}
+   639→            <motion.div
+   640→              initial={{ opacity: 0, x: 30 }}
+   641→              animate={{ opacity: 1, x: 0 }}
+   642→              transition={{ duration: 0.7, delay: 0.2 }}
+   643→              className="hidden lg:block"
+   644→            >
+   645→              <SimulatorCard />
+   646→            </motion.div>
+   647→          </div>
+   648→        </div>
+   649→      </section>
+   650→
+   651→      {/* ═══════════════════════════════════════════════════════
+   652→          2. "COMPRAR POR REDES NO DEBERÍA SENTIRSE A CIEGAS"
+   653→          MENTA CLEAR BACKGROUND with chat bubble pattern
+   654→          ═══════════════════════════════════════════════════════ */}
+   655→      <section className="relative py-16 md:py-20 overflow-hidden bg-[#F0FDF9] dark:bg-[#0a1a18]">
+   656→        {/* Chat bubble pattern overlay */}
+   657→        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.chatBubbles }} />
+   658→        {/* Transparent image on right */}
+   659→        <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/5 opacity-15 mix-blend-overlay">
+   660→          <Image
+   661→            src={IMG.chatPhonePerson}
+   662→            alt="Persona usando celular con chat de compra"
+   663→            fill
+   664→            className="object-cover object-center"
+   665→            priority
+   666→            sizes="(max-width: 768px) 100vw, 40vw"
+   667→          />
+   668→        </div>
+   669→        {/* Subtle glow */}
+   670→        <div className="absolute top-10 right-1/4 w-40 h-40 rounded-full bg-teal-400/5 blur-[80px]" />
+   671→
+   672→        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   673→          <motion.div
+   674→            initial={{ opacity: 0, y: 20 }}
+   675→            whileInView={{ opacity: 1, y: 0 }}
+   676→            viewport={{ once: true }}
+   677→            transition={{ duration: 0.5 }}
+   678→            className="text-center mb-12"
+   679→          >
+   680→            <Badge variant="secondary" className="mb-3 bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 border-amber-200 dark:border-amber-800">
+   681→              <AlertTriangle className="h-3 w-3 mr-1" />
+   682→              La realidad de comprar por redes
+   683→            </Badge>
+   684→            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+   685→              Comprar por redes no debería sentirse a ciegas
+   686→            </h2>
+   687→            <p className="text-muted-foreground max-w-2xl mx-auto">
+   688→              Miles de colombianos viven estas situaciones todos los días. No es falta de cuidado, es falta de herramientas.
+   689→            </p>
+   690→          </motion.div>
+   691→
+   692→          {/* Three scenes */}
+   693→          <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto mb-12">
+   694→            {BLIND_SCENES.map((scene, index) => (
+   695→              <motion.div
+   696→                key={scene.title}
+   697→                initial={{ opacity: 0, y: 20 }}
+   698→                whileInView={{ opacity: 1, y: 0 }}
+   699→                viewport={{ once: true }}
+   700→                transition={{ delay: index * 0.12, duration: 0.4 }}
+   701→              >
+   702→                <Card className="h-full border-teal-200/60 dark:border-teal-800/40 bg-white/80 dark:bg-[#0a1a18]/80 backdrop-blur-sm hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-smooth">
+   703→                  <CardContent className="p-5 text-center">
+   704→                    <div className="text-3xl mb-3">{scene.emoji}</div>
+   705→                    <h3 className="font-bold text-base mb-2">{scene.title}</h3>
+   706→                    <p className="text-sm text-muted-foreground leading-relaxed">{scene.description}</p>
+   707→                  </CardContent>
+   708→                </Card>
+   709→              </motion.div>
+   710→            ))}
+   711→          </div>
+   712→
+   713→          {/* Manifiesto band — full-width solution */}
+   714→          <motion.div
+   715→            initial={{ opacity: 0, y: 15 }}
+   716→            whileInView={{ opacity: 1, y: 0 }}
+   717→            viewport={{ once: true }}
+   718→            transition={{ duration: 0.5 }}
+   719→          >
+   720→            <div className="rounded-2xl overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-900 dark:from-teal-950 dark:via-teal-900 dark:to-emerald-950 shadow-xl">
+   721→              <div className="relative px-6 sm:px-10 py-8 sm:py-10">
+   722→                {/* Seal pattern overlay */}
+   723→                <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.seal }} />
+   724→                {/* Decorative corner seal */}
+   725→                <div className="absolute top-3 right-3 sm:top-5 sm:right-5 w-12 h-12 rounded-full border-2 border-amber-400/30 flex items-center justify-center opacity-50">
+   726→                  <Shield className="h-5 w-5 text-amber-400" />
+   727→                </div>
+   728→
+   729→                <div className="grid md:grid-cols-5 gap-6 items-center relative">
+   730→                  {/* Left: text + bullets (3 cols) */}
+   731→                  <div className="md:col-span-3">
+   732→                    <div className="mb-5">
+   733→                      <div className="w-12 h-12 rounded-full cofre-gradient text-white flex items-center justify-center mb-4 shadow-teal">
+   734→                        <Shield className="h-6 w-6" />
+   735→                      </div>
+   736→                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">COFRE organiza el acuerdo en pasos visibles</h3>
+   737→                      <p className="text-teal-100/70 text-sm sm:text-base">
+   738→                        Para que comprador y vendedor siempre sepan qué sigue. No es magia, es un flujo piloto que registra, acompaña y deja constancia de cada compra.
+   739→                      </p>
+   740→                    </div>
+   741→
+   742→                    {/* Three bullet solution icons */}
+   743→                    <div className="space-y-3">
+   744→                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+   745→                        <div className="w-9 h-9 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
+   746→                          <Handshake className="h-4 w-4 text-teal-200" />
+   747→                        </div>
+   748→                        <div>
+   749→                          <p className="text-sm font-semibold text-white">Acuerdo claro</p>
+   750→                          <p className="text-xs text-teal-200/60">Todo queda registrado</p>
+   751→                        </div>
+   752→                      </div>
+   753→                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+   754→                        <div className="w-9 h-9 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
+   755→                          <Eye className="h-4 w-4 text-amber-200" />
+   756→                        </div>
+   757→                        <div>
+   758→                          <p className="text-sm font-semibold text-white">Estado visible</p>
+   759→                          <p className="text-xs text-teal-200/60">Sigues cada paso</p>
+   760→                        </div>
+   761→                      </div>
+   762→                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-teal-500/20">
+   763→                        <div className="w-9 h-9 rounded-full bg-emerald-500/30 flex items-center justify-center shrink-0">
+   764→                          <BadgeCheck className="h-4 w-4 text-emerald-200" />
+   765→                        </div>
+   766→                        <div>
+   767→                          <p className="text-sm font-semibold text-white">Confirmación registrada</p>
+   768→                          <p className="text-xs text-teal-200/60">Ambos reciben recibo</p>
+   769→                        </div>
+   770→                      </div>
+   771→                    </div>
+   772→                  </div>
+   773→
+   774→                  {/* Right: Chat/acuerdo mockup (2 cols) */}
+   775→                  <div className="md:col-span-2 hidden md:block">
+   776→                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-teal-500/20 overflow-hidden shadow-lg">
+   777→                      {/* Chat header */}
+   778→                      <div className="flex items-center gap-2 px-4 py-2.5 bg-white/5 border-b border-teal-500/10">
+   779→                        <div className="w-6 h-6 rounded-full cofre-gradient flex items-center justify-center">
+   780→                          <Shield className="h-3 w-3 text-white" />
+   781→                        </div>
+   782→                        <span className="text-xs font-bold text-teal-200">Acuerdo COFRE</span>
+   783→                        <Badge className="ml-auto text-[9px] px-1.5 py-0 bg-green-500/20 text-green-300 border-green-500/30">Activo</Badge>
+   784→                      </div>
+   785→                      {/* Chat messages mockup */}
+   786→                      <div className="p-3 space-y-2.5">
+   787→                        {/* Seller message */}
+   788→                        <div className="flex gap-2">
+   789→                          <div className="w-6 h-6 rounded-full bg-amber-500/30 flex items-center justify-center shrink-0">
+   790→                            <Store className="h-3 w-3 text-amber-200" />
+   791→                          </div>
+   792→                          <div className="bg-white/10 rounded-lg rounded-tl-none px-3 py-2 max-w-[80%]">
+   793→                            <p className="text-[11px] text-teal-100/80">Almuerzo ejecutivo x5 — $85.000. Entrega hoy 12pm 🍱</p>
+   794→                          </div>
+   795→                        </div>
+   796→                        {/* Buyer message */}
+   797→                        <div className="flex gap-2 justify-end">
+   798→                          <div className="bg-teal-600/30 rounded-lg rounded-tr-none px-3 py-2 max-w-[80%]">
+   799→                            <p className="text-[11px] text-teal-100/80">Listo, pago por Nequi ✅</p>
+   800→                          </div>
+   801→                          <div className="w-6 h-6 rounded-full bg-teal-500/30 flex items-center justify-center shrink-0">
+   802→                            <User className="h-3 w-3 text-teal-200" />
+   803→                          </div>
+   804→                        </div>
+   805→                        {/* COFRE confirmation */}
+   806→                        <div className="flex gap-2">
+   807→                          <div className="w-6 h-6 rounded-full cofre-gradient flex items-center justify-center shrink-0">
+   808→                            <Shield className="h-3 w-3 text-white" />
+   809→                          </div>
+   810→                          <div className="bg-teal-800/40 rounded-lg rounded-tl-none px-3 py-2 border border-teal-500/20 max-w-[85%]">
+   811→                            <p className="text-[10px] font-bold text-amber-300 mb-0.5">COFRE confirma</p>
+   812→                            <p className="text-[11px] text-teal-100/70">Acuerdo registrado. Pago simulado. Esperando entrega.</p>
+   813→                            <p className="text-[9px] text-teal-300/40 mt-1 font-mono">COFRE-CTG-2026-001</p>
+   814→                          </div>
+   815→                        </div>
+   816→                      </div>
+   817→                    </div>
+   818→                  </div>
+   819→                </div>
+   820→              </div>
+   821→            </div>
+   822→          </motion.div>
+   823→        </div>
+   824→      </section>
+   825→
+   826→      {/* ═══════════════════════════════════════════════════════
+   827→          3. SIMULADOR COFRE INTERACTIVO
+   828→          DEEP OPERATION TABLE BACKGROUND
+   829→          ═══════════════════════════════════════════════════════ */}
+   830→      <section id="simulador" className="relative py-16 md:py-20 overflow-hidden bg-[#071C1B] dark:bg-[#071C1B]">
+   831→        {/* Route/line pattern overlay */}
+   832→        <div className="absolute inset-0" style={{ backgroundImage: PATTERNS.route }} />
+   833→        {/* Subtle glow */}
+   834→        <div className="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-teal-600/5 blur-[120px]" />
+   835→        <div className="absolute bottom-1/4 right-1/3 w-48 h-48 rounded-full bg-amber-500/5 blur-[100px]" />
+   836→
+   837→        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   838→          <motion.div
+   839→            initial={{ opacity: 0, y: 20 }}
+   840→            whileInView={{ opacity: 1, y: 0 }}
+   841→            viewport={{ once: true }}
+   842→            transition={{ duration: 0.5 }}
+   843→            className="text-center mb-12"
+   844→          >
+   845→            <Badge variant="secondary" className="mb-3 bg-teal-900/60 text-teal-300 border-teal-700/50">
+   846→              <Sparkles className="h-3 w-3 mr-1" />
+   847→              Simulador interactivo
+   848→            </Badge>
+   849→            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-white">
+   850→              Prueba cómo funciona COFRE
+   851→            </h2>
+   852→            <p className="text-teal-100/60 max-w-2xl mx-auto">
+   853→              Simula una transacción paso a paso. No mueve dinero real, pero te muestra cómo se vería el flujo de protección.
+   854→            </p>
+   855→          </motion.div>
+   856→
+   857→          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto items-start">
+   858→            {/* Left: Form — panel de operación */}
+   859→            <motion.div
+   860→              initial={{ opacity: 0, x: -15 }}
+   861→              whileInView={{ opacity: 1, x: 0 }}
+   862→              viewport={{ once: true }}
+   863→              transition={{ duration: 0.5 }}
+   864→            >
+   865→              <div className="rounded-2xl border border-teal-500/30 bg-[#0d2d2b]/90 backdrop-blur-md shadow-[0_0_30px_rgba(20,184,166,0.08)] overflow-hidden">
+   866→                <div className="px-5 py-4 border-b border-teal-700/30 bg-teal-900/20 flex items-center gap-3">
+   867→                  <div className="w-7 h-7 rounded-full cofre-gradient text-white flex items-center justify-center">
+   868→                    <CreditCard className="h-3.5 w-3.5" />
+   869→                  </div>
+   870→                  <div>
+   871→                    <p className="text-sm font-bold text-white">Panel de operación COFRE</p>
+   872→                    <p className="text-[10px] text-teal-300/50">Datos de la simulación</p>
+   873→                  </div>
+   874→                  <div className="ml-auto flex items-center gap-1.5">
+   875→                    <div className="w-2 h-2 rounded-full bg-teal-400" />
+   876→                    <span className="text-[10px] text-teal-400/60">ACTIVO</span>
+   877→                  </div>
+   878→                </div>
+   879→                <div className="p-5 space-y-4">
+   880→                  <div className="space-y-2">
+   881→                    <Label htmlFor="simBuyer" className="text-teal-100/70 text-xs font-medium">Comprador</Label>
+   882→                    <Input id="simBuyer" value={simBuyer} onChange={(e) => setSimBuyer(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
+   883→                  </div>
+   884→                  <div className="space-y-2">
+   885→                    <Label htmlFor="simSeller" className="text-teal-100/70 text-xs font-medium">Vendedor / Negocio</Label>
+   886→                    <Input id="simSeller" value={simSeller} onChange={(e) => setSimSeller(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
+   887→                  </div>
+   888→                  <div className="grid grid-cols-2 gap-3">
+   889→                    <div className="space-y-2">
+   890→                      <Label htmlFor="simProduct" className="text-teal-100/70 text-xs font-medium">Producto</Label>
+   891→                      <Input id="simProduct" value={simProduct} onChange={(e) => setSimProduct(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
+   892→                    </div>
+   893→                    <div className="space-y-2">
+   894→                      <Label htmlFor="simValue" className="text-teal-100/70 text-xs font-medium">Valor demo</Label>
+   895→                      <Input id="simValue" value={simValue} onChange={(e) => setSimValue(e.target.value)} className="bg-[#0a2422] border-teal-700/30 text-white placeholder:text-teal-600/40 focus:border-teal-500" />
+   896→                    </div>
+   897→                  </div>
+   898→
+   899→                  <Separator className="bg-teal-700/20" />
+   900→
+   901→                  {/* Step control */}
+   902→                  <div>
+   903→                    <Label className="mb-2 block text-teal-100/70 text-xs font-medium">Avanzar paso del flujo</Label>
+   904→                    <div className="flex items-center gap-3">
+   905→                      <input
+   906→                        type="range"
+   907→                        min={0}
+   908→                        max={4}
+   909→                        value={simStep}
+   910→                        onChange={(e) => setSimStep(Number(e.target.value))}
+   911→                        className="flex-1 accent-teal-500"
+   912→                      />
+   913→                      <span className="text-sm font-bold text-teal-300 w-6 text-center">{simStep + 1}/5</span>
+   914→                    </div>
+   915→                  </div>
+   916→
+   917→                  <div className="flex gap-2">
+   918→                    <Button
+   919→                      className="flex-1 cofre-gradient text-white hover:opacity-90 gap-2"
+   920→                      onClick={handleSimSave}
+   921→                    >
+   922→                      <FileText className="h-4 w-4" />
+   923→                      {simSaved ? '¡Guardado!' : 'Guardar simulación'}
+   924→                    </Button>
+   925→                  </div>
+   926→                </div>
+   927→              </div>
+   928→            </motion.div>
+   929→
+   930→            {/* Right: Visual result — recibo COFRE */}
+   931→            <motion.div
+   932→              initial={{ opacity: 0, x: 15 }}
+   933→              whileInView={{ opacity: 1, x: 0 }}
+   934→              viewport={{ once: true }}
+   935→              transition={{ duration: 0.5, delay: 0.15 }}
+   936→              className="space-y-4"
+   937→            >
+   938→              {/* Transaction card with seal effect */}
+   939→              <div className="relative rounded-2xl border border-teal-500/20 bg-[#0d2d2b]/90 backdrop-blur-md shadow-[0_0_25px_rgba(20,184,166,0.06)] overflow-hidden">
+   940→                {/* Stamp/seal corner decoration */}
+   941→                <div className="absolute -top-2 -right-2 w-20 h-20 opacity-[0.06]">
+   942→                  <Image src={IMG.seal} alt="Sello COFRE" fill className="object-contain" sizes="80px" />
+   943→                </div>
+   944→                <div className="flex items-center gap-2 px-4 py-3 border-b border-teal-700/20 bg-teal-900/15">
+   945→                  <div className="w-7 h-7 rounded-full cofre-gradient flex items-center justify-center">
+   946→                    <Shield className="h-3.5 w-3.5 text-white" />
+   947→                  </div>
+   948→                  <span className="text-sm font-bold text-teal-200">COFRE</span>
+   949→                  <Badge className="ml-auto text-[10px] px-2 py-0 bg-amber-900/40 text-amber-300 border-amber-700/50">
+   950→                    Simulación MVP
+
+[showing lines 1-950 of 1877; use offset=951 with limit to continue reading]
