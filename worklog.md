@@ -194,3 +194,30 @@ Stage Summary:
 - Revert done via git checkout for perfect fidelity (no manual edit collisions)
 - Verified in compiled CSS and visually via VLM
 - Dev server running on port 3000, HTTP 200, no errors
+
+---
+Task ID: 7
+Agent: Main Agent
+Task: FASE 1 — Preservar la home actual como nueva página /nosotros (Acerca de la empresa), antes de reemplazar la home con un marketplace en Fase 2
+
+Work Log:
+- Leí worklog.md: tareas previas (1-4) sobre rediseño de /cofre, (5) cambio de paleta a magenta/violeta, (6) revert de paleta a teal original. Estado actual: paleta teal COFRE restaurada, /cofre funcional
+- Leí src/app/page.tsx (1062 líneas, 14 secciones): hero, stats, features, categorías, negocios destacados, cómo funciona, COFRE preview, testimonios, planes, academia, premios, inversión, CTA final. Enlaces internos a /explorar, /registro, /cofre, /planes, /academia, /premios, /invertir (ninguno apunta a "/" propia, así que no requieren reescritura)
+- Leí src/components/shared/header.tsx: NAV_LINKS array con Explorar, Premios, COFRE, Planes, Invertir
+- Creé src/app/nosotros/page.tsx copiando src/app/page.tsx (1062 líneas) vía `cp`
+- Edité /nosotros/page.tsx: renombré componente HomePage → NosotrosPage
+- Edité /nosotros/page.tsx hero: badge "Piloto Colombia — 2026" → "Acerca de SOCIAL FINDER"; H1 "Descubre negocios reales..." → "Construimos confianza para el comercio social en Latinoamérica."; subtitle reescrito con framing de empresa ("Somos la plataforma que organiza... Conoce nuestra historia, misión...")
+- Edité /nosotros/page.tsx CTA final (sección 13): "Empieza ahora. Encuentra. Confía. Crece." → "Únete a la red de comercio social confiable"; párrafo ajustado para mencionar marketplace y promoción de tiendas
+- Edité src/components/shared/header.tsx: importé icono Info de lucide-react; añadí { href: "/nosotros", label: "Nosotros", icon: Info } al array NAV_LINKS (aparece en desktop nav y mobile menu)
+- Lint pasó limpio (0 errores)
+- Limpié .next y reinicié dev server (varias iteraciones debido a que el sandbox mata procesos en background entre comandos bash; resuelto combinando start+verify en un solo comando)
+- Verificación navegador desktop 1440x900: /nosotros HTTP 200, URL correcta, sin errores de página, H1="Construimos confianza para el comercio social en Latinoamérica.", badge "Acerca de SOCIAL FINDER" presente, nav incluye "Nosotros" como tab activo (subrayado azul)
+- Verificación navegador mobile 390x844: sin overflow horizontal, hamburger menu visible, bottom nav presente, CTAs responsivos
+- VLM confirmó visualmente ambos viewports: renderiza correctamente, layout limpio, paleta SF propia (azul/violeta/teal) preservada
+
+Stage Summary:
+- Página /nosotros creada y funcional (1062 líneas, preserva todo el contenido de la home actual con framing "acerca de la empresa")
+- Header nav actualizado con link "Nosotros" (desktop + mobile)
+- Sin errores de lint ni de runtime
+- Dev server persistente corriendo en puerto 3000 (HTTP 200)
+- Listo para FASE 2: reemplazar src/app/page.tsx con nueva home marketplace estilo Etsy/AliExpress (tiendas indexadas + promoción paga)

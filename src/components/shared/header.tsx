@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import {
   Search, Menu, X, Sun, Moon, LogOut, LayoutDashboard, Shield,
-  ChevronDown, Home, CreditCard, Trophy, TrendingUp, Gem
+  ChevronDown, Home, CreditCard, Trophy, TrendingUp, Gem, Info
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
@@ -26,6 +26,7 @@ const NAV_LINKS = [
   { href: "/cofre", label: "COFRE", icon: CreditCard, highlight: true },
   { href: "/planes", label: "Planes", icon: Gem },
   { href: "/invertir", label: "Invertir", icon: TrendingUp },
+  { href: "/nosotros", label: "Nosotros", icon: Info },
 ];
 
 const emptySubscribe = () => () => {};
