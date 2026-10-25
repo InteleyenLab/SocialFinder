@@ -1,0 +1,8 @@
+{
+  "name": "Social Finder",
+  "description": "SOCIAL FINDER organiza negocios que venden por Instagram, WhatsApp y redes sociales para que compradores los encuentren, comparen y contacten con más seguridad.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

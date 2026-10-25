@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
@@ -165,6 +166,7 @@ function buildProducts(): MarketplaceProduct[] {
 
 /* ───────── Component ───────── */
 export default function HomePage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [heroSlide, setHeroSlide] = useState(0);
 
@@ -239,7 +241,7 @@ export default function HomePage() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      window.location.href = `/explorar?q=${encodeURIComponent(searchQuery.trim())}`;
+      router.push(`/explorar?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 

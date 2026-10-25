@@ -10,43 +10,53 @@ export async function GET(request: Request) {
     const plan = searchParams.get('plan') || '';
 
     // Check if businesses exist in DB, if not auto-seed initial records
-    let businesses = await prisma.business.findMany({
-      include: { reviews: true },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    if (businesses.length === 0) {
-      // Seed with initial catalog
-      const seedData = BUSINESSES.slice(0, 15).map(b => ({
-        id: b.id,
-        slug: b.slug,
-        name: b.name,
-        category: b.category,
-        city: b.city,
-        department: b.department || 'Bolívar',
-        plan: b.plan,
-        verified: b.verified,
-        cofreStatus: b.cofreStatus,
-        whatsapp: b.whatsapp || '',
-        instagram: b.instagram || '',
-        shortDescription: b.shortDescription,
-        fullDescription: b.description || b.shortDescription,
-        coverImage: b.coverImage || '',
-        rating: b.trustScore ? b.trustScore / 20 : 5.0,
-        reviewCount: b.reviewsCount || 0,
-      }));
-
-      for (const item of seedData) {
-        await prisma.business.upsert({
-          where: { slug: item.slug },
-          update: {},
-          create: item,
-        });
-      }
-
+    let businesses: any[] = [];
+    try {
       businesses = await prisma.business.findMany({
         include: { reviews: true },
+        orderBy: { createdAt: 'desc' },
       });
+
+      if (!businesses || businesses.length === 0) {
+        // Seed with initial catalog
+        const seedData = BUSINESSES.slice(0, 15).map(b => ({
+          id: b.id,
+          slug: b.slug,
+          name: b.name,
+          category: b.category,
+          city: b.city,
+          department: b.department || 'Bolívar',
+          plan: b.plan,
+          verified: b.verified,
+          cofreStatus: b.cofreStatus,
+          whatsapp: b.whatsapp || '',
+          instagram: b.instagram || '',
+          shortDescription: b.shortDescription,
+          fullDescription: b.description || b.shortDescription,
+          coverImage: b.coverImage || '',
+          rating: b.trustScore ? b.trustScore / 20 : 5.0,
+          reviewCount: b.reviewsCount || 0,
+        }));
+
+        for (const item of seedData) {
+          await prisma.business.upsert({
+            where: { slug: item.slug },
+            update: {},
+            create: item,
+          });
+        }
+
+        businesses = await prisma.business.findMany({
+          include: { reviews: true },
+        });
+      }
+    } catch {
+      // Database offline/unreachable fallback
+      businesses = BUSINESSES as any[];
+    }
+
+    if (!businesses || businesses.length === 0) {
+      businesses = BUSINESSES as any[];
     }
 
     // Filter results

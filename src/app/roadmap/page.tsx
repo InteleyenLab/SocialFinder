@@ -30,6 +30,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 type PhaseStatus = 'completed' | 'current' | 'upcoming' | 'future';
 
@@ -698,23 +699,25 @@ export default function RoadmapPage() {
               momento en que el producto demuestra traction, no cuando ya es costoso.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                size="lg"
-                className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-8 h-12"
-                onClick={() => (window.location.href = '/invertir')}
-              >
-                Conocer oportunidad de inversión
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-emerald-300 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-950/30 font-semibold px-8 h-12"
-                onClick={() => (window.location.href = '/cofre')}
-              >
-                <Shield className="w-5 h-5 mr-2" />
-                Conocer COFRE
-              </Button>
+              <Link href="/invertir">
+                <Button
+                  size="lg"
+                  className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-8 h-12 w-full sm:w-auto"
+                >
+                  Conocer oportunidad de inversión
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <Link href="/cofre">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-emerald-300 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-950/30 font-semibold px-8 h-12 w-full sm:w-auto"
+                >
+                  <Shield className="w-5 h-5 mr-2" />
+                  Conocer COFRE
+                </Button>
+              </Link>
             </motion.div>
           </motion.div>
         </div>
