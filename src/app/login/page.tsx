@@ -225,62 +225,65 @@ export default function LoginPage() {
           </form>
         </Card>
 
-        {/* ── Divider ── */}
-        <div className="flex items-center gap-3">
-          <Separator className="flex-1" />
-          <span className="text-xs text-muted-foreground uppercase tracking-wider">o</span>
-          <Separator className="flex-1" />
-        </div>
+        {/* ── Demo Quick Access (Controlled by environment) ── */}
+        {(process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_DEMO === 'true') && (
+          <>
+            <div className="flex items-center gap-3">
+              <Separator className="flex-1" />
+              <span className="text-xs text-muted-foreground uppercase tracking-wider">o</span>
+              <Separator className="flex-1" />
+            </div>
 
-        {/* ── Demo Quick Access ── */}
-        <Card className="border-dashed border-sf-teal/40 bg-teal-50/50 dark:bg-teal-900/10 shadow-premium animate-slide-up">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-sf-teal">
-              <ShieldCheck className="h-4 w-4" />
-              Acceso rápido de demo
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {DEMO_ACCOUNTS.map((account) => {
-              const Icon = account.icon;
-              const isLoading = demoLoading === account.key;
-              return (
-                <button
-                  key={account.key}
-                  type="button"
-                  onClick={() => handleDemoLogin(account)}
-                  disabled={loading || demoLoading !== null}
-                  className={`w-full flex items-center gap-3 p-3 rounded-xl border bg-background ${account.borderHover} transition-smooth text-sm disabled:opacity-50 group`}
-                >
-                  {/* Icon circle */}
-                  <div
-                    className={`shrink-0 w-10 h-10 rounded-lg ${account.colorClass} flex items-center justify-center transition-smooth group-hover:scale-105`}
-                  >
-                    {isLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Icon className={`h-4 w-4 ${account.iconColor}`} />
-                    )}
-                  </div>
+            <Card className="border-dashed border-sf-teal/40 bg-teal-50/50 dark:bg-teal-900/10 shadow-premium animate-slide-up">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-sf-teal">
+                  <ShieldCheck className="h-4 w-4" />
+                  Acceso rápido de demo
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {DEMO_ACCOUNTS.map((account) => {
+                  const Icon = account.icon;
+                  const isLoading = demoLoading === account.key;
+                  return (
+                    <button
+                      key={account.key}
+                      type="button"
+                      onClick={() => handleDemoLogin(account)}
+                      disabled={loading || demoLoading !== null}
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl border bg-background ${account.borderHover} transition-smooth text-sm disabled:opacity-50 group`}
+                    >
+                      {/* Icon circle */}
+                      <div
+                        className={`shrink-0 w-10 h-10 rounded-lg ${account.colorClass} flex items-center justify-center transition-smooth group-hover:scale-105`}
+                      >
+                        {isLoading ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Icon className={`h-4 w-4 ${account.iconColor}`} />
+                        )}
+                      </div>
 
-                  {/* Role + email */}
-                  <div className="flex-1 text-left min-w-0">
-                    <p className="font-medium truncate">Entrar como {account.label}</p>
-                    <p className="text-muted-foreground text-xs truncate">{account.email}</p>
-                  </div>
+                      {/* Role + email */}
+                      <div className="flex-1 text-left min-w-0">
+                        <p className="font-medium truncate">Entrar como {account.label}</p>
+                        <p className="text-muted-foreground text-xs truncate">{account.email}</p>
+                      </div>
 
-                  {/* Redirect badge */}
-                  <Badge
-                    variant="secondary"
-                    className={`shrink-0 text-[10px] px-2 py-0.5 ${account.colorClass} border-0`}
-                  >
-                    → {account.redirectLabel}
-                  </Badge>
-                </button>
-              );
-            })}
-          </CardContent>
-        </Card>
+                      {/* Redirect badge */}
+                      <Badge
+                        variant="secondary"
+                        className={`shrink-0 text-[10px] px-2 py-0.5 ${account.colorClass} border-0`}
+                      >
+                        → {account.redirectLabel}
+                      </Badge>
+                    </button>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          </>
+        )}
 
         {/* ── Pilot Note ── */}
         <div className="flex items-center gap-2 bg-gradient-to-r from-sf-violet/5 via-sf-blue/5 to-sf-teal/5 border border-sf-violet/10 rounded-lg px-4 py-2.5">

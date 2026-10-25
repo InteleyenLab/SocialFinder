@@ -97,34 +97,45 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   login: (email: string, _password: string) => {
+    let role = 'buyer';
+    let user: User | null = null;
+
     if (email === 'vendedor@socialfinder.co') {
-      const user = DEMO_USERS.seller;
-      set({ user, isLoggedIn: true });
-      persistState(get());
-      return { success: true, role: 'seller' };
+      user = DEMO_USERS.seller;
+      role = 'seller';
+    } else if (email === 'comprador@socialfinder.co') {
+      user = DEMO_USERS.buyer;
+      role = 'buyer';
+    } else if (email === 'admin@socialfinder.co') {
+      user = DEMO_USERS.admin;
+      role = 'admin';
+    } else {
+      user = { id: `u_${Date.now()}`, name: email.split('@')[0], email, role: 'buyer' };
+      role = 'buyer';
     }
-    if (email === 'comprador@socialfinder.co') {
-      const user = DEMO_USERS.buyer;
-      set({ user, isLoggedIn: true });
-      persistState(get());
-      return { success: true, role: 'buyer' };
-    }
-    if (email === 'admin@socialfinder.co') {
-      const user = DEMO_USERS.admin;
-      set({ user, isLoggedIn: true });
-      persistState(get());
-      return { success: true, role: 'admin' };
-    }
-    // Generic login for demo
-    const user: User = { id: `u_${Date.now()}`, name: email.split('@')[0], email, role: 'buyer' };
+
     set({ user, isLoggedIn: true });
     persistState(get());
-    return { success: true, role: 'buyer' };
+
+    // Synchronize auth cookie for middleware protection
+    if (typeof document !== 'undefined') {
+      const isHttps = window.location.protocol === 'https:';
+      const secureFlag = isHttps ? '; Secure' : '';
+      document.cookie = `sf_auth_session=${encodeURIComponent(user.id)}; path=/; max-age=86400; SameSite=Lax${secureFlag}`;
+      document.cookie = `sf_auth_role=${encodeURIComponent(role)}; path=/; max-age=86400; SameSite=Lax${secureFlag}`;
+    }
+
+    return { success: true, role };
   },
 
   logout: () => {
     set({ user: null, isLoggedIn: false });
     persistState(get());
+
+    if (typeof document !== 'undefined') {
+      document.cookie = 'sf_auth_session=; path=/; max-age=0; SameSite=Lax';
+      document.cookie = 'sf_auth_role=; path=/; max-age=0; SameSite=Lax';
+    }
   },
 
   addFavorite: (businessId: string) => {
@@ -214,10 +225,11 @@ function persistState(state: AppState) {
       demoChanges: state.demoChanges,
       reviews: state.reviews,
       businesses: state.businesses,
-      user: state.user,
+      // Minimal session footprint to prevent sensitive session exposure
+      user: state.user ? { id: state.user.id, name: state.user.name, role: state.user.role } : null,
       isLoggedIn: state.isLoggedIn,
     }));
   } catch {
-    // Storage full
+    // Storage full or unavailable
   }
 }

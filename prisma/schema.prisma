@@ -17,16 +17,64 @@ model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String?
+  role      String   @default("buyer") // buyer, seller, admin
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  businesses Business[]
 }
 
-model Post {
+model Business {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String
+  category         String
+  city             String
+  department       String?
+  plan             String   @default("gratis") // gratis, pro, empresarial
+  verified         Boolean  @default(false)
+  cofreStatus      String   @default("none")   // active, pending, none
+  whatsapp         String?
+  instagram        String?
+  shortDescription String
+  fullDescription  String?
+  coverImage       String?
+  logo             String?
+  rating           Float    @default(5.0)
+  reviewCount      Int      @default(0)
+  userId           String?
+  user             User?    @relation(fields: [userId], references: [id])
+  reviews          Review[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  authorName String
+  rating     Int
+  comment    String
+  createdAt  DateTime @default(now())
+}
+
+model COFRETransaction {
+  id          String   @id @default(cuid())
+  businessId  String
+  buyerName   String
+  amount      Float
+  status      String   @default("pago_simulado") // acuerdo, pago_simulado, entrega, confirmacion
+  productName String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lead {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+  type      String   // cofre, investor, registration
+  name      String
+  email     String
+  phone     String?
+  notes     String?
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }

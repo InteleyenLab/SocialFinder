@@ -15,7 +15,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SOCIAL FINDER - Descubre negocios reales, compra con más confianza",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://socialfinder.co"),
+  title: {
+    default: "SOCIAL FINDER - Descubre negocios reales, compra con más confianza",
+    template: "%s | SOCIAL FINDER",
+  },
   description:
     "SOCIAL FINDER organiza negocios que venden por Instagram, WhatsApp y redes sociales para que compradores los encuentren, comparen y contacten con más seguridad.",
   keywords: [
@@ -27,7 +31,31 @@ export const metadata: Metadata = {
     "WhatsApp",
     "Instagram",
     "confianza",
+    "marketplace",
+    "tiendas verificadas",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "SOCIAL FINDER - Descubre negocios reales, compra con más confianza",
+    description:
+      "Descubre, compara y contacta con tiendas verificadas en redes sociales y compra con protección y acuerdo claro COFRE.",
+    url: "https://socialfinder.co",
+    siteName: "SOCIAL FINDER",
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SOCIAL FINDER - Descubre negocios reales, compra con más confianza",
+    description:
+      "Descubre y contacta con negocios reales que venden por redes sociales en Colombia.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/logo.svg",
   },
