@@ -221,3 +221,48 @@ Stage Summary:
 - Sin errores de lint ni de runtime
 - Dev server persistente corriendo en puerto 3000 (HTTP 200)
 - Listo para FASE 2: reemplazar src/app/page.tsx con nueva home marketplace estilo Etsy/AliExpress (tiendas indexadas + promoción paga)
+
+---
+Task ID: 8
+Agent: Main Agent
+Task: FASE 2 — Crear nueva home marketplace (estilo Etsy/AliExpress) con tiendas indexadas + promoción paga, reemplazando la home anterior (ya preservada en /nosotros)
+
+Work Log:
+- Leí worklog.md Task 7: Fase 1 completada, /nosotros creada preservando la home anterior, header con link "Nosotros" añadido
+- Leí src/data/mock-data.ts: 61 negocios con campos (id, slug, name, category, city, plan, coverImage, feed[], tags[], cofreStatus, metodosEntrega, etc.); plan: 'empresarial'|'pro'|'gratis'
+- Leí src/components/shared/business-card.tsx: componente reutilizable con cover image, badges (Verificado, COFRE, plan), rating, trustScore, ubicación
+- Diseñé y escribí nueva src/app/page.tsx (marketplace completo, ~700 líneas) con 13 secciones:
+  1. Hero marketplace: gradiente azul→violeta, badge "Marketplace de tiendas locales", H1 "Encuentra tiendas reales. Compra con confianza.", buscador pill gigante (h-14/h-16) con botón azul, búsquedas populares (chips), stats row (61+ tiendas, 41 verificadas, X con COFRE, N ciudades)
+  2. Barra de categorías: scroll horizontal de 16 categorías con círculos de colores (rose, fuchsia, amber, blue, emerald, etc.) + iconos Lucide + labels
+  3. Hero carousel: 3 slides promocionales (COFRE verificado, Promociona tu tienda, Pagos con protección) con controles prev/next + dots, gradiente por slide
+  4. Benefits strip: Tiendas verificadas / Acuerdos COFRE / Negocios locales / Contacto WhatsApp
+  5. Tiendas Destacadas (plan empresarial): badge oro "Destacado" + Crown icon, grid 2/3/4 col, usa BusinessCard con badge Empresarial automático
+  6. Productos Destacados (patrocinados): badge naranja "Patrocinado" + Flame icon, grid 2/3/5 col de ProductCard (productos derivados de feed[] con precios simulados, descuentos, badge COFRE, envío)
+  7. Categorías populares: grid 2/3/4/6 col de cards con icono colorido + label + count de tiendas
+  8. Productos populares (orgánicos): grid 2/3/5 col de ProductCard sin badge patrocinado
+  9. Tiendas Premium (plan pro): badge violeta "Premium" + Sparkles, grid 2/3/4 col
+  10. COFRE banner: gradiente teal con mockup visual de flujo COFRE (4 pasos: Acuerdo✓, Pago✓, Entrega●, Confirmación○), CTAs a /cofre
+  11. Tiendas nuevas (plan gratis): grid 2/3/6 col compact, badge Rocket
+  12. CTA vendedor: "¿Tienes un negocio? Indexa tu tienda gratis" + tabla comparativa de planes (Gratis/Pro/Empresarial con precios demo)
+  13. CTA final: "Empieza a explorar. Encuentra. Confía. Compra." con CTAs a /explorar y /nosotros
+- Creé función buildProducts() que deriva productos del feed[] de cada negocio (hasta 3 por negocio), con precios simulados por categoría (formatCOP), descuentos deterministas (1 de 3), badge Patrocinado para pro/empresarial
+- Creé componente ProductCard: imagen cuadrada aspect-square, badge "Patrocinado" naranja top-left, badge descuento rojo top-right, badge COFRE bottom-left, precio + precio tachado, título 2 líneas, nombre tienda, envío + ciudad
+- Añadí overflow-x-hidden al contenedor raíz en layout.tsx para prevenir overflow horizontal mobile
+- Lint pasó limpio (0 errores)
+- Verificación navegador desktop 1440x900: HTTP 200, H1 correcto, 14 secciones, 58 enlaces a negocios, sin errores de página/consola
+- Verificación mobile 390x844: overflow horizontal arreglado (scrollWidth=390=clientWidth, overflow=false), sin errores
+- VLM confirmó: hero marketplace con buscador pill + categorías circulares + carousel; Tiendas Destacadas con badges oro/Verificado/COFRE; Productos populares con precios COP ($49.000, $87.000, $799.000), descuentos -15%, badge "Patrocinado", nombres de productos (Peinados, Manicura, Celulares, Laptops); footer limpio
+- 42 imágenes en página, 41 cargan correctamente (Unsplash HTTP 200, lazy loading funciona)
+- Modelo de promoción paga implementado: empresarial→badge oro "Destacado" arriba; pro→badge violeta "Premium" + productos patrocinados; gratis→listado orgánico "Tiendas nuevas"
+
+Stage Summary:
+- Nueva home marketplace creada en src/app/page.tsx (~700 líneas, 13 secciones)
+- Estructura estilo Etsy/AliExpress: tiendas indexadas como ciudadanos de primera clase + productos con promoción paga
+- 61 negocios del store cargados con datos reales (imágenes, ratings, ubicación, COFRE)
+- Productos derivados del feed[] con precios COP simulados, descuentos, badges Patrocinado/COFRE
+- 3 niveles de promoción: Empresarial (oro/Destacado) > Pro (violeta/Premium) > Gratis (orgánico)
+- COFRE banner con mockup visual de flujo de 4 pasos
+- Tabla comparativa de planes para vendedores (monetización del marketplace)
+- Paleta SF propia preservada (azul/violeta/teal/oro), NO amarillo
+- Responsive: desktop 1440 + mobile 390 sin overflow
+- Dev server persistente corriendo en puerto 3000 (HTTP 200)
